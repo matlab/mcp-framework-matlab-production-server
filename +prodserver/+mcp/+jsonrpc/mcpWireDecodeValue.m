@@ -84,7 +84,7 @@ function value = decodeString(j)
     if ok
         return
     end
-    if string(s) == prodserver.mcp.MCPConstants.NaTText
+    if string(s) == prodserver.mcp.internal.r1_7_1.MCPConstants.NaTText
         value = NaT;
         return
     end
@@ -131,7 +131,7 @@ function value = decodeTyped(j)
     t = j.type;
     
     switch t
-        case cellstr(prodserver.mcp.internal.Constants.NumericClasses)
+        case cellstr(prodserver.mcp.internal.r1_7_1.internal.Constants.NumericClasses)
             value = decodeNumericArray(j);
     
         case 'logical'
@@ -168,7 +168,7 @@ function value = decodeTyped(j)
             error('prodserver:mcp:unknownType', ...
                 "Unknown MCP type discriminator '%s'. " +  ...
                 "Supported types are: %s.", t, strjoin( ...
-                prodserver.mcp.jsonrpc.WireSupport.classNames(), ", "));
+                prodserver.mcp.internal.r1_7_1.jsonrpc.WireSupport.classNames(), ", "));
     end
 end
 
@@ -242,7 +242,7 @@ end
 function [v, ok] = specialFloat(text)
 % The number a sentinel string stands for -- NaN, Inf or -Inf -- and
 % whether TEXT is one.
-    [ok, k] = ismember(string(text), prodserver.mcp.MCPConstants.SpecialFloatText);
+    [ok, k] = ismember(string(text), prodserver.mcp.internal.r1_7_1.MCPConstants.SpecialFloatText);
     values = [NaN Inf -Inf];
     v = [];
     if ok
@@ -253,7 +253,7 @@ end
 function text = sentinels()
 % "NaN", "Inf" and "-Inf", for messages.
     text = prodserver.mcp.internal.andList( ...
-        """" + prodserver.mcp.MCPConstants.SpecialFloatText + """");
+        """" + prodserver.mcp.internal.r1_7_1.MCPConstants.SpecialFloatText + """");
 end
 
 % =========================================================================
@@ -454,7 +454,7 @@ function value = decodeDatetimeArray(j)
             'datetime data array element %d must be an ISO 8601 string, got "%s".', ...
             k, class(data{k}));
     end
-    isNaT = strcmp(data, prodserver.mcp.MCPConstants.NaTText);
+    isNaT = strcmp(data, prodserver.mcp.internal.r1_7_1.MCPConstants.NaTText);
 
     % One parse for the whole array. Each string has its own offset; tz,
     % if given, names the zone they are in.

@@ -21,7 +21,7 @@ function msg = toolArgumentError(tool, args, encoding)
     arguments
         tool (1,1) struct
         args (1,1) struct
-        encoding (1,1) prodserver.mcp.WireEncoding
+        encoding (1,1) prodserver.mcp.internal.r1_7_1.WireEncoding
     end
 
     import prodserver.mcp.internal.hasField
@@ -55,7 +55,7 @@ function msg = toolArgumentError(tool, args, encoding)
         % The generic wrapper, or its published anyOf with the bare forms
         % (see allowBareForms): the same alternatives either way.
         [published, bare, wrapped] = prodserver.mcp.jsonrpc.bareOrWrapped(s);
-        if encoding == prodserver.mcp.WireEncoding.Invertible && ...
+        if encoding == prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible && ...
                 (published || prodserver.mcp.jsonrpc.isGenericWrapper(s))
             if ~published
                 [bare, wrapped] = prodserver.mcp.jsonrpc.wrapperAlternatives(s);
@@ -92,7 +92,7 @@ end
 function m = jsonTerms(m)
 % The validator names MATLAB classes; a client sent JSON. Every numeric
 % class is a JSON number here: the client chose the value, not the class.
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
     numeric = Constants.NumericClasses';
     words = [["char"; "string"; numeric; "logical"; "struct"; "cell"], ...
         ["string"; "string"; repmat("number", size(numeric)); "boolean"; ...

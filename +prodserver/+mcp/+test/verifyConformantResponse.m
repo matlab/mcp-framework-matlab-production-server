@@ -20,8 +20,8 @@ function verifyConformantResponse(test, response)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
-    import prodserver.mcp.protocol.v20250618.Constants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
 
     headers = response.Headers;
     test.assertTrue(iscell(headers) && (isempty(headers) || size(headers,2) == 2), ...
@@ -61,7 +61,7 @@ function verifyConformantResponse(test, response)
 
     if hasBody && hasType
         ct = string(headers{find(names == lower(MCPConstants.ContentType),1),2});
-        if startsWith(lower(ct), prodserver.mcp.internal.Constants.MIMETypeJSON)
+        if startsWith(lower(ct), prodserver.mcp.internal.r1_7_1.internal.Constants.MIMETypeJSON)
             msg = jsondecode(native2unicode(response.Body, "UTF-8"));
             test.verifyTrue(isstruct(msg) && isscalar(msg), ...
                 "A JSON body must be a single JSON-RPC message");

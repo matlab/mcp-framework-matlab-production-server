@@ -62,7 +62,7 @@ classdef tschema < matlab.unittest.TestCase
 
         function primitiveTypes(test)
             import prodserver.mcp.validation.mustMatchSchema
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
     
             tool = "grapplingSaw";
             d.name = tool;
@@ -91,7 +91,7 @@ classdef tschema < matlab.unittest.TestCase
 
         function arrayTypes(test)
             import prodserver.mcp.validation.mustMatchSchema
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             tool = "grapplingSaw";
             d.name = tool;
@@ -138,7 +138,7 @@ classdef tschema < matlab.unittest.TestCase
 
         function requiredErrors(test)
             import prodserver.mcp.validation.mustMatchSchema
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             tool = "grapplingSaw";
             d.name = tool;
@@ -169,7 +169,7 @@ classdef tschema < matlab.unittest.TestCase
 
         function containers(test)
             import prodserver.mcp.validation.mustMatchSchema
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Simple structure
             s.x = 13; s.y = 14; s.z = 15;

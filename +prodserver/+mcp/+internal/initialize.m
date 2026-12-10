@@ -5,17 +5,17 @@ function [session,id,capabilities] = initialize(endpoint, opts)
 
     arguments
         endpoint string { prodserver.mcp.validation.mustBeMCPServer }
-        opts.require prodserver.mcp.Primitive { mustBeVector } = "None"
+        opts.require prodserver.mcp.internal.r1_7_1.Primitive { mustBeVector } = "None"
         opts.id double { mustBePositive } = 1
         opts.timeout double {mustBePositive} = 60
         opts.retry double {mustBePositive} = ...
-            prodserver.mcp.internal.Constants.ArchiveRetry
+            prodserver.mcp.internal.r1_7_1.internal.Constants.ArchiveRetry
         opts.delay double {mustBePositive} = ...
-            prodserver.mcp.internal.Constants.ArchiveDelay
+            prodserver.mcp.internal.r1_7_1.internal.Constants.ArchiveDelay
     end
 
-    import prodserver.mcp.MCPConstants
-    import prodserver.mcp.protocol.v20250618.Constants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
     import prodserver.mcp.internal.hasField
     import prodserver.mcp.internal.getHeaderValue
 
@@ -66,8 +66,8 @@ function capabilities = finishHandshake(response, endpoint, uri, session, opts)
 %finishHandshake Check the required capabilities, then send
 %   notifications/initialized.
 
-    import prodserver.mcp.MCPConstants
-    import prodserver.mcp.protocol.v20250618.Constants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
     import prodserver.mcp.internal.hasField
 
     % Expect server to respond with the required capabilities.

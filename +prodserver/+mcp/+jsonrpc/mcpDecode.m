@@ -5,7 +5,7 @@ function decoded = mcpDecode(encoding, varargin)
 %   value according to the specified wire encoding strategy and returns a
 %   cell array of decoded MATLAB values.
 %
-%   ENCODING is a prodserver.mcp.WireEncoding value:
+%   ENCODING is a prodserver.mcp.internal.r1_7_1.WireEncoding value:
 %     Invertible — decode typed wrappers back to native MATLAB types
 %     JSON       — pass through as-is (values are bare JSON)
 %
@@ -13,7 +13,7 @@ function decoded = mcpDecode(encoding, varargin)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    if encoding == prodserver.mcp.WireEncoding.JSON
+    if encoding == prodserver.mcp.internal.r1_7_1.WireEncoding.JSON
         decoded = varargin;
     else
         decoded = cell(size(varargin));

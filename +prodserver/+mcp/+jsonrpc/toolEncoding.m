@@ -11,11 +11,11 @@ function encoding = toolEncoding(tool,opts)
     arguments
         tool 
         opts.sig = [];
-        opts.defFile = prodserver.mcp.MCPConstants.DefinitionFile
+        opts.defFile = prodserver.mcp.internal.r1_7_1.MCPConstants.DefinitionFile
         opts.def = []
     end
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     if isempty(opts.sig)
         d = load(opts.defFile);
         sig = d.(MCPConstants.DefinitionVariable).signatures;
@@ -25,11 +25,11 @@ function encoding = toolEncoding(tool,opts)
         
     import prodserver.mcp.internal.hasField
     if hasField(sig, string(tool) + ".encoding")
-        encoding = prodserver.mcp.WireEncoding(sig.(tool).encoding);
+        encoding = prodserver.mcp.internal.r1_7_1.WireEncoding(sig.(tool).encoding);
     elseif hasField(opts.def, "description") && ...
             contains(string(opts.def.description), MCPConstants.WireEncodingResourceURI)
-        encoding = prodserver.mcp.WireEncoding.Invertible;
+        encoding = prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible;
     else
-        encoding = prodserver.mcp.WireEncoding.JSON;
+        encoding = prodserver.mcp.internal.r1_7_1.WireEncoding.JSON;
     end
 end

@@ -1,5 +1,5 @@
 classdef tPreDetectionError < matlab.unittest.TestCase
-% Test prodserver.mcp.protocol.Adapter.preDetectionError -- the hook that
+% Test prodserver.mcp.internal.r1_7_1.protocol.Adapter.preDetectionError -- the hook that
 % lets handler.internal reach a revision's error codes without naming the
 % revision.
 %
@@ -20,7 +20,7 @@ classdef tPreDetectionError < matlab.unittest.TestCase
 % Copyright 2026 The MathWorks, Inc.
 
     properties (Constant, Access = private)
-        Registry = prodserver.mcp.protocol.ProtocolRegistry.instance()
+        Registry = prodserver.mcp.internal.r1_7_1.protocol.ProtocolRegistry.instance()
     end
 
     methods (Access = private)
@@ -63,7 +63,7 @@ classdef tPreDetectionError < matlab.unittest.TestCase
         end
 
         function tV20260728AnswersHeaderMismatch(test)
-            C = prodserver.mcp.protocol.v20260728.Constants;
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
             answer = test.ask("2026-07-28", "prodserver:mcp:HeaderMismatch");
             test.assertNotEmpty(answer);
             test.verifyEqual(answer.code, C.ErrorHeaderMismatch);
@@ -124,7 +124,7 @@ classdef tPreDetectionError < matlab.unittest.TestCase
             % Nothing was attributed, so there is no hook to ask and the
             % neutral arms must answer. If the hook ever became mandatory
             % these would turn into -32603/500.
-            C = prodserver.mcp.MCPConstants;
+            C = prodserver.mcp.internal.r1_7_1.MCPConstants;
             % decodeBody rejects any JSON array on the raw text, before
             % attribution, so a single-element batch would do as well (see
             % tmcpHandler/singleElementBatchIsInvalidRequest).

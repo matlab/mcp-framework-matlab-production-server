@@ -11,7 +11,7 @@ classdef tDecodeJSONValues < matlab.unittest.TestCase
 
     methods (TestMethodSetup)
         function makeTool(test)
-            import prodserver.mcp.jsonrpc.WireShape
+            import prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape
             dt = prodserver.mcp.jsonrpc.jsonTimeSchema("datetime", WireShape.Scalar);
             du = prodserver.mcp.jsonrpc.jsonTimeSchema("duration", WireShape.Scalar);
             p.when = dt;
@@ -289,7 +289,7 @@ classdef tDecodeJSONValues < matlab.unittest.TestCase
             test.verifyEqual(b.y, []);
             b = outputs(either, '{"y":[null]}');
             test.verifyEqual(b.y, NaN);
-            import prodserver.mcp.jsonrpc.WireShape
+            import prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape
             dt = prodserver.mcp.jsonrpc.jsonTimeSchema("datetime", WireShape.Scalar);
             dts = prodserver.mcp.jsonrpc.jsonTimeSchema("datetime", WireShape.Array);
             b = outputs(struct('anyOf', {{dt, dts}}), '{"y":[null]}');

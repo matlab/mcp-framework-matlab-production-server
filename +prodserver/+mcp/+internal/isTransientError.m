@@ -26,7 +26,7 @@ function tf = isTransientError(me, opts)
         me (1,1) MException
         opts.connection (1,1) logical = true
         opts.timeout (1,1) logical = true
-        opts.status double = prodserver.mcp.internal.Constants.RetryableStatus
+        opts.status double = prodserver.mcp.internal.r1_7_1.internal.Constants.RetryableStatus
         opts.serverErrors (1,1) logical = false
     end
 

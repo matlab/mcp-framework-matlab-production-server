@@ -22,7 +22,7 @@ classdef tSchemaBI < matlab.unittest.TestCase & ...
 
             import matlab.unittest.fixtures.TemporaryFolderFixture
             import matlab.unittest.fixtures.PathFixture
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Put the schema tools on the path
             test.applyFixture(...
@@ -65,13 +65,13 @@ classdef tSchemaBI < matlab.unittest.TestCase & ...
     methods(Test)
 
         function definitionFileExists(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             defFile = fullfile(test.tempFolder, MCPConstants.DefinitionFile);
             test.verifyEqual(exist(defFile, "file"), 2, defFile);
         end
 
         function toolCountCorrect(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             def = load(fullfile(test.tempFolder, MCPConstants.DefinitionFile));
             def = def.(MCPConstants.DefinitionVariable);
             % +1 for read_mcp_resource
@@ -79,7 +79,7 @@ classdef tSchemaBI < matlab.unittest.TestCase & ...
         end
 
         function toolNamesCorrect(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             def = load(fullfile(test.tempFolder, MCPConstants.DefinitionFile));
             def = def.(MCPConstants.DefinitionVariable);
             names = cellfun(@(t)string(t.name), def.tools);
@@ -90,7 +90,7 @@ classdef tSchemaBI < matlab.unittest.TestCase & ...
         end
 
         function signaturesPresent(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             def = load(fullfile(test.tempFolder, MCPConstants.DefinitionFile));
             def = def.(MCPConstants.DefinitionVariable);
             for n = 1:numel(test.fcns)
@@ -100,7 +100,7 @@ classdef tSchemaBI < matlab.unittest.TestCase & ...
         end
 
         function listToolsViaHandler(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             body = ['{ "jsonrpc": "2.0", "id": 1, "method": "tools/list",' ...
                 '"params": { "cursor": "optional-cursor-value"}}'];
@@ -123,7 +123,7 @@ classdef tSchemaBI < matlab.unittest.TestCase & ...
         end
 
         function callSchemaComputeNoBlock(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             def = load(fullfile(test.tempFolder, MCPConstants.DefinitionFile));
             def = def.(MCPConstants.DefinitionVariable);
@@ -149,7 +149,7 @@ classdef tSchemaBI < matlab.unittest.TestCase & ...
         end
 
         function callSchemaVectorNoBlock(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             def = load(fullfile(test.tempFolder, MCPConstants.DefinitionFile));
             def = def.(MCPConstants.DefinitionVariable);

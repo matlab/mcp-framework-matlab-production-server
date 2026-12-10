@@ -66,7 +66,7 @@ classdef tAdapters < matlab.unittest.TestCase
         end
 
         function tNextIdIncrementsSequentially(test)
-            client = prodserver.mcp.client.v20250618.Adapter( ...
+            client = prodserver.mcp.internal.r1_7_1.client.v20250618.Adapter( ...
                 "http://localhost/mcp");
             test.verifyEqual(client.nextId(), 1);
             test.verifyEqual(client.nextId(), 2);
@@ -78,7 +78,7 @@ classdef tAdapters < matlab.unittest.TestCase
     methods (Test, TestTags = {'v20250618'})
 
         function tV20250618PrepareRequestAddsSessionHeader(test)
-            client = prodserver.mcp.client.v20250618.Adapter( ...
+            client = prodserver.mcp.internal.r1_7_1.client.v20250618.Adapter( ...
                 "http://localhost/mcp");
             data = struct('jsonrpc', '2.0', 'method', 'tools/list');
 
@@ -91,7 +91,7 @@ classdef tAdapters < matlab.unittest.TestCase
         end
 
         function tV20250618ProtocolHeadersReturnsSessionHeader(test)
-            client = prodserver.mcp.client.v20250618.Adapter( ...
+            client = prodserver.mcp.internal.r1_7_1.client.v20250618.Adapter( ...
                 "http://localhost/mcp");
             headers = client.protocolHeaders();
             test.verifyClass(headers, 'matlab.net.http.HeaderField');
@@ -99,7 +99,7 @@ classdef tAdapters < matlab.unittest.TestCase
         end
 
         function tV20250618PostEncodeIsNoOp(test)
-            client = prodserver.mcp.client.v20250618.Adapter( ...
+            client = prodserver.mcp.internal.r1_7_1.client.v20250618.Adapter( ...
                 "http://localhost/mcp");
             json = '{"_meta":{"io_modelcontextprotocol_protocolVersion":"2026-07-28"}}';
             test.verifyEqual(client.postEncode(json), json);
@@ -110,22 +110,22 @@ classdef tAdapters < matlab.unittest.TestCase
     methods (Test, TestTags = {'v20260728'})
 
         function tV20260728ConnectIsNoOp(test)
-            client = prodserver.mcp.client.v20260728.Adapter( ...
+            client = prodserver.mcp.internal.r1_7_1.client.v20260728.Adapter( ...
                 "http://localhost/mcp");
             client.connect();
         end
 
         function tV20260728DisconnectIsNoOp(test)
-            client = prodserver.mcp.client.v20260728.Adapter( ...
+            client = prodserver.mcp.internal.r1_7_1.client.v20260728.Adapter( ...
                 "http://localhost/mcp");
             client.disconnect();
         end
 
         function tV20260728PrepareRequestAddsMetaAndHeader(test)
-            import prodserver.mcp.MCPConstants
-            C = prodserver.mcp.protocol.v20260728.Constants;
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
 
-            client = prodserver.mcp.client.v20260728.Adapter( ...
+            client = prodserver.mcp.internal.r1_7_1.client.v20260728.Adapter( ...
                 "http://localhost/mcp");
             data = struct('jsonrpc', '2.0', 'method', 'tools/list');
 
@@ -154,8 +154,8 @@ classdef tAdapters < matlab.unittest.TestCase
         % earns -32020/400 from a strict server on a request whose body was
         % perfectly well formed, which is why it is asserted per method
         % rather than once.
-            C = prodserver.mcp.protocol.v20260728.Constants;
-            client = prodserver.mcp.client.v20260728.Adapter( ...
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
+            client = prodserver.mcp.internal.r1_7_1.client.v20260728.Adapter( ...
                 "http://localhost/mcp");
 
             % {method, params struct, expected Mcp-Name value}
@@ -184,8 +184,8 @@ classdef tAdapters < matlab.unittest.TestCase
         % in the Base64 sentinel. Asserted here as well as in
         % tHeaderSentinel because the question is not only whether the
         % encoder works but whether the client actually calls it.
-            C = prodserver.mcp.protocol.v20260728.Constants;
-            client = prodserver.mcp.client.v20260728.Adapter( ...
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
+            client = prodserver.mcp.internal.r1_7_1.client.v20260728.Adapter( ...
                 "http://localhost/mcp");
 
             uri = "res://caf" + string(char(233)) + "/data";
@@ -207,8 +207,8 @@ classdef tAdapters < matlab.unittest.TestCase
         % params.name is malformed, and inventing a header value would
         % convert the server's precise -32602 about the missing field into
         % a -32020 about a header the caller never set.
-            C = prodserver.mcp.protocol.v20260728.Constants;
-            client = prodserver.mcp.client.v20260728.Adapter( ...
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
+            client = prodserver.mcp.internal.r1_7_1.client.v20260728.Adapter( ...
                 "http://localhost/mcp");
 
             data = struct('jsonrpc', '2.0', 'method', 'tools/call', ...
@@ -229,7 +229,7 @@ classdef tAdapters < matlab.unittest.TestCase
         %   literal bytes for that. What this catches is the other failure,
         %   the one Phase 3 was opened by: the two sides disagreeing about
         %   which headers exist at all.
-            client = prodserver.mcp.client.v20260728.Adapter( ...
+            client = prodserver.mcp.internal.r1_7_1.client.v20260728.Adapter( ...
                 "http://localhost/mcp");
             data = struct('jsonrpc', '2.0', ...
                 'method', char(NameCase.method), 'params', NameCase.params);
@@ -248,7 +248,7 @@ classdef tAdapters < matlab.unittest.TestCase
             try
                 prodserver.mcp.protocol.v20260728.validateHeaders( ...
                     request, outData, ...
-                    prodserver.mcp.protocol.v20260728.Constants.Version);
+                    prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants.Version);
             catch me
                 test.verifyFail("a client-built " + NameCase.method + ...
                     " request was rejected by the server: " + ...
@@ -257,9 +257,9 @@ classdef tAdapters < matlab.unittest.TestCase
         end
 
         function tV20260728PrepareRequestPreservesExistingParams(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
-            client = prodserver.mcp.client.v20260728.Adapter( ...
+            client = prodserver.mcp.internal.r1_7_1.client.v20260728.Adapter( ...
                 "http://localhost/mcp");
             data.jsonrpc = "2.0";
             data.method = "resources/read";
@@ -272,7 +272,7 @@ classdef tAdapters < matlab.unittest.TestCase
         end
 
         function tV20260728ProtocolHeadersReturnsVersionHeader(test)
-            client = prodserver.mcp.client.v20260728.Adapter( ...
+            client = prodserver.mcp.internal.r1_7_1.client.v20260728.Adapter( ...
                 "http://localhost/mcp");
             headers = client.protocolHeaders();
             test.verifyClass(headers, 'matlab.net.http.HeaderField');
@@ -281,8 +281,8 @@ classdef tAdapters < matlab.unittest.TestCase
         end
 
         function tV20260728PostEncodeReplacesSubfields(test)
-            C = prodserver.mcp.protocol.v20260728.Constants;
-            client = prodserver.mcp.client.v20260728.Adapter( ...
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
+            client = prodserver.mcp.internal.r1_7_1.client.v20260728.Adapter( ...
                 "http://localhost/mcp");
 
             json = '{"_meta":{"io_modelcontextprotocol_protocolVersion":"2026-07-28"}}';
@@ -293,8 +293,8 @@ classdef tAdapters < matlab.unittest.TestCase
         end
 
         function tV20260728PostEncodeReplacesAllSixPairs(test)
-            C = prodserver.mcp.protocol.v20260728.Constants;
-            client = prodserver.mcp.client.v20260728.Adapter( ...
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
+            client = prodserver.mcp.internal.r1_7_1.client.v20260728.Adapter( ...
                 "http://localhost/mcp");
 
             fields = {
@@ -330,8 +330,8 @@ end
 function client = createClient(endpoint, version)
     switch version
         case "2025-06-18"
-            client = prodserver.mcp.client.v20250618.Adapter(endpoint);
+            client = prodserver.mcp.internal.r1_7_1.client.v20250618.Adapter(endpoint);
         case "2026-07-28"
-            client = prodserver.mcp.client.v20260728.Adapter(endpoint);
+            client = prodserver.mcp.internal.r1_7_1.client.v20260728.Adapter(endpoint);
     end
 end

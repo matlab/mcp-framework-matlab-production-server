@@ -11,7 +11,7 @@ function [httpCode, httpMsg, msgHeaders] = methodNotAllowed(allow)
 % Copyright 2026 The MathWorks, Inc.
 
     arguments
-        allow char = prodserver.mcp.MCPConstants.AllowedMethods
+        allow char = prodserver.mcp.internal.r1_7_1.MCPConstants.AllowedMethods
     end
 
     [httpCode, httpMsg] = prodserver.mcp.handler.internal.httpStatus(405);

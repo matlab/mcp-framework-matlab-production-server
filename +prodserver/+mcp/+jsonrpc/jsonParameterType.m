@@ -12,7 +12,7 @@ function jsonType = jsonParameterType(matlabType,typemap)
         typemap struct
     end
     
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
 
     jsonType = strings(1,numel(matlabType));
     

@@ -29,7 +29,7 @@ classdef tOptionalBI < matlab.unittest.TestCase & ...
 
             import matlab.unittest.fixtures.TemporaryFolderFixture
             import matlab.unittest.fixtures.PathFixture
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Put the tools on the path, so build can find them.
             test.applyFixture(PathFixture(test.toolFolder));
@@ -82,7 +82,7 @@ classdef tOptionalBI < matlab.unittest.TestCase & ...
             % the no-HTTP MCPServer (calls the handler function directly 
             % with a mock request object).
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import matlab.unittest.fixtures.PathFixture
 
             % Load the definition file (which is where the handler will
@@ -130,7 +130,7 @@ classdef tOptionalBI < matlab.unittest.TestCase & ...
             % the no-HTTP MCPServer (calls the handler function directly 
             % with a mock request object).
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import matlab.unittest.fixtures.PathFixture
 
             % Load the definition file (which is where the handler will

@@ -3,7 +3,7 @@ function mustBeSessionID(x)
 
 % Copyright 2025-2026 The MathWorks, Inc.
 
-    import prodserver.mcp.protocol.v20250618.Constants
+    import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
 
     if prodserver.mcp.validation.istext(x) == false
         throwAsCaller(MException("prodserver:mcp:BadSessionIDType", ...

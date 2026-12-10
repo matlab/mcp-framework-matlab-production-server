@@ -17,7 +17,7 @@ classdef tRequestTimeout < MockCaller
 
     methods (TestMethodSetup)
         function clearProtocolCache(~)
-            prodserver.mcp.client.Adapter.create(action="clearAll");
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(action="clearAll");
         end
     end
 
@@ -73,7 +73,7 @@ classdef tRequestTimeout < MockCaller
             % A refused connection is resent once too, not retry times.
             endpoint = test.endpoint("/neverlist/mcp");
             test.stopMcpServer();
-            client = prodserver.mcp.client.v20260728.Adapter(endpoint);
+            client = prodserver.mcp.internal.r1_7_1.client.v20260728.Adapter(endpoint);
             t = tic;
             err = captureError(@() client.list("Tool", timeout=2, ...
                 retry=30, delay=0.1), 0);
@@ -111,11 +111,11 @@ classdef tRequestTimeout < MockCaller
             % With no answer, the client falls back to 2025-06-18 for this
             % call, but asks again next time rather than keeping the guess.
             endpoint = test.endpoint("/slowdiscover/mcp");
-            create = @() prodserver.mcp.client.Adapter.create(endpoint, ...
+            create = @() prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, ...
                 timeout=2, retry=1, delay=0.1);
             client = create();
             test.verifyEqual(client.Version, ...
-                prodserver.mcp.client.v20250618.Adapter.Version);
+                prodserver.mcp.internal.r1_7_1.client.v20250618.Adapter.Version);
             test.verifyEqual(test.requestCount("POST", "/slowdiscover/mcp"), 2, ...
                 "The probe, and its one resend.");
             create();
@@ -125,10 +125,10 @@ classdef tRequestTimeout < MockCaller
 
         function answeredProbeIsCached(test)
             endpoint = test.endpoint("/discover/mcp");
-            client = prodserver.mcp.client.Adapter.create(endpoint);
+            client = prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint);
             test.verifyEqual(client.Version, ...
-                prodserver.mcp.client.v20260728.Adapter.Version);
-            prodserver.mcp.client.Adapter.create(endpoint);
+                prodserver.mcp.internal.r1_7_1.client.v20260728.Adapter.Version);
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint);
             test.verifyEqual(test.requestCount("POST", "/discover/mcp"), 1, ...
                 "The answer is kept.");
         end
@@ -146,7 +146,7 @@ classdef tRequestTimeout < MockCaller
 
         function client = adapter(test, path)
         % A 2026-07-28 client, made directly: no probe to count.
-            client = prodserver.mcp.client.v20260728.Adapter(test.endpoint(path));
+            client = prodserver.mcp.internal.r1_7_1.client.v20260728.Adapter(test.endpoint(path));
         end
 
     end

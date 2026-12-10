@@ -15,7 +15,7 @@ classdef tDecodeBody < matlab.unittest.TestCase
         function msg = request(~, contentType, body)
         % Build a MATLAB Production Server custom-web-handler message: an
         % Nx2 cell array of headers and a uint8 body.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             if nargin < 3
                 body = '';
             end

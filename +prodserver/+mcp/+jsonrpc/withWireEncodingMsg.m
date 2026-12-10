@@ -9,7 +9,7 @@ function lines = withWireEncodingMsg(lines, io)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     if any(contains(lines, MCPConstants.ByReferencePrefix)) || ...
             any(contains(lines, MCPConstants.WireEncodingResourceURI))

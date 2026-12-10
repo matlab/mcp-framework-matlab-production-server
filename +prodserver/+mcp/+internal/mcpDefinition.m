@@ -6,13 +6,13 @@ function definition = mcpDefinition(tool,fcn,opts)
     arguments(Input)
         tool (1,1) string  % Name of the tool on the MCP server.
         fcn (1,1) string   % Function the tool calls. Must be on the MATLAB path.
-        opts.encoding (1,1) prodserver.mcp.WireEncoding = "JSON";
+        opts.encoding (1,1) prodserver.mcp.internal.r1_7_1.WireEncoding = "JSON";
         opts.typemap struct {mustBeScalarOrEmpty} = []
         opts.defs struct {mustBeScalarOrEmpty} = []
-        opts.stage (1,1) prodserver.mcp.BuildStage = "Definition"
+        opts.stage (1,1) prodserver.mcp.internal.r1_7_1.BuildStage = "Definition"
     end
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     import prodserver.mcp.internal.hasField
     import prodserver.mcp.internal.parameterDescription    
 
@@ -110,8 +110,8 @@ function definition = defineParameters(definition,tool,io,descriptions, ...
 %  typemap: Maps "extra" MATLAB types to JSONRPC types. A structure.
 %  stage: Stage of the build process.
 
-    import prodserver.mcp.MCPConstants
-    import prodserver.mcp.internal.ParameterKind
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.internal.ParameterKind
     import prodserver.mcp.jsonrpc.argumentDeclaration
     import prodserver.mcp.jsonrpc.explainWireEncoding
     import prodserver.mcp.jsonrpc.argumentSchema
@@ -128,7 +128,7 @@ function definition = defineParameters(definition,tool,io,descriptions, ...
     % Also inject a comment explaining how to manage the wire encoding.
     if ~isempty(descriptions)
         descriptions = argumentSchema(descriptions);
-        if encoding == prodserver.mcp.WireEncoding.Invertible
+        if encoding == prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible
             descriptions = explainWireEncoding(descriptions,io,external);
         end
     end
@@ -157,7 +157,7 @@ function definition = defineParameters(definition,tool,io,descriptions, ...
     if ~isempty(parameters)
         for name = string(fieldnames(parameters))'
             if prodserver.mcp.internal.hasField(parameters.(name), "schema.origin") && ...
-                    parameters.(name).schema.origin == prodserver.mcp.internal.SchemaOrigin.Client
+                    parameters.(name).schema.origin == prodserver.mcp.internal.r1_7_1.internal.SchemaOrigin.Client
                 replaced(end+1) = name; %#ok<AGROW>
             end
         end
@@ -169,7 +169,7 @@ function definition = defineParameters(definition,tool,io,descriptions, ...
     % Plain JSON writes an output's NaN as null, and Inf and -Inf as text,
     % so its numbers may be either. (The invertible encoding has its own
     % forms for them.)
-    if strcmp(io,"output") && encoding == prodserver.mcp.WireEncoding.JSON && ...
+    if strcmp(io,"output") && encoding == prodserver.mcp.internal.r1_7_1.WireEncoding.JSON && ...
             ~isempty(parameters)
         for name = setdiff(string(fieldnames(parameters))', replaced)
             parameters.(name) = prodserver.mcp.jsonrpc.allowNonFiniteNumbers( ...
@@ -182,7 +182,7 @@ function definition = defineParameters(definition,tool,io,descriptions, ...
     % argumentDeclaration: the bare forms need the JSON types just set.
     % Only the invertible encoding has a wrapper; under JSON, a struct with
     % a data field is just a struct.
-    if encoding == prodserver.mcp.WireEncoding.Invertible
+    if encoding == prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible
         for k = 1:numel(signature)
             name = signature(k).Identifier.Name;
             sz = [];
@@ -190,7 +190,7 @@ function definition = defineParameters(definition,tool,io,descriptions, ...
                 sz = signature(k).Validation.Size;
             end
             parameters.(name) = prodserver.mcp.jsonrpc.allowBareForms( ...
-                parameters.(name), prodserver.mcp.jsonrpc.WireShape.fromSize(sz));
+                parameters.(name), prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape.fromSize(sz));
         end
     end
     
@@ -210,7 +210,7 @@ function pt = parameterTypeName(param,name)
 %    pt = parameterTypeName(param,name) : Set name of parameter's type
 %        Returns modified parameter structure.
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     % The location of the actual type of the parameter depends on the wire
     % encoding. If we're using the invertible encoding, the type is in the
@@ -264,8 +264,8 @@ end
 function parameters = mcpArgumentTypes(parameters,typemap)
 % Final adjustment to create MCP-compatible schema. 
 
-    import prodserver.mcp.MCPConstants
-    import prodserver.mcp.internal.SchemaOrigin
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.internal.SchemaOrigin
     import prodserver.mcp.jsonrpc.jsonParameterType
 
     name = string(fieldnames(parameters));
@@ -319,7 +319,7 @@ function parameters = mcpArgumentTypes(parameters,typemap)
             error("prodserver:mcp:IncompatibleArgumentType", ...
                 "Parameter '%s' has unsupported MATLAB type '%s'. Valid " + ...
                 "types include %s.", name(n), badType, ...
-                prodserver.mcp.jsonrpc.WireSupport.supportedClasses());
+                prodserver.mcp.internal.r1_7_1.jsonrpc.WireSupport.supportedClasses());
         end
 
         % Array and scalar have different representation. And wireEncoding

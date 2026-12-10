@@ -29,7 +29,7 @@ classdef tApp < matlab.unittest.TestCase
         function tAppResourceCreated(test)
         % build with app= produces a ui:// resource with correct MIME type.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             appFile = writeAppFile(test);
             prodserver.mcp.build("toyToolOne", folder=test.tempFolder, ...
@@ -49,7 +49,7 @@ classdef tApp < matlab.unittest.TestCase
         function tAppMetaInjected(test)
         % User tool definitions contain x_meta.ui.resourceUri.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             appFile = writeAppFile(test);
             prodserver.mcp.build("toyToolOne", folder=test.tempFolder, ...
@@ -75,7 +75,7 @@ classdef tApp < matlab.unittest.TestCase
         function tAppSkipsBuiltinTool(test)
         % read_mcp_resource does NOT get x_meta.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             appFile = writeAppFile(test);
             prodserver.mcp.build("toyToolOne", folder=test.tempFolder, ...
@@ -98,7 +98,7 @@ classdef tApp < matlab.unittest.TestCase
         % app= with example= defines the user tool, the resource reader
         % and uri2json, and still injects _meta.ui.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             appFile = writeAppFile(test);
             prodserver.mcp.build("toyToolOne", folder=test.tempFolder, ...
@@ -117,7 +117,7 @@ classdef tApp < matlab.unittest.TestCase
         function tAppUri2jsonHasNoView(test)
         % uri2json is listed, but no view is linked to it.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             appFile = writeAppFile(test);
             prodserver.mcp.build("toyToolOne", folder=test.tempFolder, ...
@@ -137,7 +137,7 @@ classdef tApp < matlab.unittest.TestCase
         function tAppUri2jsonAppOnly(test)
         % uri2json is marked for the view only, as the JSON array ["app"].
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             appFile = writeAppFile(test);
             prodserver.mcp.build("toyToolOne", folder=test.tempFolder, ...
@@ -157,7 +157,7 @@ classdef tApp < matlab.unittest.TestCase
         function tAppSharedByTools(test)
         % Every tool built with the app gets the same view.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             appFile = writeAppFile(test);
             prodserver.mcp.build(["toyScalarOne", "toyScalarTwo"], ...
@@ -185,7 +185,7 @@ classdef tApp < matlab.unittest.TestCase
         function tAppEmptyStringIsNoApp(test)
         % An empty app builds as though no app were given.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             prodserver.mcp.build("toyToolOne", folder=test.tempFolder, ...
                 stop="Definition", app="");
@@ -233,7 +233,7 @@ classdef tApp < matlab.unittest.TestCase
         function tNoAppBackwardCompatible(test)
         % Build without app= has no x_meta and no ui:// resource.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             prodserver.mcp.build("toyToolOne", folder=test.tempFolder, ...
                 stop="Definition");
@@ -261,7 +261,7 @@ classdef tApp < matlab.unittest.TestCase
         function tAppFlagStored(test)
         % build with app= stores the app flag in the definition file.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             appFile = writeAppFile(test);
             prodserver.mcp.build("toyToolOne", folder=test.tempFolder, ...

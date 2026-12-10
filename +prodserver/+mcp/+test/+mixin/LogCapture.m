@@ -25,13 +25,13 @@ classdef LogCapture < matlab.unittest.fixtures.Fixture
         end
 
         function setup(fix)
-            prodserver.mcp.logging.Log.instance(action="clear");
-            log = prodserver.mcp.logging.Log.instance();
+            prodserver.mcp.internal.r1_7_1.logging.Log.instance(action="clear");
+            log = prodserver.mcp.internal.r1_7_1.logging.Log.instance();
             log.Sink = fix.sink();
         end
 
         function teardown(~)
-            prodserver.mcp.logging.Log.instance(action="clear");
+            prodserver.mcp.internal.r1_7_1.logging.Log.instance(action="clear");
         end
 
         function f = sink(fix)

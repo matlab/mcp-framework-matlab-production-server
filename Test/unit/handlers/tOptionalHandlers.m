@@ -4,8 +4,8 @@ classdef tOptionalHandlers < prodserver.mcp.test.base.MCPHandlerBase
 % Copyright 2025-2026 The MathWorks, Inc.
 
     properties (TestParameter)
-        encoding = { prodserver.mcp.WireEncoding.JSON, ...
-            prodserver.mcp.WireEncoding.Invertible };
+        encoding = { prodserver.mcp.internal.r1_7_1.WireEncoding.JSON, ...
+            prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible };
     end
         
     methods(Test)

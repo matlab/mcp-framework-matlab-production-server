@@ -26,7 +26,7 @@ classdef tDescriptionEncoding < matlab.unittest.TestCase
         function allExternalNoEncodingMsg(test)
         % All-indirect tool: no parameter should have the encoding message.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             td = wrapAndDefine(test, "allIndirect");
             props = td.tools{1}.inputSchema.properties;
@@ -48,7 +48,7 @@ classdef tDescriptionEncoding < matlab.unittest.TestCase
         function mixedExternalAndLiteral(test)
         % oneIndirectOutput: inline inputs get encoding msg, externalized output does not.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             td = wrapAndDefine(test, "oneIndirectOutput");
             props = td.tools{1}.inputSchema.properties;
@@ -72,7 +72,7 @@ classdef tDescriptionEncoding < matlab.unittest.TestCase
         function allLiteralHasEncodingMsg(test)
         % threeFour: all scalar, no externalization. All params get encoding msg.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             tool = "threeFour";
             td = prodserver.mcp.internal.defineForMCP(tool, tool, ...
@@ -102,7 +102,7 @@ classdef tDescriptionEncoding < matlab.unittest.TestCase
         function defsDescriptionClean(test)
         % $defs descriptions must not contain the encoding resource URI.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             td = wrapAndDefine(test, "oneIndirectOutput");
             defs = td.tools{1}.inputSchema.(MCPConstants.DefsField);
@@ -121,7 +121,7 @@ classdef tDescriptionEncoding < matlab.unittest.TestCase
         function optionalGroupMsgWording(test)
         % Tool description uses new wording, not old MATLAB jargon.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             td = wrapAndDefine(test, "oneIndirectOutput");
             toolDesc = strjoin(string(td.tools{1}.description), newline);
@@ -138,7 +138,7 @@ classdef tDescriptionEncoding < matlab.unittest.TestCase
         function externalizedOutputNoEncode(test)
         % Regression: externalized output must not say "encode".
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             td = wrapAndDefine(test, "oneIndirectOutput");
             props = td.tools{1}.inputSchema.properties;
@@ -174,7 +174,7 @@ classdef tDescriptionEncoding < matlab.unittest.TestCase
         function checkDefsClean(test, defsGroup)
         % Verify no $defs entry description contains the encoding URI.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             names = fieldnames(defsGroup);
             for k = 1:numel(names)

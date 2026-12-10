@@ -202,6 +202,12 @@ The `2025-06-18` session ID isn't one of the server's tokens: it's malformed, lo
 
 That's expected. The server doesn't open server-to-client streams. A client that supports plain HTTP takes the 405 as its cue to continue without one.
 
+### Every request gets HTTP 500 with error `-32603` and `FrameworkVersionConflict`
+
+When `error.data.code` is `FrameworkVersionConflict`, the archive's framework classes clash with another archive's, which the worker loaded first. The worker guard refuses every MCP and `signature` request to the second archive. The first keeps working. The message names both archives' framework identities, and so do `error.data.loaded` (the first archive's; `null` for a release before 1.7.1) and `error.data.archive` (this one's): read those, not the message.
+
+This happens only with archives built with a copy of the framework whose classes have their plain names, or with a release before 1.7.1. Releases from 1.7.1 on give their classes names that include the release, so their archives don't clash. Restart the server's workers to clear it, and to keep it from coming back, rebuild the archives with one release, or keep each copy's archives in their own worker pool. See [Several Archives on One Server](../reference/deploy.md#several-archives-on-one-server).
+
 ### `tools/list` gets HTTP 500 with error `-32603`
 
 The server couldn't load the archive's tool definitions. Read `error.message`. If it says to restart the server in multi-MCOS mode, set the environment variable `MW_MULTIMCOS_MODE` to `true` on the server machine and restart the server. See [Several Archives on One Server](../reference/deploy.md#several-archives-on-one-server). The same failure can appear on `tools/call`, `resources/list` and `resources/read`.

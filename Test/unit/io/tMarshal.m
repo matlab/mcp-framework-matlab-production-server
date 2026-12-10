@@ -14,7 +14,7 @@ classdef tMarshal < matlab.unittest.TestCase
             test.tempDir = TemporaryFolderFixture(WithSuffix="sp a ce");
             test.applyFixture(test.tempDir);
 
-            test.marshaller = prodserver.mcp.io.MarshallURI();
+            test.marshaller = prodserver.mcp.internal.r1_7_1.io.MarshallURI();
 
         end
     end
@@ -127,7 +127,7 @@ classdef tMarshal < matlab.unittest.TestCase
 
         function tMAT(test)
 
-            import prodserver.mcp.internal.Constants
+            import prodserver.mcp.internal.r1_7_1.internal.Constants
             tfolder = test.tempDir.Folder;
 
             % 
@@ -203,10 +203,10 @@ classdef tMarshal < matlab.unittest.TestCase
         function tDefaultSchemeFromFile(test)
             % A configuration file keeps the default scheme.
             cfgFile = fullfile(test.tempDir.Folder,"marshall.yaml");
-            prodserver.mcp.io.MarshallURI.ExportConfiguration( ...
+            prodserver.mcp.internal.r1_7_1.io.MarshallURI.ExportConfiguration( ...
                 test.marshaller.config,cfgFile,"json");
 
-            mu = prodserver.mcp.io.MarshallURI(Config=cfgFile);
+            mu = prodserver.mcp.internal.r1_7_1.io.MarshallURI(Config=cfgFile);
             % The file's value is char (from jsondecode).
             test.verifyEqual(string(mu.defaultScheme),"json");
         end

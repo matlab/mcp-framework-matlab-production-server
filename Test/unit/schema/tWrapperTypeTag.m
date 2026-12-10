@@ -14,7 +14,7 @@ classdef tWrapperTypeTag < matlab.unittest.TestCase
     methods (Test)
 
         function inputsTakeWhatConverts(test)
-            import prodserver.mcp.internal.Constants
+            import prodserver.mcp.internal.r1_7_1.internal.Constants
             f = @prodserver.mcp.jsonrpc.wrapperTypeSchema;
             numeric = [Constants.NumericClasses "logical"];
             for c = ["double" "int16" "logical"]
@@ -38,7 +38,7 @@ classdef tWrapperTypeTag < matlab.unittest.TestCase
         function unknownIsAnyDiscriminator(test)
             % Every class the decoder knows: not "foo".
             f = @prodserver.mcp.jsonrpc.wrapperTypeSchema;
-            all = prodserver.mcp.jsonrpc.WireSupport.classNames();
+            all = prodserver.mcp.internal.r1_7_1.jsonrpc.WireSupport.classNames();
             test.verifyEqual(string(f(string.empty, "input").enum(:))', all);
             test.verifyEqual(string(f("datetime", "input").enum(:))', all, ...
                 "Not a class the generic wrapper carries");
@@ -48,7 +48,7 @@ classdef tWrapperTypeTag < matlab.unittest.TestCase
         end
 
         function validatorsAdmit(test)
-            import prodserver.mcp.internal.Constants
+            import prodserver.mcp.internal.r1_7_1.internal.Constants
             v = @prodserver.mcp.jsonrpc.validatorClasses;
             test.verifyEqual(v("{mustBeNumeric}"), Constants.NumericClasses);
             test.verifyEqual(v("(1,:) {mustBeInteger}"), [Constants.NumericClasses "logical"]);
@@ -77,7 +77,7 @@ classdef tWrapperTypeTag < matlab.unittest.TestCase
         end
 
         function validatorsOnBothPaths(test)
-            import prodserver.mcp.internal.Constants
+            import prodserver.mcp.internal.r1_7_1.internal.Constants
             d = prodserver.mcp.internal.mcpDefinition("schemaValidated", ...
                 "schemaValidated", encoding="Invertible");
             e = prodserver.mcp.schema("schemaValidated", ...
@@ -87,7 +87,7 @@ classdef tWrapperTypeTag < matlab.unittest.TestCase
             test.verifyEqual(tags(in.a), Constants.NumericClasses, "a");
             test.verifyEqual(tags(in.b), ["char" "string" "cell"], "b");
             test.verifyEqual(tags(in.c), Constants.FloatClasses, "c");
-            test.verifyEqual(tags(in.d), prodserver.mcp.jsonrpc.WireSupport.classNames(), "d");
+            test.verifyEqual(tags(in.d), prodserver.mcp.internal.r1_7_1.jsonrpc.WireSupport.classNames(), "d");
             % The example path takes the validators too, over what it saw.
             in = e.tools.inputSchema.properties;
             test.verifyEqual(tags(in.a), Constants.NumericClasses, "example a");
@@ -136,7 +136,7 @@ classdef tWrapperTypeTag < matlab.unittest.TestCase
                 struct('type', "array", 'items', struct('type', "number")), tag))));
             w = @(c) struct('type', c, 'size', [1 2], 'data', [1 2]);
             f = @(v) prodserver.mcp.validation.toolArgumentError(t, ...
-                struct('x', v), prodserver.mcp.WireEncoding.Invertible);
+                struct('x', v), prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible);
             test.verifyEqual(f(w("int32")), "", "A numeric class converts");
             msg = f(w("banana"));
             test.verifySubstring(msg, """banana""");

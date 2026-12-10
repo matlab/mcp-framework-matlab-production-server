@@ -23,7 +23,7 @@ classdef tSchemaStructuredBI < matlab.unittest.TestCase & ...
 
             import matlab.unittest.fixtures.TemporaryFolderFixture
             import matlab.unittest.fixtures.PathFixture
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Put the schema tools on the path
             test.applyFixture(...
@@ -72,13 +72,13 @@ classdef tSchemaStructuredBI < matlab.unittest.TestCase & ...
     methods(Test)
 
         function definitionFileExists(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             defFile = fullfile(test.tempFolder, MCPConstants.DefinitionFile);
             test.verifyEqual(exist(defFile, "file"), 2, defFile);
         end
 
         function toolCountCorrect(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             def = load(fullfile(test.tempFolder, MCPConstants.DefinitionFile));
             def = def.(MCPConstants.DefinitionVariable);
             % +1 for read_mcp_resource
@@ -86,7 +86,7 @@ classdef tSchemaStructuredBI < matlab.unittest.TestCase & ...
         end
 
         function toolNamesCorrect(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             def = load(fullfile(test.tempFolder, MCPConstants.DefinitionFile));
             def = def.(MCPConstants.DefinitionVariable);
             names = cellfun(@(t)string(t.name), def.tools);
@@ -97,7 +97,7 @@ classdef tSchemaStructuredBI < matlab.unittest.TestCase & ...
         end
 
         function callComplex(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             def = load(fullfile(test.tempFolder, MCPConstants.DefinitionFile));
             def = def.(MCPConstants.DefinitionVariable);
@@ -123,7 +123,7 @@ classdef tSchemaStructuredBI < matlab.unittest.TestCase & ...
         end
 
         function callDatetime(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             def = load(fullfile(test.tempFolder, MCPConstants.DefinitionFile));
             def = def.(MCPConstants.DefinitionVariable);
@@ -149,7 +149,7 @@ classdef tSchemaStructuredBI < matlab.unittest.TestCase & ...
         end
 
         function callDuration(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             def = load(fullfile(test.tempFolder, MCPConstants.DefinitionFile));
             def = def.(MCPConstants.DefinitionVariable);
@@ -174,7 +174,7 @@ classdef tSchemaStructuredBI < matlab.unittest.TestCase & ...
         end
 
         function callTable(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             def = load(fullfile(test.tempFolder, MCPConstants.DefinitionFile));
             def = def.(MCPConstants.DefinitionVariable);
@@ -199,7 +199,7 @@ classdef tSchemaStructuredBI < matlab.unittest.TestCase & ...
         end
 
         function callTimetable(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             def = load(fullfile(test.tempFolder, MCPConstants.DefinitionFile));
             def = def.(MCPConstants.DefinitionVariable);

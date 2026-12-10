@@ -32,8 +32,8 @@ classdef tArchiveWait < MockCaller
             config = fullfile(fileparts(mfilename("fullpath")), ...
                 "tArchiveWait.yaml");
             test.Endpoint = test.startMcpServer(config);
-            prodserver.mcp.client.Adapter.create(action="clearAll");
-            test.addTeardown(@() prodserver.mcp.client.Adapter.create( ...
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(action="clearAll");
+            test.addTeardown(@() prodserver.mcp.internal.r1_7_1.client.Adapter.create( ...
                 action="clearAll"));
         end
     end
@@ -103,14 +103,14 @@ classdef tArchiveWait < MockCaller
             test.verifyError(@() prodserver.mcp.call(ep, "f", 1), ...
                 "prodserver:mcp:UnknownArchive");
             test.verifyEqual(test.posts("gone"), ...
-                1 + prodserver.mcp.internal.Constants.ArchiveRetry);
+                1 + prodserver.mcp.internal.r1_7_1.internal.Constants.ArchiveRetry);
         end
 
         function cachedRevisionStillOneWait(test)
             % With the revision cached there's no probe: the request itself
             % waits, and that is all.
             ep = test.at("gone");
-            prodserver.mcp.client.Adapter.create(ep, protocol="2026-07-28");
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(ep, protocol="2026-07-28");
             test.verifyError(@() prodserver.mcp.list(ep, "Tool", ...
                 retry=2, delay=0.1), "prodserver:mcp:UnknownArchive");
             test.verifyEqual(test.posts("gone"), 3, ...
@@ -122,7 +122,7 @@ classdef tArchiveWait < MockCaller
             % with an archive that speaks only 2025-06-18, which refuses the
             % old revision. list forgets it, probes, and succeeds.
             ep = test.at("moved");
-            prodserver.mcp.client.Adapter.create(ep, protocol="2026-07-28");
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(ep, protocol="2026-07-28");
             tools = prodserver.mcp.list(ep, "Tool", retry=2, delay=0.1);
             test.verifyEqual(string(tools{1}.name), "addNumbers");
             % tools/list refused, server/discover, initialize, initialized,
@@ -134,7 +134,7 @@ classdef tArchiveWait < MockCaller
             % The same, caught mid-redeploy: three 404s, then the refusal.
             % The wait covers the 404s, and the recovery the refusal.
             ep = test.at("late");
-            prodserver.mcp.client.Adapter.create(ep, protocol="2026-07-28");
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(ep, protocol="2026-07-28");
             tools = prodserver.mcp.list(ep, "Tool", retry=5, delay=0.1);
             test.verifyEqual(string(tools{1}.name), "addNumbers");
             test.verifyEqual(test.posts("late"), 8);

@@ -85,7 +85,7 @@ end
 function special = specialFloats(element)
 % The schema of the strings "NaN", "Inf" and "-Inf" that ELEMENT's
 % constraints admit, as a cell holding it, or {} if they admit none.
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     text = MCPConstants.SpecialFloatText;
     keep = true(size(text));
     has = @(f) isstruct(element) && isscalar(element) && any(isfield(element, f));

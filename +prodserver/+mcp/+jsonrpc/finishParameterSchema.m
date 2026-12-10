@@ -11,13 +11,13 @@ function d = finishParameterSchema(d, encoding, complete, tag)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     external = prodserver.mcp.jsonrpc.isExternalized(d);
     if external
         d.examples = MCPConstants.ByReferenceExample;
     end
-    if encoding == prodserver.mcp.WireEncoding.Invertible
+    if encoding == prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible
         if complete
             d.annotation = MCPConstants.InvertibleAnnotation;
         elseif ~external

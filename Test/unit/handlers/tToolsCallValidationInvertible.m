@@ -19,7 +19,7 @@ classdef tToolsCallValidationInvertible < prodserver.mcp.test.base.MCPHandlerBas
             test.fcnNames = ["toyPositiveTwo" "toyEnum" "toyTotal"];
             test.toolNames = test.fcnNames;
             defineTools(test,test.fcnNames,test.toolNames, ...
-                encoding=prodserver.mcp.WireEncoding.Invertible);
+                encoding=prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible);
         end
     end
 
@@ -30,7 +30,7 @@ classdef tToolsCallValidationInvertible < prodserver.mcp.test.base.MCPHandlerBas
                 args
                 tool (1,1) string = "toyPositiveTwo"
             end
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             req = test.request;
             req.Headers = [req.Headers; {MCPConstants.ContentType, ...
                 'application/json'}];

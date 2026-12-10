@@ -21,11 +21,11 @@ classdef tInternalError < prodserver.mcp.test.base.MCPHandlerBase
     methods (TestClassSetup)
 
         function prepareTools(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             test.applyFixture(prodserver.mcp.test.mixin.RequireToyTools());
             defineTools(test, test.Tool, test.Tool, ...
-                encoding=prodserver.mcp.WireEncoding.JSON);
+                encoding=prodserver.mcp.internal.r1_7_1.WireEncoding.JSON);
 
             % Break the definition: keep the tool, drop its signature.
             d = load(test.definitionFile);
@@ -43,7 +43,7 @@ classdef tInternalError < prodserver.mcp.test.base.MCPHandlerBase
     methods (Test)
 
         function brokenDefinitionIs500(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
 
             % Precondition: the fault is the one this test claims. Without

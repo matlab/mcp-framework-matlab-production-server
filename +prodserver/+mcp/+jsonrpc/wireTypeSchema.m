@@ -15,12 +15,12 @@ function schema = wireTypeSchema(matlabClass, shape)
 
     arguments
         matlabClass (1,1) string
-        shape (1,1) prodserver.mcp.jsonrpc.WireShape = ...
-            prodserver.mcp.jsonrpc.WireShape.Either
+        shape (1,1) prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape = ...
+            prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape.Either
     end
     % Here, not in the arguments block, which can't name a constant.
-    mustBeMember(matlabClass, [prodserver.mcp.internal.Constants.ConvertedClasses, ...
-        prodserver.mcp.internal.Constants.InvertibleClasses]);
+    mustBeMember(matlabClass, [prodserver.mcp.internal.r1_7_1.internal.Constants.ConvertedClasses, ...
+        prodserver.mcp.internal.r1_7_1.internal.Constants.InvertibleClasses]);
 
     switch matlabClass
         case "datetime"
@@ -31,10 +31,10 @@ function schema = wireTypeSchema(matlabClass, shape)
             array.properties.tz = struct('type', "string");
             % Bare text is ISO 8601, or NaT.
             text = struct('type', "string", 'format', ...
-                prodserver.mcp.MCPConstants.DateTimeFormat);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.DateTimeFormat);
             nat = struct('type', "string", 'enum', ...
-                {{prodserver.mcp.MCPConstants.NaTText}});
-            if shape == prodserver.mcp.jsonrpc.WireShape.Array
+                {{prodserver.mcp.internal.r1_7_1.MCPConstants.NaTText}});
+            if shape == prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape.Array
                 schema = array;
             else
                 schema = struct('anyOf', {{text, nat, array}});
@@ -105,9 +105,9 @@ end
 
 function s = byShape(shape, scalar, array)
     switch shape
-        case prodserver.mcp.jsonrpc.WireShape.Scalar
+        case prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape.Scalar
             s = scalar;
-        case prodserver.mcp.jsonrpc.WireShape.Array
+        case prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape.Array
             s = array;
         otherwise
             s = struct('anyOf', {{scalar, array}});

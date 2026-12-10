@@ -25,7 +25,7 @@ function token = encodeSession(declared)
         declared = struct()
     end
 
-    import prodserver.mcp.protocol.v20250618.Constants
+    import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
 
     if ~isstruct(declared) || ~isscalar(declared)
         declared = struct();
@@ -43,7 +43,7 @@ function token = encodeSession(declared)
 end
 
 function token = makeToken(sid, caps)
-    import prodserver.mcp.protocol.v20250618.Constants
+    import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
     json = jsonencode(struct("sid", sid, "caps", caps));
     token = Constants.SessionTokenPrefix + string( ...
         prodserver.mcp.internal.base64encode(unicode2native(json, "UTF-8"), ...
@@ -71,7 +71,7 @@ end
 function caps = frameworkOnly(declared)
 % Only the extensions the framework uses, without their settings.
     caps = struct();
-    used = matlab.lang.makeValidName(prodserver.mcp.MCPConstants.UIExtension_JSON);
+    used = matlab.lang.makeValidName(prodserver.mcp.internal.r1_7_1.MCPConstants.UIExtension_JSON);
     if isfield(declared, "extensions") && isstruct(declared.extensions) && ...
             isscalar(declared.extensions) && isfield(declared.extensions, used)
         caps.extensions.(used) = struct();

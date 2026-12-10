@@ -11,8 +11,8 @@ function [result, httpCode, httpMsg, msgHeaders] = call(jrpc, ctx)
 
 % Copyright 2025-2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
-    import prodserver.mcp.internal.ParameterKind
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.internal.ParameterKind
     import prodserver.mcp.internal.hasField
     import prodserver.mcp.jsonrpc.mcpEncode
     import prodserver.mcp.jsonrpc.mcpDecode
@@ -71,7 +71,7 @@ function [result, httpCode, httpMsg, msgHeaders] = call(jrpc, ctx)
 
     % Only one definition matching the tool name.
     t = tools{k};
-    prodserver.mcp.logging.Log.instance().setContext(tool=string(fcn));
+    prodserver.mcp.internal.r1_7_1.logging.Log.instance().setContext(tool=string(fcn));
 
     % Each call to a known tool is counted exactly once: as a call
     % (MCP_<tool>_Call) when the tool is invoked, or as a rejection
@@ -86,10 +86,10 @@ function [result, httpCode, httpMsg, msgHeaders] = call(jrpc, ctx)
     % alias is in play: a _meta declaring 2024-11-05 resolves to the
     % 2025-06-18 adapter, and reading the body would file the call under a
     % bucket supportedVersions() does not contain.
-    stem = prodserver.mcp.MCPConstants.MCPMetricPrefix + fcn;
+    stem = prodserver.mcp.internal.r1_7_1.MCPConstants.MCPMetricPrefix + fcn;
     revision = "_" + replace(version, "-", "_");
-    callMetric = stem + prodserver.mcp.MCPConstants.MCPToolCallSuffix;
-    rejectedMetric = stem + prodserver.mcp.MCPConstants.MCPToolRejectedSuffix;
+    callMetric = stem + prodserver.mcp.internal.r1_7_1.MCPConstants.MCPToolCallSuffix;
+    rejectedMetric = stem + prodserver.mcp.internal.r1_7_1.MCPConstants.MCPToolRejectedSuffix;
 
     % JRPC in MCP does not define argument order. So we (cleverly!)
     % insert order information into the definition. Assemble a cell
@@ -178,7 +178,7 @@ function [result, httpCode, httpMsg, msgHeaders] = call(jrpc, ctx)
     % Plain JSON carries datetimes as ISO 8601 text and durations as
     % seconds; the schema says which values those are. The invertible
     % encoding has its own forms, which wire decoding handles.
-    if toolEncoding == prodserver.mcp.WireEncoding.JSON
+    if toolEncoding == prodserver.mcp.internal.r1_7_1.WireEncoding.JSON
         try
             [jrpc.params.arguments, badValue] = ...
                 prodserver.mcp.jsonrpc.decodeJSONValues(t.inputSchema, ...
@@ -321,7 +321,7 @@ function [result, httpCode, httpMsg, msgHeaders] = call(jrpc, ctx)
         % describes, so that a client that checks structuredContent
         % against outputSchema, as MCP recommends, accepts it: a NaN as
         % null, a one-element array as one.
-        if toolEncoding == prodserver.mcp.WireEncoding.JSON
+        if toolEncoding == prodserver.mcp.internal.r1_7_1.WireEncoding.JSON
             encodedOut = cell(size(outArgs));
             for n = 1:numel(outArgs)
                 try

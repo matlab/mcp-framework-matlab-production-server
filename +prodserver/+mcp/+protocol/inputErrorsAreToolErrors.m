@@ -14,6 +14,6 @@ function tf = inputErrorsAreToolErrors(version)
         version (1,1) string
     end
 
-    tf = prodserver.mcp.protocol.ProtocolRegistry.instance().lookup( ...
+    tf = prodserver.mcp.internal.r1_7_1.protocol.ProtocolRegistry.instance().lookup( ...
         version).InputErrorsAreToolErrors;
 end

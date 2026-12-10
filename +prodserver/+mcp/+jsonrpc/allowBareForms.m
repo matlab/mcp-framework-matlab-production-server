@@ -18,11 +18,11 @@ function schema = allowBareForms(schema, shape)
 
     arguments
         schema
-        shape (1,1) prodserver.mcp.jsonrpc.WireShape = ...
-            prodserver.mcp.jsonrpc.WireShape.Either
+        shape (1,1) prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape = ...
+            prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape.Either
     end
 
-    if shape == prodserver.mcp.jsonrpc.WireShape.Array || ...
+    if shape == prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape.Array || ...
             ~prodserver.mcp.jsonrpc.isGenericWrapper(schema)
         return
     end

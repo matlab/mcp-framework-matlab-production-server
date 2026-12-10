@@ -3,12 +3,12 @@ classdef ContractLevelFixture < matlab.unittest.fixtures.Fixture
 % the previous level afterwards.
 %
 %   test.applyFixture(prodserver.mcp.test.mixin.ContractLevelFixture( ...
-%       prodserver.mcp.contract.Level.None));
+%       prodserver.mcp.internal.r1_7_1.contract.Level.None));
 
 % Copyright 2026 The MathWorks, Inc.
 
     properties (SetAccess = immutable)
-        Level (1,1) prodserver.mcp.contract.Level = "Memory"
+        Level (1,1) prodserver.mcp.internal.r1_7_1.contract.Level = "Memory"
     end
 
     properties (Access = private)
@@ -18,7 +18,7 @@ classdef ContractLevelFixture < matlab.unittest.fixtures.Fixture
     methods
         function fix = ContractLevelFixture(level)
             arguments
-                level (1,1) prodserver.mcp.contract.Level
+                level (1,1) prodserver.mcp.internal.r1_7_1.contract.Level
             end
             fix.Level = level;
             fix.SetupDescription = "Set the contract level to " + string(level) + ".";

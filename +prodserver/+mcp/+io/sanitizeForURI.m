@@ -4,6 +4,6 @@ function str = sanitizeForURI(str)
 
 % Copyright 2022-2026 The MathWorks, Inc.
 
-    str = replace(str, prodserver.mcp.internal.Constants.InvalidInURI, "_");
+    str = replace(str, prodserver.mcp.internal.r1_7_1.internal.Constants.InvalidInURI, "_");
 
 end

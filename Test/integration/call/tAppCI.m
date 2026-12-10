@@ -28,7 +28,7 @@ classdef tAppCI < prodserver.mcp.test.base.MCPCaller
             % A failed setup method doesn't stop the next one: without a
             % server, stop here rather than build and deploy to nowhere.
             test.assertNotEmpty(test.server, "No test server: see " + ...
-                prodserver.mcp.MCPConstants.TestServerEnvVar + ".");
+                prodserver.mcp.internal.r1_7_1.MCPConstants.TestServerEnvVar + ".");
 
             tFolder = TemporaryFolderFixture;
             test.applyFixture(tFolder);
@@ -56,7 +56,7 @@ classdef tAppCI < prodserver.mcp.test.base.MCPCaller
         function tResourceListed(test)
         % resources/list includes a ui:// resource with correct MIME type.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             resources = prodserver.mcp.list(test.endpoint, "Resource");
             uris = cellfun(@(r) string(r.uri), resources);
@@ -117,7 +117,7 @@ classdef tAppCI < prodserver.mcp.test.base.MCPCaller
         function tInitializeAdvertisesExtension(test)
         % initialize response JSON contains io.modelcontextprotocol/ui.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             json = rawJrpcCall(test, "initialize", ...
                 struct("protocolVersion", "2025-06-18", ...
@@ -168,7 +168,7 @@ classdef tAppCI < prodserver.mcp.test.base.MCPCaller
                 test.verifyEqual(status, 200, protocol);
                 decoded = jsondecode(json);
                 test.verifyEqual(decoded.error.code, ...
-                    prodserver.mcp.MCPConstants.ErrorInvalidParams, protocol);
+                    prodserver.mcp.internal.r1_7_1.MCPConstants.ErrorInvalidParams, protocol);
                 test.verifyFalse(contains(json, "integration test"), protocol);
             end
         end
@@ -195,7 +195,7 @@ classdef tAppCI < prodserver.mcp.test.base.MCPCaller
             test.verifyEqual(status, 404);
             decoded = jsondecode(json);
             test.verifyEqual(decoded.error.code, ...
-                prodserver.mcp.protocol.v20250618.Constants.ErrorSessionNotFound);
+                prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.ErrorSessionNotFound);
             test.verifyFalse(isfield(decoded, "result"));
             test.verifyEqual(echoed, "", "The unknown session ID was echoed");
         end
@@ -207,7 +207,7 @@ classdef tAppCI < prodserver.mcp.test.base.MCPCaller
                 '"},"extensions":{"io.modelcontextprotocol/ui":{}}}';
             session = test.startSession("2025-06-18", big);
             test.verifyLessThanOrEqual(strlength(session), ...
-                prodserver.mcp.protocol.v20250618.Constants.SessionTokenMaxLength);
+                prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.SessionTokenMaxLength);
             [status, json] = test.post("2025-06-18", "tools/list", "{}", session=session);
             test.verifyEqual(status, 200);
             test.verifyNotEmpty(test.listedTool(json, "uri2json"), ...
@@ -262,10 +262,10 @@ classdef tAppCI < prodserver.mcp.test.base.MCPCaller
             fields = [ContentTypeField('application/json'), ...
                 AcceptField('application/json')];
             if protocol == "2026-07-28"
-                rows = [{prodserver.mcp.MCPConstants.ProtocolVersion, char(protocol)}; ...
+                rows = [{prodserver.mcp.internal.r1_7_1.MCPConstants.ProtocolVersion, char(protocol)}; ...
                     prodserver.mcp.protocol.v20260728.messageHeaders(jsondecode(body))];
             elseif strlength(opts.session) > 0
-                rows = {prodserver.mcp.protocol.v20250618.Constants.SessionId, ...
+                rows = {prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.SessionId, ...
                     char(opts.session)};
             else
                 rows = cell(0, 2);
@@ -284,7 +284,7 @@ classdef tAppCI < prodserver.mcp.test.base.MCPCaller
             status = double(resp.StatusCode);
             json = string(native2unicode(resp.Body.Data', 'UTF-8'));
             session = "";
-            hdr = resp.getFields(prodserver.mcp.protocol.v20250618.Constants.SessionId);
+            hdr = resp.getFields(prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.SessionId);
             if ~isempty(hdr)
                 session = string(hdr.Value);
             end
@@ -315,7 +315,7 @@ classdef tAppCI < prodserver.mcp.test.base.MCPCaller
 
             import matlab.net.http.*
             import matlab.net.http.field.*
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             body.jsonrpc = "2.0";
             body.id = 1;
@@ -339,7 +339,7 @@ classdef tAppCI < prodserver.mcp.test.base.MCPCaller
 
             session = "";
             % The session header belongs to the 2025-06-18 revision.
-            hdr = resp.getFields(prodserver.mcp.protocol.v20250618.Constants.SessionId);
+            hdr = resp.getFields(prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.SessionId);
             if ~isempty(hdr)
                 session = string(hdr.Value);
             end
@@ -350,7 +350,7 @@ classdef tAppCI < prodserver.mcp.test.base.MCPCaller
 
             import matlab.net.http.*
             import matlab.net.http.field.*
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             initParams.protocolVersion = "2025-06-18";
             initParams.capabilities = struct();
@@ -368,7 +368,7 @@ classdef tAppCI < prodserver.mcp.test.base.MCPCaller
             if strlength(session) > 0
                 headers = [headers, ...
                     matlab.net.http.HeaderField( ...
-                        prodserver.mcp.protocol.v20250618.Constants.SessionId, char(session))];
+                        prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.SessionId, char(session))];
             end
 
             httpOpts = HTTPOptions('ConvertResponse', false);

@@ -16,7 +16,7 @@ classdef tOptionalCI < prodserver.mcp.test.base.MCPCaller
     methods(Test)
 
         function scalarNVP(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Many optional arguments
             fcn = "toyScalarNVOptions";
@@ -40,8 +40,8 @@ classdef tOptionalCI < prodserver.mcp.test.base.MCPCaller
             args = { year, args{:} };
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 % Validate
                 tf = prodserver.mcp.exist(endpoint,fcn,"Tool", ...
@@ -61,7 +61,7 @@ classdef tOptionalCI < prodserver.mcp.test.base.MCPCaller
 
         function scalarOptions(test)
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Many optional arguments
             fcn = "toyScalarOptions";
@@ -81,8 +81,8 @@ classdef tOptionalCI < prodserver.mcp.test.base.MCPCaller
             args = { 1999,1001,100000,"Polaris","Zeta" };
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 % Validate
                 tf = prodserver.mcp.exist(endpoint,fcn,"Tool", ...

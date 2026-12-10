@@ -31,8 +31,8 @@ classdef tJSONEncodingCI < prodserver.mcp.test.base.MCPCaller
             expected = toyScalarOne(x);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 tf = prodserver.mcp.exist(endpoint, fcn, "Tool", ...
                     delay=10, retry=5, protocol=p);
@@ -58,8 +58,8 @@ classdef tJSONEncodingCI < prodserver.mcp.test.base.MCPCaller
             [eX, eY, eZ] = toyToolOne(a, b);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 tf = prodserver.mcp.exist(endpoint, fcn, "Tool", ...
                     delay=10, retry=5, protocol=p);
@@ -91,8 +91,8 @@ classdef tJSONEncodingCI < prodserver.mcp.test.base.MCPCaller
             expected = toyScalarFour(a, c, m, x0);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 tf = prodserver.mcp.exist(endpoint, fcn, "Tool", ...
                     delay=10, retry=5, protocol=p);
@@ -117,8 +117,8 @@ classdef tJSONEncodingCI < prodserver.mcp.test.base.MCPCaller
             s = "hello world"; n = 3;
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 tf = prodserver.mcp.exist(endpoint, fcn, "Tool", ...
                     delay=10, retry=5, protocol=p);
@@ -153,8 +153,8 @@ classdef tJSONEncodingCI < prodserver.mcp.test.base.MCPCaller
             expectedReq = feval(fcn, 1999);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 tf = prodserver.mcp.exist(endpoint, fcn, "Tool", ...
                     delay=10, retry=5, protocol=p);
@@ -188,8 +188,8 @@ classdef tJSONEncodingCI < prodserver.mcp.test.base.MCPCaller
             expectedReq = feval(fcn, year);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 tf = prodserver.mcp.exist(endpoint, fcn, "Tool", ...
                     delay=10, retry=5, protocol=p);
@@ -226,8 +226,8 @@ classdef tJSONEncodingCI < prodserver.mcp.test.base.MCPCaller
             expected4 = toyScalarFour(a, c, m, x0);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 tf = prodserver.mcp.exist(endpoint, fcns(1), "Tool", ...
                     delay=10, retry=5, protocol=p);
@@ -249,7 +249,7 @@ classdef tJSONEncodingCI < prodserver.mcp.test.base.MCPCaller
         function schemaNoAnnotation(test)
             % Verify that JSON-encoded tools do NOT have wire encoding
             % instructions in their description.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             fcn = "toyScalarOne";
             archive = "jsonEncNoAnnot";
@@ -301,8 +301,8 @@ classdef tJSONEncodingCI < prodserver.mcp.test.base.MCPCaller
             [eMag, eNorm, eCount] = schemaVectorNoBlock(v);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 tf = prodserver.mcp.exist(endpoint, fcn, "Tool", ...
                     delay=10, retry=5, protocol=p);
@@ -346,8 +346,8 @@ classdef tJSONEncodingCI < prodserver.mcp.test.base.MCPCaller
             [~, eTotalSec] = schemaDurationNoBlock(h, m, s);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 tf = prodserver.mcp.exist(endpoint, fcn, "Tool", ...
                     delay=10, retry=5, protocol=p);
@@ -387,8 +387,8 @@ classdef tJSONEncodingCI < prodserver.mcp.test.base.MCPCaller
             [~, eDow, eSerial] = schemaDatetimeNoBlock(year, month, day);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 tf = prodserver.mcp.exist(endpoint, fcn, "Tool", ...
                     delay=10, retry=5, protocol=p);
@@ -411,7 +411,7 @@ classdef tJSONEncodingCI < prodserver.mcp.test.base.MCPCaller
         % Build and call a tool with externalized args under JSON encoding.
         % Externalized variables are always passed as file:// URIs.
 
-            import prodserver.mcp.io.MarshallURI
+            import prodserver.mcp.internal.r1_7_1.io.MarshallURI
 
             fcn = "allIndirect";
             archive = "jsonEncExternal";
@@ -444,8 +444,8 @@ classdef tJSONEncodingCI < prodserver.mcp.test.base.MCPCaller
             serialize(m, dFile, {d});
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 tf = prodserver.mcp.exist(endpoint, fcn, "Tool", ...
                     delay=10, retry=5, protocol=p);

@@ -12,7 +12,7 @@ classdef tClientV20260728 < MockCaller
             config = fullfile(fileparts(mfilename("fullpath")), ...
                 "tClientV20260728.yaml");
             test.Endpoint = test.startMcpServer(config);
-            prodserver.mcp.client.Adapter.create(action="clearAll");
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(action="clearAll");
         end
     end
 
@@ -67,7 +67,7 @@ classdef tClientV20260728 < MockCaller
         end
 
         function tAutoDetectSelectsV20260728(test)
-            client = prodserver.mcp.client.Adapter.create( ...
+            client = prodserver.mcp.internal.r1_7_1.client.Adapter.create( ...
                 test.Endpoint, protocol="discover");
             test.verifyEqual(client.Version, "2026-07-28");
         end

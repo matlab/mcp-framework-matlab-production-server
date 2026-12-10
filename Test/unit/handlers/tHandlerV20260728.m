@@ -43,7 +43,7 @@ classdef tHandlerV20260728 < matlab.unittest.TestCase
                 body
                 headers = cell(0,2)
             end
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             req = test.baseRequest;
             req.Headers = [req.Headers; ...
@@ -69,7 +69,7 @@ classdef tHandlerV20260728 < matlab.unittest.TestCase
 
         function body = wellFormedBody(test, id, method)
         %wellFormedBody A request whose _meta declares everything required.
-            C = prodserver.mcp.protocol.v20260728.Constants;
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
             body = test.metaBody(id, method, sprintf( ...
                 '"%s": "%s", "%s": {}', ...
                 C.MetaProtocolVersion_JSON, C.Version, ...
@@ -82,9 +82,9 @@ classdef tHandlerV20260728 < matlab.unittest.TestCase
         %   post's whole purpose is to send exactly the headers a test names
         %   and the header set is part of what several tests assert. None of
         %   the methods used here names a thing, so Mcp-Name never applies.
-            C = prodserver.mcp.protocol.v20260728.Constants;
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
             rows = {
-                prodserver.mcp.MCPConstants.ProtocolVersion, char(C.Version)
+                prodserver.mcp.internal.r1_7_1.MCPConstants.ProtocolVersion, char(C.Version)
                 C.McpMethod, char(method)
                 };
         end
@@ -116,7 +116,7 @@ classdef tHandlerV20260728 < matlab.unittest.TestCase
         % because a field lost on the way to JSON is as missing as one
         % never set.
             import prodserver.mcp.internal.hasField
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             decoded = test.post(test.wellFormedBody(2, "server/discover"), ...
                 test.requiredHeaders("server/discover"));
@@ -139,10 +139,10 @@ classdef tHandlerV20260728 < matlab.unittest.TestCase
         % entirely, since a missing required header raises the same
         % identifier -- and as of Phase 3 that is no longer hypothetical.
             import prodserver.mcp.internal.hasField
-            C = prodserver.mcp.protocol.v20260728.Constants;
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
 
             decoded = test.post(test.wellFormedBody(7, "tools/list"), ...
-                {prodserver.mcp.MCPConstants.ProtocolVersion, ...
+                {prodserver.mcp.internal.r1_7_1.MCPConstants.ProtocolVersion, ...
                     char(C.Version); ...
                  C.McpMethod, 'tools/call'});
 
@@ -156,9 +156,9 @@ classdef tHandlerV20260728 < matlab.unittest.TestCase
         % clientCapabilities a -32602 from this revision's own mapper rather
         % than an unattributable request. The distinction matters: both are
         % 400, but only one of them tells the client which member to add.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
-            C = prodserver.mcp.protocol.v20260728.Constants;
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
 
             % Every required header present and correct, so the only fault
             % in this request is the one being asserted. validateMeta runs

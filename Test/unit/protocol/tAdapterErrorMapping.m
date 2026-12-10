@@ -21,7 +21,7 @@ classdef tAdapterErrorMapping < matlab.unittest.TestCase
 % Copyright 2026 The MathWorks, Inc.
 
     properties (Constant, Access = private)
-        Registry = prodserver.mcp.protocol.ProtocolRegistry.instance()
+        Registry = prodserver.mcp.internal.r1_7_1.protocol.ProtocolRegistry.instance()
     end
 
     properties (TestParameter)
@@ -33,7 +33,7 @@ classdef tAdapterErrorMapping < matlab.unittest.TestCase
 
     methods (Static, TestParameterDefinition)
         function version = registeredVersions()
-            vs = prodserver.mcp.protocol.ProtocolRegistry.instance( ...
+            vs = prodserver.mcp.internal.r1_7_1.protocol.ProtocolRegistry.instance( ...
                 ).supportedVersions();
             version = struct();
             for v = reshape(vs, 1, [])
@@ -69,7 +69,7 @@ classdef tAdapterErrorMapping < matlab.unittest.TestCase
             %
             % The list is iterated rather than restated, so adding a seventh
             % identifier to clientMistakes covers it on every revision at once.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             ids = prodserver.mcp.protocol.clientMistakes();
             test.assertNotEmpty(ids);
@@ -91,7 +91,7 @@ classdef tAdapterErrorMapping < matlab.unittest.TestCase
             [result, httpCode, httpMsg] = ...
                 test.mapped(version, 'some:deliberately:UnmappedError');
             test.verifyEqual(result.error.code, ...
-                prodserver.mcp.MCPConstants.ErrorInternalError);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.ErrorInternalError);
             test.verifyEqual(httpCode, 500);
             test.verifyEqual(httpMsg, 'Internal Server Error');
         end
@@ -139,7 +139,7 @@ classdef tAdapterErrorMapping < matlab.unittest.TestCase
             % express. Stated as "not all the same" rather than as two
             % literals: that is the claim the shared mapper would violate,
             % and it survives a third revision whichever status it picks.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             versions = test.Registry.versionsNewestFirst();
             statuses = zeros(1, numel(versions));

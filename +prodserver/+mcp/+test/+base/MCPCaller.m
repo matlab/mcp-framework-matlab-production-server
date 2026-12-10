@@ -7,7 +7,7 @@ classdef MCPCaller < matlab.unittest.TestCase
         % so an added adapter is exercised by the integration suites without
         % a test edit. See MCPHandlerBase.protocolParam, which does the same
         % for the unit suites and explains why it matters.
-        Protocols = prodserver.mcp.protocol.ProtocolRegistry.instance( ...
+        Protocols = prodserver.mcp.internal.r1_7_1.protocol.ProtocolRegistry.instance( ...
             ).supportedVersions()
     end
 
@@ -35,7 +35,7 @@ classdef MCPCaller < matlab.unittest.TestCase
 
             % The data folder may be set by an environment variable.
             if isempty(opt.data)
-                dataF = getenv(prodserver.mcp.MCPConstants.TestDataFolderEnvVar);
+                dataF = getenv(prodserver.mcp.internal.r1_7_1.MCPConstants.TestDataFolderEnvVar);
                 if isempty(dataF)
                     if ~isempty(opt.temp)
                         test.dataFolder = opt.temp;
@@ -56,10 +56,10 @@ classdef MCPCaller < matlab.unittest.TestCase
             % The environment variable MW_MCP_MPS_TEST_SERVER must be set
             % to a valid, active MPS server instance endpoint.
 
-            test.server = getenv(prodserver.mcp.MCPConstants.TestServerEnvVar);
+            test.server = getenv(prodserver.mcp.internal.r1_7_1.MCPConstants.TestServerEnvVar);
 
             test.assertTrue(~isempty(test.server), ...
-  "Set environment variable " + prodserver.mcp.MCPConstants.TestServerEnvVar + ...
+  "Set environment variable " + prodserver.mcp.internal.r1_7_1.MCPConstants.TestServerEnvVar + ...
   " to network address of MPS instance to be used for testing.");
 
             % Setting the MW_MULTIMCOS_MODE environment variable to true
@@ -68,9 +68,9 @@ classdef MCPCaller < matlab.unittest.TestCase
             % No way to make this check yet -- should be able to ask MPS
             % what mode the workers are running in.
 
-            % mode = getenv(prodserver.mcp.internal.Constants.MultiMCOSEnvVar);
+            % mode = getenv(prodserver.mcp.internal.r1_7_1.internal.Constants.MultiMCOSEnvVar);
             % if isempty(mode) || strlength(mode) == 0 || (mode ~= "1" && mode ~= "true")
-            %     warning("Set " + prodserver.mcp.internal.Constants.MultiMCOSEnvVar + ...
+            %     warning("Set " + prodserver.mcp.internal.r1_7_1.internal.Constants.MultiMCOSEnvVar + ...
             %         " to ""true"" for more reliable testing. Tests may " +...
             %         " spuriously fail otherwise. After setting the " + ...
             %         "variable restart MATLB Production Server for the " + ...

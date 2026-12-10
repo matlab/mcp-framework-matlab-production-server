@@ -21,7 +21,7 @@ classdef tHeaderSentinel < matlab.unittest.TestCase
 
     methods (TestMethodSetup)
         function loadConstants(test)
-            test.C = prodserver.mcp.protocol.v20260728.Constants;
+            test.C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
         end
     end
 

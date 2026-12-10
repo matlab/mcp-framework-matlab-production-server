@@ -10,7 +10,7 @@ classdef tPrepareResponse < matlab.unittest.TestCase
         % No Content-Length (Production Server sends its own, so ours went out
         % as a second one -- XD17), no repeated header, and Content-Type
         % exactly when there is a body (XD27).
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             names = lower(string(response.Headers(:,1)));
             test.verifyFalse(any(names == lower(MCPConstants.ContentLength)), ...
                 "The handler must not set Content-Length");
@@ -30,14 +30,14 @@ classdef tPrepareResponse < matlab.unittest.TestCase
         function pingResponse(test)
             % Used to assert Content-Length equal to the body's size. That
             % header was the duplicate.
-            data = prodserver.mcp.MCPConstants.Pong;
+            data = prodserver.mcp.internal.r1_7_1.MCPConstants.Pong;
             contentType = 'text/plain';
             response = prodserver.mcp.internal.prepareResponse(200,'OK',...
                 ct=contentType,body=data);
 
             test.verifyHeaderShape(response);
             test.verifyEqual(prodserver.mcp.internal.getHeaderValue(...
-                prodserver.mcp.MCPConstants.ContentType,response.Headers), ...
+                prodserver.mcp.internal.r1_7_1.MCPConstants.ContentType,response.Headers), ...
                 contentType);
             test.verifyEqual(response.Body, unicode2native(char(data),"UTF-8"));
         end
@@ -66,7 +66,7 @@ classdef tPrepareResponse < matlab.unittest.TestCase
             test.verifyEqual(prodserver.mcp.internal.getHeaderValue( ...
                 'Allow', response.Headers), 'GET, POST');
             test.verifyEqual(prodserver.mcp.internal.getHeaderValue( ...
-                prodserver.mcp.protocol.v20250618.Constants.SessionId, ...
+                prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.SessionId, ...
                 response.Headers), 'abc');
         end
     end

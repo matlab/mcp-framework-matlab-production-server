@@ -1,0 +1,47 @@
+# A mock MATLAB Production Server for tDeployGuard: deploy's check that an
+# archive's framework classes won't clash with another archive's in a worker.
+# Its discovery API lists three archives:
+#   devA  an MCP archive built with a development build, dev-aaa
+#   rel   an MCP archive built with release 1.7.1, whose classes carry the release
+#   web   not an MCP archive: no mcpHandler among its functions
+# deploy reads their builds from mcpHandler's help (frameworkIdentityHelp). No
+# archive answers ping: the check doesn't send any.
+routes:
+  - path: /api/health
+    methods:
+      - GET
+    request:
+      - body: ""
+        response:
+          status: 200
+          body: {"status": "ok"}
+  - path: /api/archives
+    methods:
+      - GET
+      - POST
+      - PUT
+    request:
+      # uploadCTF's ?ctf= query (action, result, archive: not installed, so
+      # upload uses POST); the mock ignores the query string.
+      - body: ""
+        response:
+          status: 200
+          body: {"action": "list", "result": false, "archive": "none"}
+      - anybody: true
+        response:
+          status: 200
+          body: {"action": "upload", "result": true}
+  - path: /api/discovery
+    methods:
+      - GET
+    request:
+      - body: ""
+        response:
+          status: 200
+          body: {"discoverySchemaVersion": "1.0.0", "archives": {
+            "devA": {"archiveUuid": "devA_5338a235-078d-4d43-9b66-b27ee2feeb64", "functions": {
+              "prodserver.mcp.internal.mcpHandler": {"signatures": [{"help": "Model Context Protocol entry point enabling AI agents to invoke MCP tools. MCP-Framework-Identity: dev-aaa. MCP-Versions: 2025-06-18, 2026-07-28", "inputs": [], "outputs": []}]}}},
+            "rel": {"archiveUuid": "rel_5338a235-078d-4d43-9b66-b27ee2feeb64", "functions": {
+              "prodserver.mcp.internal.mcpHandler": {"signatures": [{"help": "Model Context Protocol entry point enabling AI agents to invoke MCP tools. MCP-Framework-Identity: 1.7.1. MCP-Versions: 2025-06-18, 2026-07-28", "inputs": [], "outputs": []}]}}},
+            "web": {"archiveUuid": "web_5338a235-078d-4d43-9b66-b27ee2feeb64", "functions": {
+              "compute": {"signatures": [{"help": "Adds two numbers", "inputs": [], "outputs": []}]}}}}}

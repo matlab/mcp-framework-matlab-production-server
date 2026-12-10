@@ -14,7 +14,7 @@ function tf = isGenericWrapper(schema)
 % Copyright 2026 The MathWorks, Inc.
 
     import prodserver.mcp.internal.hasField
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
     % A schema of wireTypeSchema's names exactly one of its classes; a
     % generic wrapper's tag may list them among many (see wrapperTypeSchema).
     % Every wrapper has a type as well as data; an object that has only

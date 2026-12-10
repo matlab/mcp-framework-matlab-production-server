@@ -31,7 +31,7 @@ classdef tExternal < matlab.unittest.TestCase & ...
     methods (Test)
 
         function optionalAndExternal(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
 
             % Generate a wrapper for optInExtOut

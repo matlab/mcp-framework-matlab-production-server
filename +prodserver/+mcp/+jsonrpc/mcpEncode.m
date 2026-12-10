@@ -5,7 +5,7 @@ function encoded = mcpEncode(encoding, varargin)
 %   to the specified wire encoding strategy and returns a cell array of
 %   encoded values.
 %
-%   ENCODING is a prodserver.mcp.WireEncoding value:
+%   ENCODING is a prodserver.mcp.internal.r1_7_1.WireEncoding value:
 %     Invertible — full typed-wrapper encoding (lossless round-trip)
 %     JSON       — bare jsonencode-compatible values (no wrappers)
 %
@@ -14,10 +14,10 @@ function encoded = mcpEncode(encoding, varargin)
 % Copyright 2026 The MathWorks, Inc.
 
     switch encoding
-        case prodserver.mcp.WireEncoding.Invertible
+        case prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible
             encoded = cellfun(@prodserver.mcp.jsonrpc.mcpWireEncodeValue, ...
                 varargin, UniformOutput=false);
-        case prodserver.mcp.WireEncoding.JSON
+        case prodserver.mcp.internal.r1_7_1.WireEncoding.JSON
             % jsonencode would write datetimes and durations as
             % locale-dependent display text, and a timetable as {}.
             encoded = cellfun(@prodserver.mcp.jsonrpc.plainJSONValue, ...

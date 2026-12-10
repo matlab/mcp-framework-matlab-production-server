@@ -15,15 +15,15 @@ classdef tSanitizeForURI < matlab.unittest.TestCase
             % The full reserved set as one substring collapses to a string
             % of only '_' characters.
             import prodserver.mcp.io.sanitizeForURI
-            allBad = strjoin(prodserver.mcp.internal.Constants.InvalidInURI',"");
+            allBad = strjoin(prodserver.mcp.internal.r1_7_1.internal.Constants.InvalidInURI',"");
             test.verifyEqual(sanitizeForURI(allBad), ...
-                string(repelem('_', numel(prodserver.mcp.internal.Constants.InvalidInURI))));
+                string(repelem('_', numel(prodserver.mcp.internal.r1_7_1.internal.Constants.InvalidInURI))));
         end
 
         function tReplacesSingleReservedChar(test)
             % Intended behavior: each reserved character is replaced individually.
             import prodserver.mcp.io.sanitizeForURI
-            rc = char(prodserver.mcp.internal.Constants.InvalidInURI);
+            rc = char(prodserver.mcp.internal.r1_7_1.internal.Constants.InvalidInURI);
             N = numel(rc);
             for n = 1:numel(rc)
                 test.verifyEqual(sanitizeForURI("a"+string(rc(n))+"b"+string(rc(N-n+1))+"c"), "a_b_c");

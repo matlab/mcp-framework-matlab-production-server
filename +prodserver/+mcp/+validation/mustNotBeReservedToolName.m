@@ -24,7 +24,7 @@ function mustNotBeReservedToolName(name, kind)
         kind (1,1) string {mustBeMember(kind, ["tool", "function"])} = "tool"
     end
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     reserved = [MCPConstants.ReadResourceTool, MCPConstants.Uri2JsonTool];
     names = name(:)';

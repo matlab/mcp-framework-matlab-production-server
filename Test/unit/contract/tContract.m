@@ -11,22 +11,22 @@ classdef tContract < matlab.unittest.TestCase
         function defaultIsMemoryOutsideMPS(test)
             freshRead(test, "", "");
             test.verifyEqual(prodserver.mcp.contract.internal.configuredLevel(), ...
-                prodserver.mcp.contract.Level.Memory);
+                prodserver.mcp.internal.r1_7_1.contract.Level.Memory);
         end
 
         function defaultIsNoneOnAnMPSWorker(test)
             freshRead(test, "", "C:\mps\instance\endpoint");
             test.verifyEqual(prodserver.mcp.contract.internal.configuredLevel(), ...
-                prodserver.mcp.contract.Level.None);
+                prodserver.mcp.internal.r1_7_1.contract.Level.None);
         end
 
         function environmentOverridesEitherDefault(test)
             freshRead(test, "storage", "C:\mps\instance\endpoint");
             test.verifyEqual(prodserver.mcp.contract.internal.configuredLevel(), ...
-                prodserver.mcp.contract.Level.Storage);
+                prodserver.mcp.internal.r1_7_1.contract.Level.Storage);
             freshRead(test, " None ", "");
             test.verifyEqual(prodserver.mcp.contract.internal.configuredLevel(), ...
-                prodserver.mcp.contract.Level.None);
+                prodserver.mcp.internal.r1_7_1.contract.Level.None);
         end
 
         function unknownValueIsLoggedAndUsesTheDefault(test)
@@ -34,7 +34,7 @@ classdef tContract < matlab.unittest.TestCase
             captured = test.applyFixture(prodserver.mcp.test.mixin.LogCapture());
             level = test.verifyWarningFree( ...
                 @() prodserver.mcp.contract.internal.configuredLevel());
-            test.verifyEqual(level, prodserver.mcp.contract.Level.Memory);
+            test.verifyEqual(level, prodserver.mcp.internal.r1_7_1.contract.Level.Memory);
             test.verifyNumElements(captured.Lines, 1);
             test.verifyEqual(captured.Streams, 2, "a warning goes to stderr");
             test.verifySubstring(captured.Lines(1), "[mcp:warning] prodserver:mcp:ContractLevelUnknown");
@@ -49,11 +49,11 @@ classdef tContract < matlab.unittest.TestCase
             prodserver.mcp.contract.internal.configuredLevel();
             setenv("MW_MPS_MCP_CONTRACTS", "None");
             test.verifyEqual(prodserver.mcp.contract.internal.configuredLevel(), ...
-                prodserver.mcp.contract.Level.Storage);
+                prodserver.mcp.internal.r1_7_1.contract.Level.Storage);
         end
 
         function enforceIncludesEveryCheaperLevel(test)
-            import prodserver.mcp.contract.Level
+            import prodserver.mcp.internal.r1_7_1.contract.Level
             import prodserver.mcp.contract.enforce
             test.applyFixture(prodserver.mcp.test.mixin.ContractLevelFixture(Level.Memory));
             test.verifyTrue(enforce(Level.None));
@@ -62,7 +62,7 @@ classdef tContract < matlab.unittest.TestCase
         end
 
         function enforceAtNoneRunsNoGuardedCheck(test)
-            import prodserver.mcp.contract.Level
+            import prodserver.mcp.internal.r1_7_1.contract.Level
             import prodserver.mcp.contract.enforce
             test.applyFixture(prodserver.mcp.test.mixin.ContractLevelFixture(Level.None));
             test.verifyFalse(enforce(Level.Memory));
@@ -75,7 +75,7 @@ classdef tContract < matlab.unittest.TestCase
         end
 
         function fixtureRestoresThePreviousLevel(test)
-            import prodserver.mcp.contract.Level
+            import prodserver.mcp.internal.r1_7_1.contract.Level
             before = prodserver.mcp.contract.internal.configuredLevel();
             other = Level.Storage;
             if before == other, other = Level.None; end

@@ -41,7 +41,7 @@ function [code, httpCode, httpMsg, data] = mapPreDetectionError(me, jrpc, reques
         attributed = []
     end
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     data = [];
     id = string(me.identifier);

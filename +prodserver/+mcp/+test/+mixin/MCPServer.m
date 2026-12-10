@@ -36,18 +36,18 @@ classdef MCPServer < handle
                 opts.body = []
                 % A session ID the server issued: it answers others with 404.
                 opts.sessionID string = prodserver.mcp.test.sessionToken()
-                opts.protocol string = prodserver.mcp.protocol.v20250618.Constants.Version
+                opts.protocol string = prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.Version
             end
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             req = mcp.baseRequest;
             body = opts.body;
 
-            if opts.protocol == prodserver.mcp.protocol.v20250618.Constants.Version
+            if opts.protocol == prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.Version
                 % The caller's session id, not protocolEnvelope's fresh one.
                 req.Headers = [req.Headers; ...
-                    { prodserver.mcp.protocol.v20250618.Constants.SessionId ...
+                    { prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.SessionId ...
                       opts.sessionID} ];
             elseif ~isempty(body)
                 [rows, s] = prodserver.mcp.test.protocolEnvelope( ...
@@ -59,11 +59,11 @@ classdef MCPServer < handle
                     {MCPConstants.ProtocolVersion, char(opts.protocol)}];
             end
 
-            req.Path = "/" + server + prodserver.mcp.MCPConstants.MCP;
+            req.Path = "/" + server + prodserver.mcp.internal.r1_7_1.MCPConstants.MCP;
 
             if ~isempty(body)
                 req.Headers = [req.Headers; {MCPConstants.ContentType, ...
-                    char(prodserver.mcp.internal.Constants.MIMETypeJSON)}];
+                    char(prodserver.mcp.internal.r1_7_1.internal.Constants.MIMETypeJSON)}];
                 req.Method = "POST";  % Because there's a body
                 % Content-Length counts bytes, not characters.
                 req.Body = unicode2native(body,"UTF-8");

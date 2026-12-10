@@ -19,7 +19,7 @@ function resource = resourceDefinition(resourceList)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
     import prodserver.mcp.internal.hasField
 
     resource = resourceList;
@@ -28,7 +28,7 @@ function resource = resourceDefinition(resourceList)
     end
 
     % Build a MarshallURI object to import data from files and references.
-    m = prodserver.mcp.io.MarshallURI;
+    m = prodserver.mcp.internal.r1_7_1.io.MarshallURI;
 
     % Set defaults and capture the contents of file-based resources.
     for n = 1:numel(resource)
@@ -73,7 +73,7 @@ function [resource,name] = fetchIndirectContents(resource,marshaller)
 %   * If there's a reference field, fetch the data at the reference using
 %     the marshaller.
 
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
     import prodserver.mcp.internal.hasField
 
     % Suggested name for the resource -- based lightly on location.
@@ -112,11 +112,11 @@ function resource = fileContents(resource,marshaller)
 % Get the contents of a file-based resource. Binary files are read as a
 % uint8 row vector. Text and binary are told apart by the same rule the
 % resources/read handler uses, so application/json and friends are text.
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
     import prodserver.mcp.internal.hasField
 
     if hasField(resource,"import")     
-        loc = prodserver.mcp.io.uri.File.Path2FileURI(resource.contents);
+        loc = prodserver.mcp.internal.r1_7_1.io.uri.File.Path2FileURI(resource.contents);
         resource.contents = deserialize(marshaller,loc,import=resource.import);
     elseif hasField(resource,"mimeType") && ...
             ~prodserver.mcp.jsonrpc.isMIMETypeText(resource.mimeType)

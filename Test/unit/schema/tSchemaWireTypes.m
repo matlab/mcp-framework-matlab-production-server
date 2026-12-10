@@ -20,7 +20,7 @@ classdef tSchemaWireTypes < matlab.unittest.TestCase
         % Classification
 
         function supportByClass(test)
-            import prodserver.mcp.jsonrpc.WireSupport
+            import prodserver.mcp.internal.r1_7_1.jsonrpc.WireSupport
             support = @WireSupport.of;
             test.verifyEqual(support("double"), WireSupport.JSON);
             test.verifyEqual(support("single"), WireSupport.JSON);
@@ -151,7 +151,7 @@ classdef tSchemaWireTypes < matlab.unittest.TestCase
             complexSchema = observe(1+2i, "Invertible");
             test.verifyEqual(complexSchema, observe(3, "Invertible"));
             test.verifyFalse(contains(jsonencode(observe(struct('z', 2i), ...
-                "Invertible")), prodserver.mcp.internal.Constants.ComplexTag), ...
+                "Invertible")), prodserver.mcp.internal.r1_7_1.internal.Constants.ComplexTag), ...
                 "in a struct field");
 
             % Complex and real examples: one schema, as for real alone.
@@ -327,7 +327,7 @@ classdef tSchemaWireTypes < matlab.unittest.TestCase
             test.verifyEqual(observe([1 Inf], "Invertible"), ...
                 observe([1 2], "Invertible"));
             test.verifyFalse(contains(jsonencode(observe(struct('z', Inf), ...
-                "Invertible")), prodserver.mcp.internal.Constants.InfiniteTag), ...
+                "Invertible")), prodserver.mcp.internal.r1_7_1.internal.Constants.InfiniteTag), ...
                 "in a struct field");
             % Infinite and finite examples: one schema.
             defs = prodserver.mcp.schema("schemaWireAny", ...
@@ -350,7 +350,7 @@ classdef tSchemaWireTypes < matlab.unittest.TestCase
 
             p = observe(minutes(5), "JSON");
             test.verifyEqual(string(p.type), ["number"; "null"]);
-            test.verifyEqual(p.(prodserver.mcp.MCPConstants.MatlabClass_Field), ...
+            test.verifyEqual(p.(prodserver.mcp.internal.r1_7_1.MCPConstants.MatlabClass_Field), ...
                 "duration");
 
             p = observe(struct('when', datetime(2026,1,1)), "JSON");
@@ -366,7 +366,7 @@ classdef tSchemaWireTypes < matlab.unittest.TestCase
             test.verifyEqual(p.dn.type, "array", "(1,:) datetime");
             test.verifyEqual(p.dn.items.format, "date-time");
             test.verifyEqual(p.d3.minItems, 3, "(1,3) duration");
-            test.verifyEqual(p.d3.items.(prodserver.mcp.MCPConstants.MatlabClass_Field), ...
+            test.verifyEqual(p.d3.items.(prodserver.mcp.internal.r1_7_1.MCPConstants.MatlabClass_Field), ...
                 "duration");
             o = defs.tools.outputSchema.properties;
             test.verifyEqual(o.later.format, "date-time", "a datetime output");
@@ -423,7 +423,7 @@ classdef tSchemaWireTypes < matlab.unittest.TestCase
         function observedCellIsArray(test)
             p = observe({1, 'a'}, "JSON");
             test.verifyEqual(p.type, "array");
-            test.verifyFalse(isfield(p, prodserver.mcp.internal.Constants.ElementsTag));
+            test.verifyFalse(isfield(p, prodserver.mcp.internal.r1_7_1.internal.Constants.ElementsTag));
         end
 
         function observedTypemapApplies(test)
@@ -437,7 +437,7 @@ classdef tSchemaWireTypes < matlab.unittest.TestCase
 
         function shapeFromSize(test)
             % schemaWireTimes declares (1,1), (1,:) and (1,3).
-            import prodserver.mcp.jsonrpc.WireShape
+            import prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape
             in = prodserver.mcp.internal.metafunction("schemaWireTimes").Signature.Inputs;
             test.verifyEqual(WireShape.fromSize([]), WireShape.Either);
             test.verifyEqual(WireShape.fromSize(in(1).Validation.Size), WireShape.Scalar);
@@ -451,7 +451,7 @@ classdef tSchemaWireTypes < matlab.unittest.TestCase
                 prodserver.mcp.internal.packageFolder(), "+prodserver", ...
                 "+mcp", "+jsonrpc", "wireEncodingArgTemplate.json")));
             test.verifyEqual(string(t.annotation), ...
-                prodserver.mcp.MCPConstants.InvertibleAnnotation);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.InvertibleAnnotation);
         end
 
         function wrapperAlternatives(test)

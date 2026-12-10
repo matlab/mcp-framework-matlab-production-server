@@ -5,6 +5,6 @@ function tf = isPrimitiveType(x)
 
     tf = false(size(x));
     if prodserver.mcp.validation.istext(x)
-        tf = ismember(x,prodserver.mcp.internal.Constants.primitiveType);
+        tf = ismember(x,prodserver.mcp.internal.r1_7_1.internal.Constants.primitiveType);
     end
 end

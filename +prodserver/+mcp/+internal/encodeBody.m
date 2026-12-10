@@ -27,7 +27,7 @@ function msg = encodeBody(msg)
         if hasField(msg,"Headers")
             hName = "Headers";
             bodyCT = prodserver.mcp.internal.getHeaderValue(...
-                prodserver.mcp.MCPConstants.ContentType, msg.Headers);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.ContentType, msg.Headers);
         elseif hasField(msg,"Header")
             hName = "Header";
             if ischar(msg.Header(1).Name)
@@ -36,13 +36,13 @@ function msg = encodeBody(msg)
                 hNameList = [msg.Header.Name];
             end
             contentPos = matches(hNameList, ...
-                prodserver.mcp.MCPConstants.ContentType);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.ContentType);
             if ~isempty(contentPos) && nnz(contentPos) > 0
                 bodyCT = msg.Header(contentPos).Value;
             end
         end
 
-        if startsWith(bodyCT,prodserver.mcp.internal.Constants.MIMETypeJSON)
+        if startsWith(bodyCT,prodserver.mcp.internal.r1_7_1.internal.Constants.MIMETypeJSON)
             data = jsonencode(data);
             if mps
                 data = unicode2native(data,"UTF-8");
@@ -66,6 +66,6 @@ function msg = encodeBody(msg)
         w = whos("data");
         len = char(string(w.bytes));
         msg.(hName) = prodserver.mcp.internal.setHeaderValue(msg.(hName),...
-            prodserver.mcp.MCPConstants.ContentLength,{len});
+            prodserver.mcp.internal.r1_7_1.MCPConstants.ContentLength,{len});
     end
 end

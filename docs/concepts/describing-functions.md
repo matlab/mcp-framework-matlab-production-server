@@ -248,7 +248,7 @@ Without `example`, the framework builds the description from the source alone, s
 | An input block, if the function has inputs | `prodserver:mcp:InputArgBlockRequired` |
 | An output block, if the function has outputs | `prodserver:mcp:OutputArgBlockRequired` |
 | A declaration in the block for every input or output | `prodserver:mcp:InputBlockSizeMismatch` or `prodserver:mcp:OutputBlockSizeMismatch` |
-| A comment for every declared argument | `prodserver:mcp:ArgumentDescriptionMissing` |
+| A comment for every declared argument, with text besides its `%#schema` line | `prodserver:mcp:ArgumentDescriptionMissing` |
 
 With `example`, none of these is required. The framework uses whatever blocks and comments it finds, and the examples supply the rest. A function with no comment gets its name as its tool description.
 

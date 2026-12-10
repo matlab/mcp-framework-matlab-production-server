@@ -28,8 +28,8 @@ classdef tMcpPostHeaders < matlab.unittest.TestCase
         function protocolHeadersStayWithoutAccept(test)
             % Deliberately not added there: its one production caller
             % POSTs text/plain to the non-MCP signature handler.
-            for c = {prodserver.mcp.client.v20250618.Adapter("http://h:1/a/mcp"), ...
-                     prodserver.mcp.client.v20260728.Adapter("http://h:1/a/mcp")}
+            for c = {prodserver.mcp.internal.r1_7_1.client.v20250618.Adapter("http://h:1/a/mcp"), ...
+                     prodserver.mcp.internal.r1_7_1.client.v20260728.Adapter("http://h:1/a/mcp")}
                 h = c{1}.protocolHeaders();
                 test.verifyFalse(any(strcmpi(string([h.Name]), "Accept")));
             end

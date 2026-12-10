@@ -14,9 +14,9 @@ function parameters = argumentSchema(parameters)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.internal.Constants
-    import prodserver.mcp.internal.SchemaInjection
-    import prodserver.mcp.internal.SchemaOrigin
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.SchemaInjection
+    import prodserver.mcp.internal.r1_7_1.internal.SchemaOrigin
 
     function [schema,inject,line] = findSchema(comment,p)
     % Search the comment lines for p to find a line that specifies the

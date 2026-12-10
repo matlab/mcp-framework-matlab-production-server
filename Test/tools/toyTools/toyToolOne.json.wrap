@@ -27,7 +27,7 @@ function toyToolOneMCP(a,bURL,out)
         % Not quite so much
         out.zURL (1,1) string  = ""
     end
-    !marshalVar = prodserver.mcp.io.MarshallURI();
+    !marshalVar = prodserver.mcp.internal.r1_7_1.io.MarshallURI();
     % deserialize always returns a cell array.
     b = deserialize(!marshalVar,bURL);
     b = b{1};

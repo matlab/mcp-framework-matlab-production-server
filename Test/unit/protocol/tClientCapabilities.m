@@ -1,5 +1,5 @@
 classdef tClientCapabilities < matlab.unittest.TestCase
-% Test prodserver.mcp.protocol.ClientCapabilities.
+% Test prodserver.mcp.internal.r1_7_1.protocol.ClientCapabilities.
 
 % Copyright 2026 The MathWorks, Inc.
 
@@ -52,7 +52,7 @@ classdef tClientCapabilities < matlab.unittest.TestCase
         end
 
         function tNone(test)
-            caps = prodserver.mcp.protocol.ClientCapabilities.none();
+            caps = prodserver.mcp.internal.r1_7_1.protocol.ClientCapabilities.none();
             test.verifyFalse(supports(caps, test.UI));
             test.verifyEqual(caps.Roots, []);
             test.verifyEqual(caps.Sampling, []);
@@ -61,7 +61,7 @@ classdef tClientCapabilities < matlab.unittest.TestCase
         function tMalformedDeclarations(test)
         % A declaration that isn't a JSON object declares nothing; so do
         % extensions that aren't an object.
-            import prodserver.mcp.protocol.ClientCapabilities
+            import prodserver.mcp.internal.r1_7_1.protocol.ClientCapabilities
             for bad = {5, "x", [], struct("a", {1, 2})}
                 caps = ClientCapabilities(bad{1});
                 test.verifyFalse(supports(caps, test.UI));
@@ -82,5 +82,5 @@ classdef tClientCapabilities < matlab.unittest.TestCase
 end
 
 function caps = fromJSON(json)
-    caps = prodserver.mcp.protocol.ClientCapabilities(jsondecode(json));
+    caps = prodserver.mcp.internal.r1_7_1.protocol.ClientCapabilities(jsondecode(json));
 end

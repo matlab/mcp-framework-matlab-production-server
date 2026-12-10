@@ -25,7 +25,7 @@ classdef tSharedHelpers < matlab.unittest.TestCase
         end
 
         function serverInfo(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             s = prodserver.mcp.protocol.serverInfo("archive");
             test.verifyEqual(s, struct('name', MCPConstants.ServerName, ...
                 'title', "archive", 'version', MCPConstants.ServerVersion));
@@ -78,8 +78,8 @@ classdef tSharedHelpers < matlab.unittest.TestCase
         end
 
         function stampMeta(test)
-            import prodserver.mcp.MCPConstants
-            C = prodserver.mcp.protocol.v20260728.Constants;
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
             b = prodserver.mcp.protocol.v20260728.stampMeta(struct('method', "x"));
             test.verifyEqual(b.params.(MCPConstants.MetaField).(C.MetaProtocolVersion_Field), ...
                 C.Version);
@@ -88,16 +88,16 @@ classdef tSharedHelpers < matlab.unittest.TestCase
         end
 
         function schemaPredicates(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             dt = prodserver.mcp.jsonrpc.jsonTimeSchema("datetime", ...
-                prodserver.mcp.jsonrpc.WireShape.Scalar);
+                prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape.Scalar);
             test.verifyTrue(prodserver.mcp.jsonrpc.isDateTimeSchema(dt));
             test.verifyFalse(prodserver.mcp.jsonrpc.isDateTimeSchema(struct('type', "string")));
             w = prodserver.mcp.jsonrpc.wrapInvertible(struct('type', "number"));
             test.verifyTrue(prodserver.mcp.jsonrpc.isInvertibleSchema(w));
             test.verifyEqual(w.annotation, MCPConstants.InvertibleAnnotation);
             test.verifyFalse(prodserver.mcp.jsonrpc.isInvertibleSchema(dt));
-            names = prodserver.mcp.jsonrpc.WireSupport.classNames();
+            names = prodserver.mcp.internal.r1_7_1.jsonrpc.WireSupport.classNames();
             test.verifyTrue(all(ismember(["double" "datetime" "table"], names)));
         end
 

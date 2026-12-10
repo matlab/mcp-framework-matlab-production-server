@@ -19,7 +19,7 @@ classdef tOptionalClient < MockCaller
         function scalarOptions(test)
             import matlab.unittest.fixtures.TemporaryFolderFixture
             import matlab.unittest.fixtures.PathFixture
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             tempFolder = TemporaryFolderFixture;
             applyFixture(test,tempFolder);

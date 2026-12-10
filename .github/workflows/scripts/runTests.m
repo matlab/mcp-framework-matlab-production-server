@@ -24,7 +24,9 @@ function runTests(suite, resultsFile, folders, mps)
         % The set of folders under baseFolder that contain tests
         folders = unique(string({tests.BaseFolder}));
         folders = erase(folders, baseFolder + filesep);
-        folders = extractBefore(folders, filesep);
+        % The first folder below baseFolder. A test folder one level down
+        % (Test/unit/package) has no separator left, so add one.
+        folders = unique(extractBefore(folders + filesep, filesep));
     else
         tests = TestSuite.fromFolder( ...
             fullfile(baseFolder, folders(1)), "IncludingSubfolders", true);

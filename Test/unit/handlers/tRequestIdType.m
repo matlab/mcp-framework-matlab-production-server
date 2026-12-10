@@ -81,10 +81,10 @@ classdef tRequestIdType < prodserver.mcp.test.base.MCPHandlerBase
         end
 
         function [response, decoded] = postBody(test, body)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             req = test.request;
             req.Headers = [req.Headers; {MCPConstants.ContentType, ...
-                char(prodserver.mcp.internal.Constants.MIMETypeJSON)}];
+                char(prodserver.mcp.internal.r1_7_1.internal.Constants.MIMETypeJSON)}];
             [req, body] = test.applyProtocol(req, body);
             req.Method = "POST";
             req.Path = "/AnExcellentServer/mcp";

@@ -47,7 +47,7 @@ function s = echo(v, opts)
     end
     text = string(v);
     n = strlength(text);
-    limit = prodserver.mcp.MCPConstants.MaxEchoChars;
+    limit = prodserver.mcp.internal.r1_7_1.MCPConstants.MaxEchoChars;
     cut = n > limit;
     if cut
         text = extractBefore(text, limit + 1);

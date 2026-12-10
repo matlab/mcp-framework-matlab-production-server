@@ -11,7 +11,7 @@ function u = parseURI(uri)
 
 % Copyright 2022-2026 The MathWorks, Inc.
 
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
     import prodserver.mcp.validation.istext
     import prodserver.mcp.io.normalizeURI
 

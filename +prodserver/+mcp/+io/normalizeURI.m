@@ -54,7 +54,7 @@ function np = normalizePath(p,hasAuthority)
 %  * Do not remove the / that occurs before a drive letter. /C:/foo is 
 %    a valid URL path, even though it is NOT a valid filesystem path.
 
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
 
     if nargin == 1
         hasAuthority = false(size(p));

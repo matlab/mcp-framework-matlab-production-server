@@ -18,9 +18,9 @@ function [code, httpCode, httpMsg, data] = mapErrorCode(me, jrpc)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
-    C = prodserver.mcp.protocol.v20260728.Constants;
+    C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
 
     data = [];
     id = string(me.identifier);

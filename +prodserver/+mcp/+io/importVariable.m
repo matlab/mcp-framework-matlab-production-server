@@ -15,7 +15,7 @@ function value = importVariable(uri, type, config, opts)
 
     import prodserver.mcp.internal.hasField
     import prodserver.mcp.io.parseURI
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
 
     if isstruct(uri)
         u = uri;
@@ -69,7 +69,7 @@ function value = importVariable(uri, type, config, opts)
 
             % Convert File scheme URI to filesystem path. Only the File
             % scheme could know how to do this.
-            pth = prodserver.mcp.io.uri.File.FileURI2Path(u);
+            pth = prodserver.mcp.internal.r1_7_1.io.uri.File.FileURI2Path(u);
 
             if exist(pth,"file") ~= 2
                 error("prodserver:mcp:InaccessibleDataSource", ...

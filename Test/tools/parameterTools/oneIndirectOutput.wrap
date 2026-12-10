@@ -35,7 +35,7 @@ function [x,z] = oneIndirectOutputMCP(a,b,c,d,out)
         % You must decode data as described by this MCP resource: mcp://protocol/tools/wire-format/parameters/encoding_rules
         z (1,1) double
     end
-    !marshalVar = prodserver.mcp.io.MarshallURI();
+    !marshalVar = prodserver.mcp.internal.r1_7_1.io.MarshallURI();
     [x,y,z] = oneIndirectOutput(a,b,c,d);
     if strlength(out.yURL) > 0
         serialize(!marshalVar, out.yURL, {y});

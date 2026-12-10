@@ -9,7 +9,7 @@ function y = toyLogProbe(x)
     arguments(Output)
         y (1,1) double    % The same value
     end
-    prodserver.mcp.logging.Log.instance().log("Information", ...
+    prodserver.mcp.internal.r1_7_1.logging.Log.instance().log("Information", ...
         "prodserver:mcp:TracingEnabled", "probe");
     y = x;
 end

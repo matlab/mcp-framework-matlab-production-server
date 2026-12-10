@@ -24,10 +24,10 @@ function definitions = schema(fcns, example, opts)
         fcns string {mustBeNonempty}
         example {prodserver.mcp.validation.mustBeExampleSpecification, mustBeNonempty}
         opts.typemap struct {mustBeScalarOrEmpty} = []
-        opts.encoding prodserver.mcp.WireEncoding {mustBeVector} = "JSON"
+        opts.encoding prodserver.mcp.internal.r1_7_1.WireEncoding {mustBeVector} = "JSON"
     end
 
-    import prodserver.mcp.internal.SchemaObserver
+    import prodserver.mcp.internal.r1_7_1.internal.SchemaObserver
     import prodserver.mcp.internal.generateShadow
     import prodserver.mcp.internal.classifyExample
 

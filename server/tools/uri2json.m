@@ -20,7 +20,7 @@ function result = uri2json(uri)
     end
 
     % Fall through to scheme-based reading via MarshallURI.
-    mu = prodserver.mcp.io.MarshallURI();
+    mu = prodserver.mcp.internal.r1_7_1.io.MarshallURI();
     data = mu.deserialize(uri);
     if iscell(data) && isscalar(data)
         data = data{1};

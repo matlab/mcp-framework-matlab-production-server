@@ -7,7 +7,7 @@ classdef tUri2jsonAccess < matlab.unittest.TestCase
 % Copyright 2026 The MathWorks, Inc.
 
     properties (Constant)
-        UI = prodserver.mcp.MCPConstants.UIExtension_JSON
+        UI = prodserver.mcp.internal.r1_7_1.MCPConstants.UIExtension_JSON
     end
 
     properties
@@ -18,7 +18,7 @@ classdef tUri2jsonAccess < matlab.unittest.TestCase
         function seedDefinitions(test)
         % Definitions for a user tool and uri2json, as build makes them for
         % an app. The handlers only look at the names.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import matlab.unittest.fixtures.PathFixture
             import matlab.unittest.fixtures.TemporaryFolderFixture
 
@@ -62,7 +62,7 @@ classdef tUri2jsonAccess < matlab.unittest.TestCase
         function tUnknownWithoutApp(test)
         % An archive built without an app has no uri2json: calling it is
         % calling an unknown tool, which isn't a refusal and counts nothing.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             def.(MCPConstants.DefinitionVariable).tools = { ...
                 struct("name", "toyToolOne")};
             def.(MCPConstants.ResourceVariable) = {};
@@ -93,14 +93,14 @@ classdef tUri2jsonAccess < matlab.unittest.TestCase
 
         function ctx = context(test, apps)
         % A 2025-06-18 request's context, with or without MCP Apps support.
-            import prodserver.mcp.protocol.ClientCapabilities
+            import prodserver.mcp.internal.r1_7_1.protocol.ClientCapabilities
             if apps
                 caps = ClientCapabilities(struct("extensions", ...
                     struct(matlab.lang.makeValidName(test.UI), struct())));
             else
                 caps = ClientCapabilities.none();
             end
-            ctx = prodserver.mcp.protocol.RequestContext("2025-06-18", ...
+            ctx = prodserver.mcp.internal.r1_7_1.protocol.RequestContext("2025-06-18", ...
                 Capabilities=caps);
         end
 

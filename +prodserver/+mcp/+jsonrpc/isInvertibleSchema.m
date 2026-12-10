@@ -9,5 +9,5 @@ function tf = isInvertibleSchema(schema)
 % Copyright 2026 The MathWorks, Inc.
 
     tf = isstruct(schema) && isscalar(schema) && isfield(schema, 'annotation') && ...
-        isequal(string(schema.annotation), prodserver.mcp.MCPConstants.InvertibleAnnotation);
+        isequal(string(schema.annotation), prodserver.mcp.internal.r1_7_1.MCPConstants.InvertibleAnnotation);
 end

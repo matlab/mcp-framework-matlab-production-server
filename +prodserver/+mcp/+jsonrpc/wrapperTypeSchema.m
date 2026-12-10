@@ -34,12 +34,12 @@ function tag = wrapperTypeSchema(classes, io, admitted)
         admitted string = string.empty
     end
 
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
 
     classes = unique(classes(strlength(classes) > 0), "stable");
     if isempty(classes) || ~all(ismember(classes, Constants.JSONClasses))
         if isempty(admitted)
-            admitted = prodserver.mcp.jsonrpc.WireSupport.classNames();
+            admitted = prodserver.mcp.internal.r1_7_1.jsonrpc.WireSupport.classNames();
         end
         tag = struct('enum', {num2cell(admitted(:))});
         return

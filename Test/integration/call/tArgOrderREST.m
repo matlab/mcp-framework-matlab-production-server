@@ -16,8 +16,8 @@ classdef tArgOrderREST < prodserver.mcp.test.base.MCPCaller
 
     methods 
         function [headers,payload] = buildToolsCall(test,tool)
-            import prodserver.mcp.MCPConstants
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
 
             test.server = "http://localhost:9910/"+tool+"/mcp";
 
@@ -37,8 +37,8 @@ classdef tArgOrderREST < prodserver.mcp.test.base.MCPCaller
 
         function inputOrder(test)
             import prodserver.mcp.internal.hasField
-            import prodserver.mcp.MCPConstants
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
 
             test.applyFixture(prodserver.mcp.test.mixin.RequireParamTools());
 

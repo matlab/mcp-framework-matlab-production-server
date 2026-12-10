@@ -17,7 +17,7 @@ function [result, httpCode, httpMsg] = errorResponse(me, jrpc, mapper)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    result.jsonrpc = prodserver.mcp.MCPConstants.jrpcVersion;
+    result.jsonrpc = prodserver.mcp.internal.r1_7_1.MCPConstants.jrpcVersion;
 
     % JSON-RPC 2.0 section 5: present on every response, null when it cannot
     % be determined. Unconditional -- an `isfield` guard with no else omits

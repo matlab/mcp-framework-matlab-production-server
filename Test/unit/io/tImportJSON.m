@@ -33,7 +33,7 @@ classdef tImportJSON < matlab.unittest.TestCase
         function tThroughDeserialize(test)
             % deserialize calls every reader as fcn(uri, type, config,
             % import=...); importJSON must accept that and ignore import.
-            mu = prodserver.mcp.io.MarshallURI();
+            mu = prodserver.mcp.internal.r1_7_1.io.MarshallURI();
             test.verifyEqual(deserialize(mu, "json:x?42"), {42});
             test.verifyEqual(deserialize(mu, "json:x?42", ...
                 import=delimitedTextImportOptions), {42});

@@ -12,7 +12,7 @@ classdef tUnknownPrimitive < MockCaller
 
     methods (TestMethodSetup)
         function clearProtocolCache(~)
-            prodserver.mcp.client.Adapter.create(action="clearAll");
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(action="clearAll");
         end
     end
 

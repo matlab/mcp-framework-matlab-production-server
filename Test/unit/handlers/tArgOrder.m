@@ -4,8 +4,8 @@ classdef tArgOrder < prodserver.mcp.test.base.MCPHandlerBase
 % Copyright 2025-2026 The MathWorks, Inc.
 
     properties (ClassSetupParameter)
-        encoding = { prodserver.mcp.WireEncoding.JSON, ...
-            prodserver.mcp.WireEncoding.Invertible };
+        encoding = { prodserver.mcp.internal.r1_7_1.WireEncoding.JSON, ...
+            prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible };
     end
 
     methods (TestClassSetup)
@@ -34,7 +34,7 @@ classdef tArgOrder < prodserver.mcp.test.base.MCPHandlerBase
         function inputOrder(test)
         % Send the inputs in an unexpected order.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
 
             % Call function directly to get expected outputs.

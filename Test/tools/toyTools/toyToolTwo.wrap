@@ -31,7 +31,7 @@ function toyToolTwoMCP(objectURL,mirrorURL,out)
         % The asymmetry number if not
         out.asymmetryURL (1,1) string  = ""
     end
-    !marshalVar = prodserver.mcp.io.MarshallURI();
+    !marshalVar = prodserver.mcp.internal.r1_7_1.io.MarshallURI();
     % deserialize always returns a cell array.
     object = deserialize(!marshalVar,objectURL);
     object = object{1};

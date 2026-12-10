@@ -6,7 +6,7 @@ function saveJSON(file,x,opts)
     arguments(Input)
         file string
         x
-        opts.format prodserver.mcp.WireEncoding = "Invertible"
+        opts.format prodserver.mcp.internal.r1_7_1.WireEncoding = "Invertible"
     end
 
     % The same encoding a tool's output gets.

@@ -72,8 +72,8 @@ classdef tParameters < matlab.unittest.TestCase & ...
         function allInRequired(test, encoding)
         % All inputs required
 
-            import prodserver.mcp.internal.Constants
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.internal.Constants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Generate a wrapper for threeFour
             tool = "threeFour";
@@ -111,8 +111,8 @@ classdef tParameters < matlab.unittest.TestCase & ...
         function allInOptional(test, encoding)
         % All inputs optional (with default values)
 
-            import prodserver.mcp.internal.Constants
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.internal.Constants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Generate a wrapper for allInOptional
             tool = "allInOptional";
@@ -153,8 +153,8 @@ classdef tParameters < matlab.unittest.TestCase & ...
 
         function someInNVP(test, encoding)
         % Some inputs as name-value pairs.
-            import prodserver.mcp.internal.Constants
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.internal.Constants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Generate a wrapper for someInNVP
             tool = "someInNVP";
@@ -192,7 +192,7 @@ classdef tParameters < matlab.unittest.TestCase & ...
         function oneIndirectOutput(test, encoding)
         % One externalized output, all inputs required.
 
-            import prodserver.mcp.internal.Constants
+            import prodserver.mcp.internal.r1_7_1.internal.Constants
 
             % Generate a wrapper for oneIndirectOutput
             tool = "oneIndirectOutput";
@@ -235,7 +235,7 @@ classdef tParameters < matlab.unittest.TestCase & ...
         function allIndirect(test, encoding)
         % All inputs and outputs indirect, but none optional.
 
-            import prodserver.mcp.internal.Constants
+            import prodserver.mcp.internal.r1_7_1.internal.Constants
 
             % Generate a wrapper for allIndirect
             tool = "allIndirect";

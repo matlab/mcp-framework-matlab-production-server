@@ -23,26 +23,26 @@ function items = list(endpoint, type, opts)
 %              mimeType: 'text/plain'
 %                server: [1x1 struct]
 %
-% See also: prodserver.mcp.Primitive, prodserver.mcp.read, prodserver.mcp.exist
+% See also: prodserver.mcp.internal.r1_7_1.Primitive, prodserver.mcp.read, prodserver.mcp.exist
 
 % Copyright 2025-2026 The MathWorks, Inc.
 
     arguments
         endpoint string { prodserver.mcp.validation.mustBeMCPServer }
-        type (1,1) prodserver.mcp.Primitive
+        type (1,1) prodserver.mcp.internal.r1_7_1.Primitive
         opts.protocol string = "discover"
         opts.timeout double {mustBePositive} = 60
         opts.retry double {mustBePositive} = ...
-            prodserver.mcp.internal.Constants.ArchiveRetry
+            prodserver.mcp.internal.r1_7_1.internal.Constants.ArchiveRetry
         opts.delay double {mustBePositive} = ...
-            prodserver.mcp.internal.Constants.ArchiveDelay
+            prodserver.mcp.internal.r1_7_1.internal.Constants.ArchiveDelay
     end
 
     try
         items = doList(endpoint, type, opts);
     catch me
         if opts.protocol == "discover" && prodserver.mcp.protocol.isProtocolError(me)
-            prodserver.mcp.client.Adapter.create(endpoint, action="clear");
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
             items = doList(endpoint, type, opts);
         else
             rethrow(me);
@@ -51,7 +51,7 @@ function items = list(endpoint, type, opts)
 end
 
 function items = doList(endpoint, type, opts)
-    client = prodserver.mcp.client.Adapter.create(endpoint, ...
+    client = prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, ...
         protocol=opts.protocol, timeout=opts.timeout, ...
         retry=opts.retry, delay=opts.delay);
     client.connect(require=type, timeout=opts.timeout, ...

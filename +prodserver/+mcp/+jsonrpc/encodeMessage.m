@@ -11,7 +11,7 @@ function json = encodeMessage(message)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     json = prodserver.mcp.jsonrpc.restoreFieldNames(jsonencode(message), {
         MCPConstants.DefsField, MCPConstants.DefsJSON

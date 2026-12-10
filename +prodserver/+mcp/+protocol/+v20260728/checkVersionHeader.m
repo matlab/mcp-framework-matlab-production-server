@@ -31,6 +31,6 @@ function checkVersionHeader(pv, metaVersion)
     if strlength(pv) > 0 && pv ~= metaVersion
         error('prodserver:mcp:HeaderMismatch', ...
             '%s header ''%s'' does not match the _meta protocol version ''%s''.', ...
-            prodserver.mcp.MCPConstants.ProtocolVersion, pv, metaVersion);
+            prodserver.mcp.internal.r1_7_1.MCPConstants.ProtocolVersion, pv, metaVersion);
     end
 end

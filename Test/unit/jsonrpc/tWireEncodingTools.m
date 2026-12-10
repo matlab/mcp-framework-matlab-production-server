@@ -228,7 +228,7 @@ classdef tWireEncodingTools < prodserver.mcp.test.base.MCPHandlerBase
     methods (Access=private)
 
         function response = callTool(test, toolName, arguments)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             req = test.request;
             req.Headers = [req.Headers; ...

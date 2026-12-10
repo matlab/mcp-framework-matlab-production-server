@@ -8,7 +8,7 @@ function archive = archiveFromEndpoint(uri)
 
     archive = "";
     found = extract(string(uri), "/" + wildcardPattern(Except="/") + ...
-        prodserver.mcp.MCPConstants.MCP + textBoundary("end"));
+        prodserver.mcp.internal.r1_7_1.MCPConstants.MCP + textBoundary("end"));
     if ~isempty(found)
         parts = split(found(1), "/");
         archive = parts(2);

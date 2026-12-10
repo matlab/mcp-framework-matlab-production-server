@@ -12,7 +12,7 @@ classdef tPingHandler < matlab.unittest.TestCase
             test.verifyEqual(response.HttpCode, 200);
             test.verifyEqual(response.HttpMessage, 'OK');
             test.verifyEqual(string(char(response.Body)), ...
-                prodserver.mcp.MCPConstants.Pong);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.Pong);
         end
 
         function tNoBuildWhenNotDeployed(test)
@@ -20,7 +20,7 @@ classdef tPingHandler < matlab.unittest.TestCase
             % header is checked by tDeployOverwrite.
             response = prodserver.mcp.internal.pingHandler(struct());
             test.verifyFalse(any(strcmpi(response.Headers(:,1), ...
-                prodserver.mcp.internal.Constants.ArchiveUUIDHeader)));
+                prodserver.mcp.internal.r1_7_1.internal.Constants.ArchiveUUIDHeader)));
         end
 
     end

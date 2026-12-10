@@ -114,7 +114,7 @@ classdef tPlainJSONValue < matlab.unittest.TestCase
             test.verifyError(@() P(table([1; 2i])), id, "in a table");
             % Invertible carries it.
             out = prodserver.mcp.jsonrpc.mcpEncode( ...
-                prodserver.mcp.WireEncoding.Invertible, 1+2i);
+                prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible, 1+2i);
             test.verifyEqual(out{1}, ...
                 prodserver.mcp.jsonrpc.mcpWireEncodeValue(1+2i));
         end
@@ -170,7 +170,7 @@ classdef tPlainJSONValue < matlab.unittest.TestCase
             test.verifyEqual(J("a", struct('type', "array", 'items', ...
                 struct('type', "string"))), "{""m"":[""a""]}");
             test.verifyEqual(J(seconds(NaN), prodserver.mcp.jsonrpc.jsonTimeSchema( ...
-                "duration", prodserver.mcp.jsonrpc.WireShape.Scalar)), ...
+                "duration", prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape.Scalar)), ...
                 "{""m"":null}", "a NaN duration");
             % A struct's fields follow its properties; an array of one
             % struct is an array.
@@ -518,7 +518,7 @@ classdef tPlainJSONValue < matlab.unittest.TestCase
             id = "prodserver:mcp:IncompatibleArgumentType";
             test.verifyError(@() P(Inf, struct('type', {{"number"; "null"}})), id);
             test.verifyError(@() P(seconds(Inf), prodserver.mcp.jsonrpc.jsonTimeSchema( ...
-                "duration", prodserver.mcp.jsonrpc.WireShape.Scalar)), id, ...
+                "duration", prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape.Scalar)), id, ...
                 "an infinite duration");
         end
 
@@ -539,7 +539,7 @@ classdef tPlainJSONValue < matlab.unittest.TestCase
             test.verifyEqual(P(intmax("int32")), intmax("int32"));
             % Invertible carries it.
             out = prodserver.mcp.jsonrpc.mcpEncode( ...
-                prodserver.mcp.WireEncoding.Invertible, [1 Inf]);
+                prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible, [1 Inf]);
             test.verifyEqual(out{1}, ...
                 prodserver.mcp.jsonrpc.mcpWireEncodeValue([1 Inf]));
         end
@@ -547,11 +547,11 @@ classdef tPlainJSONValue < matlab.unittest.TestCase
         function mcpEncodeAppliesItUnderJSONOnly(test)
             d = datetime(2026,1,2,3,4,5);
             out = prodserver.mcp.jsonrpc.mcpEncode( ...
-                prodserver.mcp.WireEncoding.JSON, d, 7);
+                prodserver.mcp.internal.r1_7_1.WireEncoding.JSON, d, 7);
             test.verifyEqual(out, {"2026-01-02T03:04:05.000", 7});
             % Invertible has its own form for a datetime: unchanged here.
             out = prodserver.mcp.jsonrpc.mcpEncode( ...
-                prodserver.mcp.WireEncoding.Invertible, d);
+                prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible, d);
             test.verifyEqual(out{1}, ...
                 prodserver.mcp.jsonrpc.mcpWireEncodeValue(d));
         end

@@ -302,7 +302,7 @@ function [d, msg] = toDatetime(v, where)
     [d, ok] = prodserver.mcp.jsonrpc.parseISODateTime(v);
     if ~ok
         msg = sprintf("'%s': %s, got %s", where, ...
-            prodserver.mcp.MCPConstants.DateTimeExpected, describe(v));
+            prodserver.mcp.internal.r1_7_1.MCPConstants.DateTimeExpected, describe(v));
     end
 end
 
@@ -344,7 +344,7 @@ function [d, msg] = toDatetimeArray(v, where)
     if ~isempty(bad)
         d = NaT;
         msg = sprintf("'%s(%d)': %s, got %s", where, bad, ...
-            prodserver.mcp.MCPConstants.DateTimeExpected, describe(v{bad}));
+            prodserver.mcp.internal.r1_7_1.MCPConstants.DateTimeExpected, describe(v{bad}));
         return
     end
     % Every element must have the same zone -- unzoned, or one offset, Z
@@ -441,7 +441,7 @@ function tf = isDateTime(s)
 end
 
 function tf = isDuration(s)
-    f = prodserver.mcp.MCPConstants.MatlabClass_Field;
+    f = prodserver.mcp.internal.r1_7_1.MCPConstants.MatlabClass_Field;
     tf = isfield(s, f) && isequal(string(s.(f)), "duration");
 end
 
@@ -450,7 +450,7 @@ function v = fromInfText(v)
 % text "Inf" or "-Inf": that text as Inf or -Inf, null ([]) as NaN. A cell
 % is a JSON array: of numbers, a column; of arrays, one slice each along
 % the first dimension. Anything else is left alone.
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     if ischar(v) || (isstring(v) && isscalar(v))
         if string(v) == MCPConstants.InfText
             v = Inf;

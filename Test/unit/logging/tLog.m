@@ -1,5 +1,5 @@
 classdef tLog < matlab.unittest.TestCase
-% prodserver.mcp.logging.Log: the line format, the threshold, the request
+% prodserver.mcp.internal.r1_7_1.logging.Log: the line format, the threshold, the request
 % context, the throttle and the rule that logging never raises.
 
 % Copyright 2026 The MathWorks, Inc.
@@ -25,7 +25,7 @@ classdef tLog < matlab.unittest.TestCase
             log = make(test, "cleanSignal_3");
             log.beginRequest(struct("id", 7));
             log.setContext(tool="cleanSignal");
-            log.log(prodserver.mcp.logging.Level.Warning, "prodserver:mcp:TracingEnabled", "hello %d", 5);
+            log.log(prodserver.mcp.internal.r1_7_1.logging.Level.Warning, "prodserver:mcp:TracingEnabled", "hello %d", 5);
             test.verifyEqual(test.Captured.Lines, "[mcp:warning] prodserver:mcp:TracingEnabled id=7 " + ...
                 "archive=cleanSignal_3 tool=cleanSignal hello 5");
         end
@@ -85,8 +85,8 @@ classdef tLog < matlab.unittest.TestCase
         function thresholdComesFromMainConfig(test)
             root = instanceWith(test, ["# --log-severity trace", "--log-severity trace", ...
                 "--log-severity Warning"]);
-            log = prodserver.mcp.logging.Log(instanceRoot=root, archive="", sink=test.Captured.sink());
-            test.verifyEqual(log.level(), prodserver.mcp.logging.Level.Warning, "the last line wins");
+            log = prodserver.mcp.internal.r1_7_1.logging.Log(instanceRoot=root, archive="", sink=test.Captured.sink());
+            test.verifyEqual(log.level(), prodserver.mcp.internal.r1_7_1.logging.Level.Warning, "the last line wins");
             log.log("Information", test.Event, "dropped");
             log.log("Warning", test.Event, "kept");
             test.verifyEqual(test.Captured.Lines, "[mcp:warning] " + test.Event + " kept");
@@ -95,8 +95,8 @@ classdef tLog < matlab.unittest.TestCase
         function badLogSeverityLogsOnceAndUsesInformation(test)
             root = instanceWith(test, "--log-severity loud");
             for k = 1:2
-                log = prodserver.mcp.logging.Log(instanceRoot=root, archive="", sink=test.Captured.sink());
-                test.verifyEqual(log.level(), prodserver.mcp.logging.Level.Information);
+                log = prodserver.mcp.internal.r1_7_1.logging.Log(instanceRoot=root, archive="", sink=test.Captured.sink());
+                test.verifyEqual(log.level(), prodserver.mcp.internal.r1_7_1.logging.Level.Information);
             end
             test.verifyNumElements(test.Captured.Lines, 2, "one line per Log");
             test.verifyTrue(all(startsWith(test.Captured.Lines, ...
@@ -105,14 +105,14 @@ classdef tLog < matlab.unittest.TestCase
         end
 
         function noInstanceRootUsesInformationQuietly(test)
-            log = prodserver.mcp.logging.Log(instanceRoot="", archive="", sink=test.Captured.sink());
-            test.verifyEqual(log.level(), prodserver.mcp.logging.Level.Information);
+            log = prodserver.mcp.internal.r1_7_1.logging.Log(instanceRoot="", archive="", sink=test.Captured.sink());
+            test.verifyEqual(log.level(), prodserver.mcp.internal.r1_7_1.logging.Level.Information);
             test.verifyEmpty(test.Captured.Lines, "off MPS there is nothing to report");
         end
 
         function unreadableMainConfigLogsOnce(test)
             root = string(test.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder);
-            prodserver.mcp.logging.Log(instanceRoot=root, archive="", sink=test.Captured.sink());
+            prodserver.mcp.internal.r1_7_1.logging.Log(instanceRoot=root, archive="", sink=test.Captured.sink());
             test.verifyNumElements(test.Captured.Lines, 1);
             test.verifySubstring(test.Captured.Lines, "LogSeverityUnavailable");
         end
@@ -164,9 +164,9 @@ classdef tLog < matlab.unittest.TestCase
 
         function invalidTraceContextLeavesTheFieldOut(test)
             log = make(test, "");
-            log.setContext(trace=prodserver.mcp.internal.TraceContext());
+            log.setContext(trace=prodserver.mcp.internal.r1_7_1.internal.TraceContext());
             log.log("Information", test.Event, "a");
-            log.setContext(trace=@() prodserver.mcp.internal.TraceContext("zz"));
+            log.setContext(trace=@() prodserver.mcp.internal.r1_7_1.internal.TraceContext("zz"));
             log.log("Information", test.Event, "b");
             test.verifyFalse(any(contains(test.Captured.Lines, "trace=")));
         end
@@ -202,7 +202,7 @@ classdef tLog < matlab.unittest.TestCase
                 @() log.beginRequest(struct("id", {1, 2})), ...
                 @() log.setContext("tool"), ...
                 @() log.setContext(tool=struct(), trace=42, color="red"), ...
-                @() prodserver.mcp.logging.Log.instance(action="nonsense")};
+                @() prodserver.mcp.internal.r1_7_1.logging.Log.instance(action="nonsense")};
             for k = 1:numel(calls)
                 test.verifyWarningFree(calls{k}, "call " + k);
             end
@@ -212,7 +212,7 @@ classdef tLog < matlab.unittest.TestCase
             % After the Log is made, its main_config can go away: no later
             % call reads it, so nothing reports it missing.
             root = instanceWith(test, "--log-severity information");
-            log = prodserver.mcp.logging.Log(instanceRoot=root, archive="", sink=test.Captured.sink());
+            log = prodserver.mcp.internal.r1_7_1.logging.Log(instanceRoot=root, archive="", sink=test.Captured.sink());
             delete(fullfile(root, "config", "main_config"));
             log.beginRequest(struct("id", 1));
             log.setContext(tool="t", trace=@() valid(test));
@@ -295,7 +295,7 @@ classdef tLog < matlab.unittest.TestCase
             % FA-10: instance() keeps the Log in archiveCache, so each
             % archive copy, whose archiveCache is its own, has its own Log,
             % which names its own archive from deployedArchiveLocation.
-            import prodserver.mcp.logging.Log
+            import prodserver.mcp.internal.r1_7_1.logging.Log
             deployed = test.applyFixture(prodserver.mcp.test.mixin.DeployedArchiveFixture("a_1"));
             a = Log.instance();
             test.verifySameHandle(Log.instance(), a, "one Log per archive copy");
@@ -313,11 +313,11 @@ classdef tLog < matlab.unittest.TestCase
 
     methods (Access = private)
         function log = make(test, archive)
-            log = prodserver.mcp.logging.Log(instanceRoot="", archive=archive, sink=test.Captured.sink());
+            log = prodserver.mcp.internal.r1_7_1.logging.Log(instanceRoot="", archive=archive, sink=test.Captured.sink());
         end
 
         function tc = valid(test)
-            tc = prodserver.mcp.internal.TraceContext(test.TP);
+            tc = prodserver.mcp.internal.r1_7_1.internal.TraceContext(test.TP);
         end
 
         function root = instanceWith(test, lines)
@@ -332,5 +332,5 @@ end
 
 function tc = countedTrace(tp)
     setappdata(0, "tLogCalls", getappdata(0, "tLogCalls") + 1);
-    tc = prodserver.mcp.internal.TraceContext(tp);
+    tc = prodserver.mcp.internal.r1_7_1.internal.TraceContext(tp);
 end

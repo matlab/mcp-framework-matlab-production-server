@@ -15,14 +15,14 @@ function definition = defineForMCP(tools,fcns, opts)
         % If non-empty, the definition(s) of tools
         opts.definitions cell = {};
         % Wire encoding to use for each tool.
-        opts.encoding prodserver.mcp.WireEncoding = "JSON";
+        opts.encoding prodserver.mcp.internal.r1_7_1.WireEncoding = "JSON";
         % Map of MATLAB to JSON types. Fieldnames are MATLAB types, field
         % values are JSON types.
         opts.typemap struct = [];
         % Schema objects to embed in $defs of generated definition.
         opts.defs cell = {}
         % At what stage of the build is defineForMCP being called?
-        opts.stage prodserver.mcp.BuildStage = "Definition"
+        opts.stage prodserver.mcp.internal.r1_7_1.BuildStage = "Definition"
     end
 
     import prodserver.mcp.internal.hasField
@@ -119,6 +119,9 @@ function definition = defineForMCP(tools,fcns, opts)
             definition.signatures.(f) = td.signatures.(f);
         end
     end
-    % Returned definition must be a MATLAB structure decoded from a 
-    % JSON string.
+    % Returned definition must be a MATLAB structure decoded from a
+    % JSON string. Framework enumerations become text, as build saves
+    % the definition in the archive and in-process callers must see what
+    % a deployed archive does (plainDefinition, MV-23).
+    definition = prodserver.mcp.internal.plainDefinition(definition);
 end

@@ -10,11 +10,11 @@ function mustBeWireType(name, matlabClass, encoding, typemap)
     arguments
         name (1,1) string
         matlabClass (1,1) string
-        encoding (1,1) prodserver.mcp.WireEncoding
+        encoding (1,1) prodserver.mcp.internal.r1_7_1.WireEncoding
         typemap struct = struct()
     end
 
-    import prodserver.mcp.jsonrpc.WireSupport
+    import prodserver.mcp.internal.r1_7_1.jsonrpc.WireSupport
 
     support = WireSupport.of(matlabClass, typemap);
     if support == WireSupport.None
@@ -23,7 +23,7 @@ function mustBeWireType(name, matlabClass, encoding, typemap)
             "encoding can carry it. Valid types include %s.", ...
             name, matlabClass, WireSupport.supportedClasses()));
     elseif support == WireSupport.Invertible && ...
-            encoding ~= prodserver.mcp.WireEncoding.Invertible
+            encoding ~= prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible
         throwAsCaller(MException("prodserver:mcp:IncompatibleArgumentType", ...
             "Parameter '%s' has MATLAB type '%s', which only the " + ...
             "invertible wire encoding can carry. Build with " + ...

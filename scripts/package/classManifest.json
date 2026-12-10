@@ -1,0 +1,275 @@
+{
+  "description": [
+    "Every class in +prodserver, and what packaging does with it.",
+    "rename: moved to +prodserver/+mcp/+internal/+r<major>_<minor>_<patch>/ when release.sh publishes a release, so two framework releases never share a class name in an MPS worker.",
+    "desktop: keeps its name; must never load in a worker.",
+    "test: test support; never packaged into an archive.",
+    "A new class needs an entry: tClassManifest fails otherwise. Use rename unless the class is desktop-only or test support.",
+    "Never give a namespace the name a class had in this or any earlier release. Functions keep their plain names in a release, so their namespaces do too: a namespace prodserver.mcp.X hides an earlier release's class prodserver.mcp.X in a worker that runs archives of both, and that release's archives fail. tEarlierClassNames checks this, against scripts/package/earlierClasses.txt.",
+    "Design: MCPInternal/multi-version/review.md, Section 6.1."
+  ],
+  "version": 1,
+  "classes": [
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.BuildStage",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.client.Adapter",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.client.v20250618.Adapter",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.client.v20260728.Adapter",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.contract.Level",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.handler.ProtocolDispatcher",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.internal.Constants",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.internal.DictionaryHandle",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.internal.ParameterKind",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.internal.SchemaInjection",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.internal.SchemaObserver",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.internal.SchemaOrigin",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.internal.TraceContext",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.io.MarshallURI",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.io.Scheme",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.io.uri.File",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.io.uri.JSON",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.io.uri.Kafka",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.io.uri.Literal",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.io.uri.Redis",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.io.uri.Workspace",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.jsonrpc.SchemaCallBy",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.jsonrpc.WireSupport",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.logging.Event",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.logging.Level",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.logging.Log",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.MCPConstants",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.metrics.Catalog",
+      "kind": "desktop",
+      "why": "Desktop only: users name it (docs/reference/metrics.md), and only the desktop function prodserver.mcp.metrics uses it. Never loads in a worker."
+    },
+    {
+      "class": "prodserver.mcp.metrics.Match",
+      "kind": "desktop",
+      "why": "Desktop only: users name it (docs/reference/metrics.md), and only the desktop function prodserver.mcp.metrics uses it. Never loads in a worker."
+    },
+    {
+      "class": "prodserver.mcp.metrics.Scope",
+      "kind": "desktop",
+      "why": "Desktop only: users name it (docs/reference/metrics.md), and only the desktop function prodserver.mcp.metrics uses it. Never loads in a worker."
+    },
+    {
+      "class": "prodserver.mcp.metrics.Type",
+      "kind": "desktop",
+      "why": "Desktop only: users name it (docs/reference/metrics.md), and only the desktop function prodserver.mcp.metrics uses it. Never loads in a worker."
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.Primitive",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.protocol.Adapter",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.protocol.ClientCapabilities",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.protocol.ProtocolRegistry",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.protocol.RequestContext",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.protocol.v20250618.Adapter",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.protocol.v20260728.Adapter",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.RoutesType",
+      "kind": "rename"
+    },
+    {
+      "class": "prodserver.mcp.test.base.MCPCaller",
+      "kind": "test",
+      "why": "Test support; never packaged into an archive."
+    },
+    {
+      "class": "prodserver.mcp.test.base.MCPHandlerBase",
+      "kind": "test",
+      "why": "Test support; never packaged into an archive."
+    },
+    {
+      "class": "prodserver.mcp.test.mixin.AgentFixture",
+      "kind": "test",
+      "why": "Test support; never packaged into an archive."
+    },
+    {
+      "class": "prodserver.mcp.test.mixin.ClaudeAgent",
+      "kind": "test",
+      "why": "Test support; never packaged into an archive."
+    },
+    {
+      "class": "prodserver.mcp.test.mixin.CodexAgent",
+      "kind": "test",
+      "why": "Test support; never packaged into an archive."
+    },
+    {
+      "class": "prodserver.mcp.test.mixin.ContractLevelFixture",
+      "kind": "test",
+      "why": "Test support; never packaged into an archive."
+    },
+    {
+      "class": "prodserver.mcp.test.mixin.DeployedArchiveFixture",
+      "kind": "test",
+      "why": "Test support; never packaged into an archive."
+    },
+    {
+      "class": "prodserver.mcp.test.mixin.ExternalData",
+      "kind": "test",
+      "why": "Test support; never packaged into an archive."
+    },
+    {
+      "class": "prodserver.mcp.test.mixin.GeminiAgent",
+      "kind": "test",
+      "why": "Test support; never packaged into an archive."
+    },
+    {
+      "class": "prodserver.mcp.test.mixin.LogCapture",
+      "kind": "test",
+      "why": "Test support; never packaged into an archive."
+    },
+    {
+      "class": "prodserver.mcp.test.mixin.MCPServer",
+      "kind": "test",
+      "why": "Test support; never packaged into an archive."
+    },
+    {
+      "class": "prodserver.mcp.test.mixin.RemoveArchive",
+      "kind": "test",
+      "why": "Test support; never packaged into an archive."
+    },
+    {
+      "class": "prodserver.mcp.test.mixin.RequireExamples",
+      "kind": "test",
+      "why": "Test support; never packaged into an archive."
+    },
+    {
+      "class": "prodserver.mcp.test.mixin.RequireParamTools",
+      "kind": "test",
+      "why": "Test support; never packaged into an archive."
+    },
+    {
+      "class": "prodserver.mcp.test.mixin.RequireSchemaTools",
+      "kind": "test",
+      "why": "Test support; never packaged into an archive."
+    },
+    {
+      "class": "prodserver.mcp.test.mixin.RequireTestTools",
+      "kind": "test",
+      "why": "Test support; never packaged into an archive."
+    },
+    {
+      "class": "prodserver.mcp.test.mixin.RequireToyTools",
+      "kind": "test",
+      "why": "Test support; never packaged into an archive."
+    },
+    {
+      "class": "prodserver.mcp.internal.r1_7_1.WireEncoding",
+      "kind": "rename"
+    }
+  ]
+}

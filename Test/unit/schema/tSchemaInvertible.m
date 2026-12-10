@@ -71,7 +71,7 @@ classdef tSchemaInvertible < matlab.unittest.TestCase
             test.applyFixture(matlab.unittest.fixtures.SuppressedWarningsFixture( ...
                 "prodserver:mcp:UnobservedParameters"));
 
-            obs = prodserver.mcp.internal.SchemaObserver();
+            obs = prodserver.mcp.internal.r1_7_1.internal.SchemaObserver();
             obs.record("toyToolOne", "input", ["a","b"], {1.0, uint64(5)}, 2);
             obs.record("toyToolOne", "input", ["a","b"], {"text", uint64(5)}, 2);
             defs = obs.harvest("toyToolOne", "Invertible");

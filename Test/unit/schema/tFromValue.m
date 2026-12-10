@@ -190,19 +190,19 @@ classdef tFromValue < matlab.unittest.TestCase
             tm.table = "object";
             schema = prodserver.mcp.jsonrpc.schemaFromValue(table(1), tm);
             test.verifyEqual(schema.type, "object");
-            test.verifyFalse(isfield(schema, prodserver.mcp.internal.Constants.ClassTag));
+            test.verifyFalse(isfield(schema, prodserver.mcp.internal.r1_7_1.internal.Constants.ClassTag));
         end
 
         function cellIsArray(test)
             schema = prodserver.mcp.jsonrpc.schemaFromValue({1, 'a'});
             test.verifyEqual(schema.type, "array");
-            test.verifyFalse(isfield(schema, prodserver.mcp.internal.Constants.ElementsTag));
+            test.verifyFalse(isfield(schema, prodserver.mcp.internal.r1_7_1.internal.Constants.ElementsTag));
         end
 
         function cellListsTaggedElements(test)
             schema = prodserver.mcp.jsonrpc.schemaFromValue({1, @sin});
             test.verifyEqual(schema.type, "array");
-            elements = schema.(prodserver.mcp.internal.Constants.ElementsTag);
+            elements = schema.(prodserver.mcp.internal.r1_7_1.internal.Constants.ElementsTag);
             test.verifyNumElements(elements, 1);
             verifyTag(test, elements{1}, "function_handle", true);
         end
@@ -255,7 +255,7 @@ classdef tFromValue < matlab.unittest.TestCase
         function complexArray(test)
             % A real array's schema, tagged complex: plain JSON can't
             % carry the imaginary part (see SchemaObserver).
-            C = prodserver.mcp.internal.Constants;
+            C = prodserver.mcp.internal.r1_7_1.internal.Constants;
             schema = prodserver.mcp.jsonrpc.schemaFromValue(complex([1,2],[3,4]));
             test.verifyEqual(schema.type, "array");
             test.verifyEqual(schema.items.type, "number");
@@ -272,7 +272,7 @@ classdef tFromValue < matlab.unittest.TestCase
         function infiniteArray(test)
             % A finite array's schema, tagged infinite: plain JSON writes
             % Inf as null (see SchemaObserver).
-            C = prodserver.mcp.internal.Constants;
+            C = prodserver.mcp.internal.r1_7_1.internal.Constants;
             F = @prodserver.mcp.jsonrpc.schemaFromValue;
             schema = F([1 -Inf]);
             test.verifyEqual(schema.type, "array");
@@ -289,7 +289,7 @@ classdef tFromValue < matlab.unittest.TestCase
 end
 
 function verifyTag(test, schema, matlabClass, isScalar)
-    test.verifyEqual(schema.(prodserver.mcp.internal.Constants.ClassTag), matlabClass);
-    test.verifyEqual(schema.(prodserver.mcp.internal.Constants.ScalarTag), isScalar);
+    test.verifyEqual(schema.(prodserver.mcp.internal.r1_7_1.internal.Constants.ClassTag), matlabClass);
+    test.verifyEqual(schema.(prodserver.mcp.internal.r1_7_1.internal.Constants.ScalarTag), isScalar);
     test.verifyFalse(isfield(schema, 'type'), "A tag is not a schema.");
 end

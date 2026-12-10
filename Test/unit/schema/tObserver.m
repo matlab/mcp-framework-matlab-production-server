@@ -1,5 +1,5 @@
 classdef tObserver < matlab.unittest.TestCase
-%tObserver Unit tests for prodserver.mcp.internal.SchemaObserver.
+%tObserver Unit tests for prodserver.mcp.internal.r1_7_1.internal.SchemaObserver.
 
 % Copyright 2026 The MathWorks, Inc.
 
@@ -25,7 +25,7 @@ classdef tObserver < matlab.unittest.TestCase
     methods(Test)
 
         function constructsEmpty(test)
-            obs = prodserver.mcp.internal.SchemaObserver();
+            obs = prodserver.mcp.internal.r1_7_1.internal.SchemaObserver();
             % Harvest without recording errors — function was never called
             test.verifyError( ...
                 @() obs.harvest("toyToolOne", "JSON"), ...
@@ -33,7 +33,7 @@ classdef tObserver < matlab.unittest.TestCase
         end
 
         function recordPositional(test)
-            obs = prodserver.mcp.internal.SchemaObserver();
+            obs = prodserver.mcp.internal.r1_7_1.internal.SchemaObserver();
             obs.record("toyToolOne", "input", ["a","b"], {1.0, uint64(5)}, 2);
             defs = obs.harvest("toyToolOne", "JSON");
             test.verifyEqual(defs.tools.inputSchema.properties.a.type, "number");
@@ -41,7 +41,7 @@ classdef tObserver < matlab.unittest.TestCase
         end
 
         function recordNVP(test)
-            obs = prodserver.mcp.internal.SchemaObserver();
+            obs = prodserver.mcp.internal.r1_7_1.internal.SchemaObserver();
             % toyScalarNVOptions: 1 positional (year), then NVPs
             obs.record("toyScalarNVOptions", "input", "year", ...
                 {2024, 'mpg', 3.49, 'range', 4000}, 1);
@@ -52,7 +52,7 @@ classdef tObserver < matlab.unittest.TestCase
         end
 
         function recordMultipleCalls(test)
-            obs = prodserver.mcp.internal.SchemaObserver();
+            obs = prodserver.mcp.internal.r1_7_1.internal.SchemaObserver();
             obs.record("toyToolOne", "input", ["a","b"], {1.0, uint64(5)}, 2);
             obs.record("toyToolOne", "input", ["a","b"], {2.0, uint64(10)}, 2);
             defs = obs.harvest("toyToolOne", "JSON");
@@ -62,7 +62,7 @@ classdef tObserver < matlab.unittest.TestCase
         end
 
         function harvestDeduplicates(test)
-            obs = prodserver.mcp.internal.SchemaObserver();
+            obs = prodserver.mcp.internal.r1_7_1.internal.SchemaObserver();
             % Record same type 3 times
             obs.record("toyToolOne", "input", ["a","b"], {1.0, uint64(1)}, 2);
             obs.record("toyToolOne", "input", ["a","b"], {2.0, uint64(2)}, 2);
@@ -74,7 +74,7 @@ classdef tObserver < matlab.unittest.TestCase
         end
 
         function harvestAnyOf(test)
-            obs = prodserver.mcp.internal.SchemaObserver();
+            obs = prodserver.mcp.internal.r1_7_1.internal.SchemaObserver();
             % Record different types for same argument
             obs.record("toyToolOne", "input", ["a","b"], {1.0, uint64(5)}, 2);
             obs.record("toyToolOne", "input", ["a","b"], {"text", uint64(5)}, 2);
@@ -85,7 +85,7 @@ classdef tObserver < matlab.unittest.TestCase
         end
 
         function harvestRequiredFields(test)
-            obs = prodserver.mcp.internal.SchemaObserver();
+            obs = prodserver.mcp.internal.r1_7_1.internal.SchemaObserver();
             obs.record("toyToolOne", "input", ["a","b"], {1.0, uint64(5)}, 2);
             defs = obs.harvest("toyToolOne", "JSON");
             % toyToolOne has both a and b required
@@ -94,7 +94,7 @@ classdef tObserver < matlab.unittest.TestCase
         end
 
         function harvestOptionalFields(test)
-            obs = prodserver.mcp.internal.SchemaObserver();
+            obs = prodserver.mcp.internal.r1_7_1.internal.SchemaObserver();
             obs.record("toyScalarNVOptions", "input", "year", ...
                 {2024, 'mpg', 3.49}, 1);
             defs = obs.harvest("toyScalarNVOptions", "JSON");
@@ -104,7 +104,7 @@ classdef tObserver < matlab.unittest.TestCase
         end
 
         function harvestMultipleTools(test)
-            obs = prodserver.mcp.internal.SchemaObserver();
+            obs = prodserver.mcp.internal.r1_7_1.internal.SchemaObserver();
             obs.record("toyToolOne", "input", ["a","b"], {1.0, uint64(5)}, 2);
             obs.record("toyScalarTwo", "input", ["p","q"], {1.0, 2.0}, 2);
             defs = obs.harvest(["toyToolOne", "toyScalarTwo"], "JSON");
@@ -114,7 +114,7 @@ classdef tObserver < matlab.unittest.TestCase
         end
 
         function harvestProducesDefinition(test)
-            obs = prodserver.mcp.internal.SchemaObserver();
+            obs = prodserver.mcp.internal.r1_7_1.internal.SchemaObserver();
             obs.record("toyToolOne", "input", ["a","b"], {1.0, uint64(5)}, 2);
             obs.record("toyToolOne", "output", ["x","y","z"], {5.0, 69.0, 4.0}, 3);
             defs = obs.harvest("toyToolOne", "JSON");
@@ -129,14 +129,14 @@ classdef tObserver < matlab.unittest.TestCase
 
         function customTypemap(test)
             tm.double = "custom_float";
-            obs = prodserver.mcp.internal.SchemaObserver(tm);
+            obs = prodserver.mcp.internal.r1_7_1.internal.SchemaObserver(tm);
             obs.record("toyToolOne", "input", ["a","b"], {1.0, uint64(5)}, 2);
             defs = obs.harvest("toyToolOne", "JSON");
             test.verifyEqual(defs.tools.inputSchema.properties.a.type, "custom_float");
         end
 
         function emptyHarvest(test)
-            obs = prodserver.mcp.internal.SchemaObserver();
+            obs = prodserver.mcp.internal.r1_7_1.internal.SchemaObserver();
             % No records — harvest errors for unexercised functions
             test.verifyError( ...
                 @() obs.harvest("toyToolOne", "JSON"), ...

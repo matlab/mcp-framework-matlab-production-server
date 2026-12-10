@@ -20,8 +20,8 @@ function version = metaVersion(jrpc)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    C = prodserver.mcp.protocol.v20260728.Constants;
-    MetaField = prodserver.mcp.MCPConstants.MetaField;
+    C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
+    MetaField = prodserver.mcp.internal.r1_7_1.MCPConstants.MetaField;
 
     version = "";
     path = "params." + MetaField + "." + C.MetaProtocolVersion_Field;

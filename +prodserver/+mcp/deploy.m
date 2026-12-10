@@ -79,6 +79,10 @@ function endpoint = deploy(archive,host,port,opts)
             "permissions to access it.",prodserver.mcp.io.redactURI(url));
     end
 
+    % Before anything changes on the server: might this archive's framework
+    % classes clash with another archive's in a worker? A warning only.
+    checkFrameworkIdentities(archive, archiveName, url, opts);
+
     % Upload!
     [status, detail] = prodserver.mcp.internal.uploadCTF(archive,url,...
         overwrite=opts.overwrite,retry=opts.retry,timeout=opts.timeout, ...
@@ -138,7 +142,102 @@ function endpoint = deploy(archive,host,port,opts)
     end
 
     % Success! Network address of MCP endpoint. 
-    endpoint = sprintf("%s%s", prefix, prodserver.mcp.MCPConstants.MCP);
+    endpoint = sprintf("%s%s", prefix, prodserver.mcp.internal.r1_7_1.MCPConstants.MCP);
+end
+
+
+function checkFrameworkIdentities(archive, archiveName, url, opts)
+%checkFrameworkIdentities Warn when an archive's framework classes may clash in
+%a worker with another archive's on the server: in a worker, the first
+%archive to load a class fixes its definition for both (see the worker
+%guard, frameworkGuard). Archives whose classes carry the release in their
+%names (1.7.1 on) clash with nothing.
+%
+%   This archive's build comes from its .ctf file (archiveFrameworkIdentity); every
+%   other archive's from one request to the server's discovery API, which
+%   shows the help text build wrote into its MCP handler's signature
+%   (frameworkIdentityHelp). Discovery runs no archive, so the check costs one
+%   request however many archives the server has, and starts no worker:
+%   pinging each archive would load each into a worker, and on a server just
+%   started, none would answer in time. An MCP archive whose help names no
+%   build was built before 1.7.1, or with discovery=false. Two archives
+%   that both name none can't be told apart, and aren't reported. The
+%   archive being replaced isn't counted.
+%
+%   It warns rather than refuses: on a server that keeps archives apart
+%   (multi-MCOS mode, as most development servers run, or
+%   component-isolation), the archives don't clash, and deploy can't see
+%   that from outside. On a server that doesn't, the worker guard refuses
+%   the second archive at run time, with the same identifier. A caller
+%   who wants deploy to refuse can turn the warning into an error with
+%   warning("error", "prodserver:mcp:FrameworkVersionConflict").
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
+
+    [mine, isMCP] = prodserver.mcp.internal.archiveFrameworkIdentity(archive);
+    % Not an MCP archive, so no framework classes; or one whose classes
+    % carry its release.
+    if ~isMCP || (~ismissing(mine) && ~prodserver.mcp.internal.developmentIdentity(Is=mine))
+        return
+    end
+    try
+        found = webread(url + "/api/discovery", weboptions(ContentType="text", ...
+            Timeout=min(opts.timeout, Constants.DiscoveryTimeout)));
+        listed = jsondecode(found).archives;
+    catch
+        warning("prodserver:mcp:FrameworkCheckSkipped", ...
+            "deploy couldn't read the archives on the server at %s from its " + ...
+            "discovery API (/api/discovery), so it can't check that %s's " + ...
+            "framework classes won't clash with theirs in a worker. Discovery " + ...
+            "is on by default from R2027a; before that, start the server " + ...
+            "with --enable-discovery.", prodserver.mcp.io.redactURI(url), archiveName);
+        return
+    end
+
+    clash = strings(1, 0);
+    older = false;
+    for a = prodserver.mcp.internal.discoveryArchives(listed)
+        if ~a.isMCP || a.name == archiveName
+            continue
+        end
+        theirs = prodserver.mcp.internal.frameworkIdentityHelp(Help=a.help);
+        if ~ismissing(theirs) && ~prodserver.mcp.internal.developmentIdentity(Is=theirs)
+            continue    % its classes carry its release
+        end
+        % isequaln: two archives that both name no build can't be told
+        % apart, so they don't count as different.
+        if ~isequaln(theirs, mine)
+            clash(end + 1) = a.name + " (" + describeIdentity(theirs) + ")"; %#ok<AGROW>
+            older = older || any(ismissing([theirs, mine]));
+        end
+    end
+    if isempty(clash)
+        return
+    end
+    how = "the archive to run second fails with FrameworkVersionConflict";
+    if older
+        how = "the archive to run second fails, or, if the one with no " + ...
+            "recorded framework identity was built before 1.7.1, either may " + ...
+            "fail or return wrong results";
+    end
+    warning("prodserver:mcp:FrameworkVersionConflict", ...
+        "%s, built with %s, may not share a worker with %s on the server at " + ...
+        "%s: their framework classes have the same names but other " + ...
+        "definitions. Unless the server keeps them apart (multi-MCOS mode, " + ...
+        "or component-isolation), %s. See ""Several Archives on One " + ...
+        "Server"" in deploy's documentation.", archiveName, describeIdentity(mine), ...
+        strjoin(clash, ", "), prodserver.mcp.io.redactURI(url), how);
+end
+
+
+function text = describeIdentity(build)
+    if ismissing(build)
+        text = "a framework with no recorded identity (a release before 1.7.1, " + ...
+            "or built with discovery=false)";
+    elseif prodserver.mcp.internal.developmentIdentity(Is=build)
+        text = "a development build of the framework (" + build + ")";
+    else
+        text = "framework release " + build;
+    end
 end
 
 
@@ -152,7 +251,7 @@ function verifyArchive(pingURL, url, archiveName, expected, opts)
 %   Two answers in a row from that build: each ping may reach a different
 %   worker, and they need not all change over at once.
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     request = matlab.net.http.RequestMessage(matlab.net.http.RequestMethod.GET);
     uri = matlab.net.URI(pingURL);
@@ -195,7 +294,7 @@ function verifyArchive(pingURL, url, archiveName, expected, opts)
         % to read, contains -- so look there as well as in the body.
         why = reasonPhrase(response) + " " + text;
         if status == 200 && strcmpi(strtrim(text), MCPConstants.Pong)
-            live = answeringBuild(response, url, archiveName, opts);
+            live = answeringUUID(response, url, archiveName, opts);
             if strlength(expected) == 0 || strlength(live) == 0
                 return
             end
@@ -214,7 +313,7 @@ function verifyArchive(pingURL, url, archiveName, expected, opts)
             error("prodserver:mcp:NeedMultiMCOSMode", ...
                 "Internal error loading archive. Restart server in " + ...
                 "multi-MCOS mode: set environment variable " + ...
-                prodserver.mcp.internal.Constants.MultiMCOSEnvVar + ...
+                prodserver.mcp.internal.r1_7_1.internal.Constants.MultiMCOSEnvVar + ...
                 " to ""true"" on server machine and restart server.");
         else
             break
@@ -258,8 +357,8 @@ function verifyArchive(pingURL, url, archiveName, expected, opts)
 end
 
 
-function live = answeringBuild(response, url, archiveName, opts)
-%answeringBuild The UUID of the build that answered a ping: the header, or
+function live = answeringUUID(response, url, archiveName, opts)
+%answeringUUID The UUID of the build that answered a ping: the header, or
 %   discovery's archiveUuid for an archive that doesn't send it. Empty if
 %   neither says, and then the caller takes the pong as the answer.
 %
@@ -269,7 +368,7 @@ function live = answeringBuild(response, url, archiveName, opts)
 %   much, and one that answered slowly cost it on every ping until the old
 %   build stopped answering.
     live = "";
-    field = response.getFields(prodserver.mcp.internal.Constants.ArchiveUUIDHeader);
+    field = response.getFields(prodserver.mcp.internal.r1_7_1.internal.Constants.ArchiveUUIDHeader);
     if ~isempty(field)
         live = string(field(1).Value);
         return
@@ -277,7 +376,7 @@ function live = answeringBuild(response, url, archiveName, opts)
     try
         found = webread(url + "/api/discovery", weboptions(ContentType="text", ...
             Timeout=min(opts.timeout, ...
-            prodserver.mcp.internal.Constants.DiscoveryTimeout)));
+            prodserver.mcp.internal.r1_7_1.internal.Constants.DiscoveryTimeout)));
         archives = jsondecode(found).archives;
         name = matlab.lang.makeValidName(archiveName);
         if isfield(archives, name) && isfield(archives.(name), "archiveUuid")

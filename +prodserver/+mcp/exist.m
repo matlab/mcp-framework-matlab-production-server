@@ -9,7 +9,7 @@ function tf = exist(endpoint, identifier, type, opts)
 %       size as IDENTIFIER. An identifier the server lists more than once
 %       exists, though call and read refuse it as not unique.
 %
-% See also: prodserver.mcp.Primitive
+% See also: prodserver.mcp.internal.r1_7_1.Primitive
 
 % Copyright 2025-2026 The MathWorks, Inc.
 
@@ -17,13 +17,13 @@ function tf = exist(endpoint, identifier, type, opts)
     arguments
         endpoint string { prodserver.mcp.validation.mustBeMCPServer }
         identifier string { mustBeNonempty }
-        type prodserver.mcp.Primitive { mustBeNonempty }
+        type prodserver.mcp.internal.r1_7_1.Primitive { mustBeNonempty }
         opts.protocol string = "discover"
         opts.timeout double {mustBePositive} = 60
         opts.retry double {mustBePositive} = ...
-            prodserver.mcp.internal.Constants.ArchiveRetry
+            prodserver.mcp.internal.r1_7_1.internal.Constants.ArchiveRetry
         opts.delay double {mustBePositive} = ...
-            prodserver.mcp.internal.Constants.ArchiveDelay
+            prodserver.mcp.internal.r1_7_1.internal.Constants.ArchiveDelay
     end
 
     if isscalar(type)
@@ -38,7 +38,7 @@ function tf = exist(endpoint, identifier, type, opts)
         tf = doExist(endpoint, identifier, type, opts);
     catch me
         if opts.protocol == "discover" && prodserver.mcp.protocol.isProtocolError(me)
-            prodserver.mcp.client.Adapter.create(endpoint, action="clear");
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
             tf = doExist(endpoint, identifier, type, opts);
         else
             rethrow(me);
@@ -53,7 +53,7 @@ function tf = doExist(endpoint, identifier, type, opts)
     % refer to it.
     kinds = unique(type);
 
-    client = prodserver.mcp.client.Adapter.create(endpoint, ...
+    client = prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, ...
         protocol=opts.protocol, timeout=opts.timeout, ...
         retry=opts.retry, delay=opts.delay);
     client.connect(require=kinds, timeout=opts.timeout, ...
@@ -74,7 +74,7 @@ end
 
 function ids = listedIds(p, kind)
 %listedIds The names (or, for resources, URIs) of the listed primitives.
-    if kind == prodserver.mcp.Primitive.Resource
+    if kind == prodserver.mcp.internal.r1_7_1.Primitive.Resource
         field = "uri";
     else
         field = "name";

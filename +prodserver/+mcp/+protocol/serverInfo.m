@@ -10,7 +10,7 @@ function info = serverInfo(serverName)
         serverName string = ""
     end
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     info.name = MCPConstants.ServerName;
     if strlength(serverName) > 0

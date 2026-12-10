@@ -11,7 +11,7 @@ function name = serverNameFromPath(path)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
 
     % split puts "" ahead of the leading separator, so <server> is the
     % second element.

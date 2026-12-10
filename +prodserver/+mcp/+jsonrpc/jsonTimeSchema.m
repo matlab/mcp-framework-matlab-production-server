@@ -19,15 +19,15 @@ function schema = jsonTimeSchema(matlabClass, shape, count)
 
     arguments
         matlabClass (1,1) string
-        shape (1,1) prodserver.mcp.jsonrpc.WireShape = ...
-            prodserver.mcp.jsonrpc.WireShape.Either
+        shape (1,1) prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape = ...
+            prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape.Either
         count double = []
     end
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     % Here, not in the arguments block, which can't name a constant.
-    mustBeMember(matlabClass, prodserver.mcp.internal.Constants.ConvertedClasses);
+    mustBeMember(matlabClass, prodserver.mcp.internal.r1_7_1.internal.Constants.ConvertedClasses);
 
     if matlabClass == "datetime"
         element = struct('type', {{"string"; "null"}}, 'format', ...
@@ -37,7 +37,7 @@ function schema = jsonTimeSchema(matlabClass, shape, count)
         element.(MCPConstants.MatlabClass_Field) = "duration";
     end
 
-    if shape == prodserver.mcp.jsonrpc.WireShape.Scalar
+    if shape == prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape.Scalar
         schema = element;
     else
         schema = struct('type', "array", 'items', element);

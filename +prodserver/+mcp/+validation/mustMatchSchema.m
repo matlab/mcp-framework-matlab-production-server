@@ -4,7 +4,7 @@ function mustMatchSchema(value,var,td,tool,io)
 
 % Copyright 2025-2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     import prodserver.mcp.internal.hasField
 
     if hasField(td,MCPConstants.DefinitionVariable) == false

@@ -3,8 +3,16 @@ function response = mcpHandler(request)
 
 % Copyright 2025-2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
+
+    % First, before any other framework class is used: if another framework
+    % build's classes are loaded under the same names, any of them may be
+    % that build's, and nothing below can be trusted (frameworkGuard).
+    response = prodserver.mcp.internal.frameworkGuard(request);
+    if ~isempty(response)
+        return
+    end
 
     % Everything the response is assembled from, set before anything can
     % fail, so no path reaches the assembly with one of them unassigned.
@@ -27,7 +35,7 @@ function response = mcpHandler(request)
     % previous request's fields; and an empty one when the request ends,
     % however it ends, so no line written outside a request does, and the
     % log lets go of this request's trace. Logging never raises.
-    log = prodserver.mcp.logging.Log.instance();
+    log = prodserver.mcp.internal.r1_7_1.logging.Log.instance();
     log.beginRequest();
     ended = onCleanup(@() log.beginRequest());
 
@@ -79,7 +87,7 @@ function response = mcpHandler(request)
         serverMetric = MCPConstants.MCPMetricPrefix + serverName + MCPConstants.MCPMetricSuffix;
         prodserver.mcp.internal.tryIncrementCounter(serverMetric,1)
 
-        registry = prodserver.mcp.protocol.ProtocolRegistry.instance();
+        registry = prodserver.mcp.internal.r1_7_1.protocol.ProtocolRegistry.instance();
 
         switch lower(request.Method)
             case "post"
@@ -189,7 +197,7 @@ function response = mcpHandler(request)
                     jrpc, me, request, attributed);
             data = prodserver.mcp.jsonrpc.encodeMessage(result);
         end
-        msgHeaders = {MCPConstants.ContentType, char(prodserver.mcp.internal.Constants.MIMETypeJSON)};
+        msgHeaders = {MCPConstants.ContentType, char(prodserver.mcp.internal.r1_7_1.internal.Constants.MIMETypeJSON)};
 
         % The error still deserves the revision's headers. If computing them
         % is what failed, the error being reported may be that very failure,
@@ -210,7 +218,7 @@ end
 function response = assemble(httpCode, httpMsg, headers, data)
 %assemble The custom web handler response structure. One place, so every
 %   response -- gated, handled or failed -- carries the same Server header.
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     headers = vertcat({'Server', MCPConstants.ServerHeader}, headers);
     if ~isempty(data)

@@ -7,7 +7,7 @@ classdef tAssembleOutputs < matlab.unittest.TestCase
 
     properties (Constant)
         Endpoint = "http://localhost:9910/srv/mcp";
-        Encoding = prodserver.mcp.WireEncoding.JSON;
+        Encoding = prodserver.mcp.internal.r1_7_1.WireEncoding.JSON;
     end
 
     methods
@@ -140,7 +140,7 @@ classdef tAssembleOutputs < matlab.unittest.TestCase
         function tJSONTimesDecoded(test)
             % The output schema says which plain JSON values are datetimes
             % and durations.
-            import prodserver.mcp.jsonrpc.WireShape
+            import prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape
             def = test.definition(',"required":["when","gap","label"]');
             def.outputSchema.properties = struct( ...
                 'when', prodserver.mcp.jsonrpc.jsonTimeSchema("datetime", WireShape.Scalar), ...
@@ -158,7 +158,7 @@ classdef tAssembleOutputs < matlab.unittest.TestCase
         end
 
         function tAllNullDatetimeOutput(test)
-            import prodserver.mcp.jsonrpc.WireShape
+            import prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape
             def = test.definition(',"required":["when"]');
             def.outputSchema.properties = struct('when', ...
                 prodserver.mcp.jsonrpc.jsonTimeSchema("datetime", WireShape.Array));
@@ -172,13 +172,13 @@ classdef tAssembleOutputs < matlab.unittest.TestCase
         function tInvertibleTimesNotReinterpreted(test)
             % Wire decoding has its own forms; the JSON conversion doesn't
             % apply.
-            import prodserver.mcp.jsonrpc.WireShape
+            import prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape
             def = test.definition(',"required":["gap"]');
             def.outputSchema.properties = struct('gap', ...
                 prodserver.mcp.jsonrpc.jsonTimeSchema("duration", WireShape.Scalar));
             data = test.result(struct('gap', 90));
             out = prodserver.mcp.internal.assembleOutputs("t", test.Endpoint, ...
-                def, test.signature(), data, 1, prodserver.mcp.WireEncoding.Invertible);
+                def, test.signature(), data, 1, prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible);
             test.verifyEqual(out, {90});
         end
 

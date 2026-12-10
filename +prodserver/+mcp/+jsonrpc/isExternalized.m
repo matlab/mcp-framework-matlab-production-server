@@ -5,7 +5,7 @@ function tf = isExternalized(param)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     tf = false(size(param));
     if isfield(param,"description")

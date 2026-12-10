@@ -37,8 +37,8 @@ classdef tWorkflow < prodserver.mcp.test.base.MCPCaller & ...
             endpoint = prodserver.mcp.deploy(ctf,test.host,test.port);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 % Validate
                 tf = prodserver.mcp.exist(endpoint,fcn,"Tool",protocol=p);
@@ -69,8 +69,8 @@ classdef tWorkflow < prodserver.mcp.test.base.MCPCaller & ...
             % protocol iterations)
             nProtocols = numel(test.Protocols);
 
-            serverMetrics = prodserver.mcp.MCPConstants.MCPMetricPrefix + ...
-                archive + prodserver.mcp.MCPConstants.MCPMetricSuffix;
+            serverMetrics = prodserver.mcp.internal.r1_7_1.MCPConstants.MCPMetricPrefix + ...
+                archive + prodserver.mcp.internal.r1_7_1.MCPConstants.MCPMetricSuffix;
             catalog = prodserver.mcp.metrics(endpoint);
 
             % Non-zero server request count
@@ -79,15 +79,15 @@ classdef tWorkflow < prodserver.mcp.test.base.MCPCaller & ...
 
             % Server request count less than or equal to framework request
             % count.
-            frm = name(catalog,prodserver.mcp.MCPConstants.MCPRequestMetric);
+            frm = name(catalog,prodserver.mcp.internal.r1_7_1.MCPConstants.MCPRequestMetric);
             test.verifyTrue(sum([sm.value]) <= sum([frm.value]), ...
                 "Server metric > Request metric");
 
             % Tools call count exactly equal to nProtocols -- one call per
             % protocol iteration. May be multiple metrics from older
             % versions of this archive.
-            toolCallMetric = prodserver.mcp.MCPConstants.MCPMetricPrefix + ...
-                fcn + prodserver.mcp.MCPConstants.MCPToolCallSuffix;
+            toolCallMetric = prodserver.mcp.internal.r1_7_1.MCPConstants.MCPMetricPrefix + ...
+                fcn + prodserver.mcp.internal.r1_7_1.MCPConstants.MCPToolCallSuffix;
             tcm = catalog.archive(archive,suffix=@max);
             test.assertNotEmpty(tcm,"No metrics for " + archive);
 

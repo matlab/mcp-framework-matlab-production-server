@@ -144,7 +144,7 @@ classdef tSchemaArrays < matlab.unittest.TestCase
             d = prodserver.mcp.internal.mcpDefinition("schemaEnums", ...
                 "schemaEnums", encoding="JSON");
             f = @(a) prodserver.mcp.validation.toolArgumentError(d.tools, a, ...
-                prodserver.mcp.WireEncoding.JSON);
+                prodserver.mcp.internal.r1_7_1.WireEncoding.JSON);
             test.verifyEqual(f(struct('level', 2)), "");
             test.verifyEqual(f(struct('flag', true)), "");
             test.verifyEqual(f(struct('pair', [3; 4])), "");
@@ -154,7 +154,7 @@ classdef tSchemaArrays < matlab.unittest.TestCase
             d = prodserver.mcp.internal.mcpDefinition("schemaEnums", ...
                 "schemaEnums", encoding="Invertible");
             f = @(a) prodserver.mcp.validation.toolArgumentError(d.tools, a, ...
-                prodserver.mcp.WireEncoding.Invertible);
+                prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible);
             w = @(sz, v) struct('type', "double", 'size', sz, 'data', v);
             test.verifyEqual(f(struct('level', w([1 1], 2))), "");
             test.verifyGreaterThan(strlength(f(struct('level', w([1 1], 4)))), 0);

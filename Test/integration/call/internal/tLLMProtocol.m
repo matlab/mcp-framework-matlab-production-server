@@ -96,7 +96,7 @@ classdef (Abstract) tLLMProtocol < prodserver.mcp.test.base.MCPCaller
         function tProtocolMetricIncremented(test)
         %tProtocolMetricIncremented Verify that the tool call metric
         %   is incremented after an agent session.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             toolMetric = MCPConstants.MCPMetricPrefix + ...
                 test.toolName + MCPConstants.MCPToolCallSuffix;
@@ -137,7 +137,7 @@ classdef (Abstract) tLLMProtocol < prodserver.mcp.test.base.MCPCaller
         %tProtocolVersionInMetric Verify that a per-protocol metric
         %   exists after a tool call, identifying which MCP protocol
         %   version was used.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             prompt = sprintf( ...
                 "Use the %s tool to determine the first %d Gaussian primes. %s", ...

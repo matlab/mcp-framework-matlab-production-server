@@ -30,10 +30,10 @@ function [rows, body] = protocolEnvelope(protocol, body)
         body struct
     end
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
-    if protocol == prodserver.mcp.protocol.v20250618.Constants.Version
-        rows = {prodserver.mcp.protocol.v20250618.Constants.SessionId, ...
+    if protocol == prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.Version
+        rows = {prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.SessionId, ...
             prodserver.mcp.test.sessionToken()};
         return
     end

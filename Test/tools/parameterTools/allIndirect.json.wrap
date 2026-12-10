@@ -35,7 +35,7 @@ function allIndirectMCP(aURL,bURL,cURL,dURL,out)
         % Value Z
         out.zURL (1,1) string  = ""
     end
-    !marshalVar = prodserver.mcp.io.MarshallURI();
+    !marshalVar = prodserver.mcp.internal.r1_7_1.io.MarshallURI();
     % deserialize always returns a cell array.
     a = deserialize(!marshalVar,aURL);
     a = a{1};

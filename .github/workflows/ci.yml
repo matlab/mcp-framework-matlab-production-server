@@ -42,7 +42,7 @@ jobs:
           BASE="origin/${{ github.event.pull_request.base.ref }}"
           CHANGED=$(git diff --name-only "$BASE"...HEAD)
           CHANGED=$(echo "$CHANGED" | grep -vE '^\.github/ISSUE_TEMPLATE/' || true)
-          if echo "$CHANGED" | grep -qE '^[+]prodserver/|^server/|^src/|^Test/|^Examples/|^Utilities/|^\.github/'; then
+          if echo "$CHANGED" | grep -qE '^[+]prodserver/|^server/|^src/|^Test/|^Examples/|^Utilities/|^scripts/package/|^scripts/release/|^\.public-exclude$|^\.github/'; then
             echo "code=true" >> "$GITHUB_OUTPUT"
           else
             echo "code=false" >> "$GITHUB_OUTPUT"
@@ -53,7 +53,10 @@ jobs:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: [self-hosted, hasSFSAccess, glnxa64]
-    timeout-minutes: 30
+    # 2204 tests take about 17 minutes, and code coverage, startup and the
+    # reports as long again; 30 minutes ran out on a slower runner
+    # (2026-12-02).
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
@@ -135,7 +138,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: [self-hosted, hasSFSAccess, glnxa64]
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
@@ -191,7 +194,9 @@ jobs:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: [self-hosted, hasSFSAccess, glnxa64]
-    timeout-minutes: 10
+    # The tests take about 7 minutes (2026-12-02), and setup can take 3 or
+    # more when an action's download times out and is retried.
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
@@ -230,10 +235,115 @@ jobs:
           name: e2e-test-results-glnxa64
           path: test-results/
 
+  # The framework as packaging will ship it: scripts/package/renameClasses
+  # moves each "rename" class of the manifest under
+  # +prodserver/+mcp/+internal/+r<release>/ (implementation plan, slice 4).
+  # Archives from several framework releases in one MPS worker
+  # (MCPInternal/multi-version/test-spec.md): the tests start their own
+  # one-worker instance with MW_MULTIMCOS_MODE cleared, so they don't use
+  # startMPS, which sets the mode. The last step runs the worker guard's
+  # scenarios on the source tree, which need two plain-named development
+  # builds; the source tree's own self pair and control would repeat the
+  # copy's, so they don't run (MV-41). CI Status needs it, so a renaming
+  # gap fails a pull request (release 1.7.1 review, V-12).
+  renamed-tests:
+    name: Renamed Copy Tests
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: [self-hosted, hasSFSAccess, glnxa64]
+    timeout-minutes: 120
+    env:
+      # Every test here runs on the renamed copy: a plain-named MCPConstants
+      # means the renaming broke, so tests that would skip on a plain copy
+      # (tArchiveClasses; C6 in tCrossRelease) fail instead.
+      MW_MCP_EXPECT_RENAMED: 1
+      # Logs and crash dumps from a worker that exited, uploaded with the results.
+      MW_MCP_XV_EVIDENCE: ${{ github.workspace }}/test-results/xv-evidence
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+      - name: Add MATLAB to PATH
+        uses: ./.github/actions/setup-matlab-path
+      - name: Choose the copy's folder
+        run: |
+          echo "STAGING=$RUNNER_TEMP/release-staging" >> "$GITHUB_ENV"
+          rm -rf "$RUNNER_TEMP/release-staging"
+      - name: Write the renamed copy
+        uses: mw-actions/matlab-actions-run-command@v3
+        with:
+          command: addpath('.github/workflows/scripts'); writeRenamedCopy(getenv('STAGING'))
+      - name: Unit tests on the renamed copy
+        uses: mw-actions/matlab-actions-run-command@v3
+        with:
+          command: >-
+            cd(getenv('STAGING')); addpath(pwd); addpath('.github/workflows/scripts');
+            runTests('unit', fullfile(getenv('GITHUB_WORKSPACE'), 'test-results', 'renamed-unit.xml'))
+      - name: Archive file check on the renamed copy
+        # The primeSequence, cleanSignal and plotTrajectories archives hold no
+        # plain-named class of the manifest and no other release's, and
+        # build's copy of plotTrajectories' hand-written wrapper names none
+        # (tArchiveClasses).
+        uses: mw-actions/matlab-actions-run-command@v3
+        with:
+          command: >-
+            cd(getenv('STAGING')); addpath(pwd); addpath('.github/workflows/scripts');
+            runTests('integration', fullfile(getenv('GITHUB_WORKSPACE'), 'test-results', 'renamed-archives.xml'), ["package"])
+      - name: Renamed self pair and negative control (must pass)
+        uses: mw-actions/matlab-actions-run-command@v3
+        env:
+          MW_MCP_XV_RELEASES: none
+        with:
+          command: >-
+            cd(getenv('STAGING')); addpath(pwd); addpath('.github/workflows/scripts');
+            runTests('integration', fullfile(getenv('GITHUB_WORKSPACE'), 'test-results', 'renamed-cross-release.xml'), ["multiversion"])
+      - name: Renamed copy with 1.7.0 (must pass)
+        # 1.7.0 is the last plain-named release: from 1.7.1 on, releases
+        # ship renamed. The release gate's smoke pair uses it too (MV-34).
+        uses: mw-actions/matlab-actions-run-command@v3
+        env:
+          MW_MCP_XV_RELEASES: v1.7.0
+          # The copy has no .git: read the release tags from the checkout.
+          MW_MCP_XV_GIT: ${{ github.workspace }}
+          # CI's MATLAB has the alias fix (g4517826) since 2026-11-18, so
+          # 1.7.0 doesn't fail on its own meta.package call, and nothing is
+          # set aside (MV-18). On a MATLAB without the fix, set
+          # MW_MCP_XV_KNOWN_DEFECT: MV-18 here again.
+          # 1.7.0 must fail after S4's redeploys, as a release that saves
+          # enumerations does (MV-24; see tCrossRelease). If it works, the
+          # test fails, saying MATLAB may have fixed it: then remove this.
+          MW_MCP_XV_KNOWN_CRASH: MV-24
+        with:
+          command: >-
+            cd(getenv('STAGING')); addpath(pwd); addpath('.github/workflows/scripts');
+            runEarlierPair(fullfile(getenv('GITHUB_WORKSPACE'), 'test-results', 'renamed-cross-release-earlier.xml'), 'The renamed pair with 1.7.0 failed (problems listed above): a renaming gap, or a new problem.')
+      - name: Source tree, the worker guard (S5 and S4b)
+        # On the checkout, not the copy. Its result doesn't depend on the
+        # copy's, so it runs when an earlier step failed.
+        if: ${{ !cancelled() }}
+        uses: mw-actions/matlab-actions-run-command@v3
+        env:
+          # The checkout is plain-named, which tCrossRelease refuses when
+          # this is 1.
+          MW_MCP_EXPECT_RENAMED: 0
+          # S5 and S4b use only this tree's development builds.
+          MW_MCP_XV_RELEASES: none
+        with:
+          command: >-
+            addpath(pwd); addpath('.github/workflows/scripts');
+            runGuardScenarios('test-results/guard.xml')
+      - name: Upload renamed copy test results
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: renamed-test-results-glnxa64
+          path: test-results/
+
   ci-status:
     name: CI Status
     if: always() && github.server_url != 'https://github.com' && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main')
-    needs: [changes, unit-tests, go-tests, integration-tests, example-tests, e2e-tests]
+    needs: [changes, unit-tests, go-tests, integration-tests, example-tests, e2e-tests, renamed-tests]
     runs-on: [self-hosted, glnxa64]
     steps:
       - name: Check results
@@ -246,7 +356,8 @@ jobs:
              [ "${{ needs.go-tests.result }}" = "failure" ] || \
              [ "${{ needs.integration-tests.result }}" = "failure" ] || \
              [ "${{ needs.example-tests.result }}" = "failure" ] || \
-             [ "${{ needs.e2e-tests.result }}" = "failure" ]; then
+             [ "${{ needs.e2e-tests.result }}" = "failure" ] || \
+             [ "${{ needs.renamed-tests.result }}" = "failure" ]; then
             echo "One or more test jobs failed."
             exit 1
           fi

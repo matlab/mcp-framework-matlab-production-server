@@ -22,7 +22,7 @@ classdef tEncode < matlab.unittest.TestCase
             import matlab.net.http.field.ContentTypeField
             import matlab.net.http.field.ContentLengthField
             import prodserver.mcp.internal.hasField
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Two different kinds of messages use two different names for
             % their field of HTTP message headers. 
@@ -64,9 +64,9 @@ classdef tEncode < matlab.unittest.TestCase
                             ContentLengthField(0) ];
                         msg.Body.Data = actual{c};
                     else
-                        hdr(1).Name = prodserver.mcp.MCPConstants.ContentType;
+                        hdr(1).Name = prodserver.mcp.internal.r1_7_1.MCPConstants.ContentType;
                         hdr(1).Value = contentType(c);
-                        hdr(2).Name = prodserver.mcp.MCPConstants.ContentLength;
+                        hdr(2).Name = prodserver.mcp.internal.r1_7_1.MCPConstants.ContentLength;
                         hdr(2).Value = '0';
 
                         msg.(headers(h)) = hdr;

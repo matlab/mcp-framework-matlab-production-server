@@ -145,7 +145,7 @@ classdef tSchema < matlab.unittest.TestCase
             test.verifyFalse(isfield(x, 'type'));
             test.verifyEqual(numel(x.oneOf), 2);
             f = @(v) prodserver.mcp.validation.toolArgumentError(d.tools, ...
-                struct('x', v), prodserver.mcp.WireEncoding.JSON);
+                struct('x', v), prodserver.mcp.internal.r1_7_1.WireEncoding.JSON);
             test.verifyEqual(f(7), "");
             test.verifyEqual(f([1; 2]), "");
             test.verifyGreaterThan(strlength(f("seven")), 0);
@@ -248,7 +248,7 @@ classdef tSchema < matlab.unittest.TestCase
             x = d.tools.inputSchema.properties.x;
             test.verifyEqual(string(x.type(:))', ["number" "null"]);
             f = @(v) prodserver.mcp.validation.toolArgumentError(d.tools, ...
-                struct('x', v), prodserver.mcp.WireEncoding.JSON);
+                struct('x', v), prodserver.mcp.internal.r1_7_1.WireEncoding.JSON);
             test.verifyEqual(f(3), "");
             test.verifyEqual(f([]), "");
             test.verifyGreaterThan(strlength(f("three")), 0);

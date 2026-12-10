@@ -25,7 +25,7 @@ classdef MCPHandlerBase < matlab.unittest.TestCase
         % supportedVersions returns a string array. The parameter names in
         % test output stay the version strings themselves.
         protocolParam = num2cell( ...
-            prodserver.mcp.protocol.ProtocolRegistry.instance( ...
+            prodserver.mcp.internal.r1_7_1.protocol.ProtocolRegistry.instance( ...
                 ).supportedVersions())
     end
 
@@ -62,12 +62,12 @@ classdef MCPHandlerBase < matlab.unittest.TestCase
     methods
 
         function reqT = createRequest(test,fcn,endpoint,varargin)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Get base request structure
             req = test.request;
             req.Headers = [req.Headers; {MCPConstants.ContentType, ...
-                char(prodserver.mcp.internal.Constants.MIMETypeJSON)}];
+                char(prodserver.mcp.internal.r1_7_1.internal.Constants.MIMETypeJSON)}];
 
             % Add arguments to request body. Expect varargin to be
             % name/value pairs.
@@ -99,7 +99,7 @@ classdef MCPHandlerBase < matlab.unittest.TestCase
         %   for 2026-07-28 it gains _meta. See test.protocolEnvelope.
         %   The 2025-06-18 body is not decoded at all, so a test may send one
         %   that is deliberately not a single JSON-RPC object.
-            if test.protocol == prodserver.mcp.protocol.v20250618.Constants.Version
+            if test.protocol == prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.Version
                 rows = prodserver.mcp.test.protocolEnvelope(test.protocol, struct());
             else
                 % Decoded only for the headers, which name the method and
@@ -143,7 +143,7 @@ classdef MCPHandlerBase < matlab.unittest.TestCase
                 opts.definition % A complete definition struct, saved as is
             end
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Definition generation support in 26a and later.
             if isfield(opts, "definition")
@@ -190,7 +190,7 @@ classdef MCPHandlerBase < matlab.unittest.TestCase
         %   member if it has none. The rest of BODY is unchanged. "" if
         %   BODY already has a _meta, which only decoding can merge, or
         %   isn't an object.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             spliced = "";
             body = string(body);
             text = strtrim(body);

@@ -23,8 +23,8 @@ classdef tRedactedURIs < MockCaller
             config = fullfile(fileparts(mfilename("fullpath")), ...
                 "tRedactedURIs.yaml");
             test.Endpoint = test.startMcpServer(config, threaded=true);
-            prodserver.mcp.client.Adapter.create(action="clearAll");
-            test.addTeardown(@() prodserver.mcp.client.Adapter.create( ...
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(action="clearAll");
+            test.addTeardown(@() prodserver.mcp.internal.r1_7_1.client.Adapter.create( ...
                 action="clearAll"));
         end
     end

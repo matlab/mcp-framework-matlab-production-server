@@ -1,5 +1,5 @@
 classdef tDictionaryHandle < matlab.unittest.TestCase
-% Test prodserver.mcp.internal.DictionaryHandle (a handle wrapper around a
+% Test prodserver.mcp.internal.r1_7_1.internal.DictionaryHandle (a handle wrapper around a
 % dictionary, giving reference semantics and redefined paren/dot indexing).
 
 % Copyright 2026 The MathWorks, Inc.
@@ -7,7 +7,7 @@ classdef tDictionaryHandle < matlab.unittest.TestCase
     methods
 
         function dh = doubleMap(~)
-            dh = prodserver.mcp.internal.DictionaryHandle("string", "double");
+            dh = prodserver.mcp.internal.r1_7_1.internal.DictionaryHandle("string", "double");
         end
 
     end
@@ -88,7 +88,7 @@ classdef tDictionaryHandle < matlab.unittest.TestCase
         function tHeterogeneousCellDotAccess(test)
             % With a "cell" value type, dot get/set stores/unwraps arbitrary
             % values (here, structs) transparently.
-            dh = prodserver.mcp.internal.DictionaryHandle("string", "cell");
+            dh = prodserver.mcp.internal.r1_7_1.internal.DictionaryHandle("string", "cell");
             dh.item = struct("field", 42);
             test.verifyEqual(dh.item.field, 42);
             dh.item.field = 99;

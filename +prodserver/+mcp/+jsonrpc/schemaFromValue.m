@@ -43,7 +43,7 @@ function schema = schemaFromValue(value, typemap)
     elseif isfield(typemap, class(value))
         schema.type = typemap.(class(value));
     else
-        C = prodserver.mcp.internal.Constants;
+        C = prodserver.mcp.internal.r1_7_1.internal.Constants;
         schema.(C.ClassTag) = string(class(value));
         schema.(C.ScalarTag) = isscalar(value);
     end
@@ -61,12 +61,12 @@ function schema = cellSchema(value, typemap)
         end
     end
     if ~isempty(tagged)
-        schema.(prodserver.mcp.internal.Constants.ElementsTag) = tagged;
+        schema.(prodserver.mcp.internal.r1_7_1.internal.Constants.ElementsTag) = tagged;
     end
 end
 
 function tf = hasTag(s)
-    C = prodserver.mcp.internal.Constants;
+    C = prodserver.mcp.internal.r1_7_1.internal.Constants;
     tf = false;
     if isstruct(s)
         if isfield(s, C.ClassTag) || isfield(s, C.ElementsTag) || ...
@@ -131,9 +131,9 @@ function schema = primitiveSchema(value, typemap)
         schema.items.type = jsonType;
     end
     if isnumeric(value) && ~isreal(value)
-        schema.(prodserver.mcp.internal.Constants.ComplexTag) = true;
+        schema.(prodserver.mcp.internal.r1_7_1.internal.Constants.ComplexTag) = true;
     end
     if isfloat(value) && any(isinf(value), "all")
-        schema.(prodserver.mcp.internal.Constants.InfiniteTag) = true;
+        schema.(prodserver.mcp.internal.r1_7_1.internal.Constants.InfiniteTag) = true;
     end
 end

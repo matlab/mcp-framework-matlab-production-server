@@ -26,7 +26,7 @@ classdef tFileResource < prodserver.mcp.test.base.MCPHandlerBase
     methods (TestClassSetup)
 
         function prepareResources(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             test.jsonFile = fullfile(test.tempFolder, "data.json");
             fid = fopen(test.jsonFile, "w");
@@ -43,7 +43,7 @@ classdef tFileResource < prodserver.mcp.test.base.MCPHandlerBase
                 fullfile(prodserver.mcp.internal.packageFolder(), ...
                 "server", "tools")));
             defineTools(test, "read_mcp_resource", "read_mcp_resource", ...
-                encoding=prodserver.mcp.WireEncoding.JSON);
+                encoding=prodserver.mcp.internal.r1_7_1.WireEncoding.JSON);
 
             def = load(test.definitionFile);
             def.(MCPConstants.ResourceVariable) = ...
@@ -62,7 +62,7 @@ classdef tFileResource < prodserver.mcp.test.base.MCPHandlerBase
 
         function c = readContents(test, uri)
         %readContents The single contents entry resources/read returns.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             body = sprintf(['{ "jsonrpc": "2.0", "id": 1, ' ...
                 '"method": "resources/read", "params": { "uri": "%s" } }'], uri);

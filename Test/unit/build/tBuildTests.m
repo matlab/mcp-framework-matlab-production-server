@@ -97,7 +97,7 @@ classdef tBuildTests < matlab.unittest.TestCase
             prodserver.mcp.build("schemaComputeNoBlock", ...
                 example=@() schemaComputeNoBlock(1.0, 2.0, 3.0), ...
                 folder=test.tempFolder, archive="buildTestsReadOnly", ...
-                stop=prodserver.mcp.BuildStage.Routes);
+                stop=prodserver.mcp.internal.r1_7_1.BuildStage.Routes);
 
             % JSON files should have been modified by build.
             d1 = dir(fullfile(test.tempFolder,"*_routes.json"));
@@ -131,7 +131,7 @@ classdef tBuildTests < matlab.unittest.TestCase
             prodserver.mcp.build("schemaComputeNoBlock", ...
                 example=@() schemaComputeNoBlock(1.0, 2.0, 3.0), ...
                 folder=test.tempFolder, archive="buildTestsReadOnly", ...
-                stop=prodserver.mcp.BuildStage.Routes);
+                stop=prodserver.mcp.internal.r1_7_1.BuildStage.Routes);
 
             % JSON files should have been modified by build.
             d1 = dir(fullfile(test.tempFolder,"*_routes.json"));
@@ -146,8 +146,60 @@ classdef tBuildTests < matlab.unittest.TestCase
             end
         end
 
+        function theDefinitionRecordsTheFrameworkIdentity(test)
+            % The worker guard compares it with the first archive's.
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            prodserver.mcp.build("schemaComputeNoBlock", ...
+                example=@() schemaComputeNoBlock(1.0, 2.0, 3.0), ...
+                folder=test.tempFolder, ...
+                archive="buildTestsIdentity", stop="Definition");
+            def = load(fullfile(test.tempFolder, MCPConstants.DefinitionFile));
+            [~, variable] = prodserver.mcp.internal.deployedFrameworkIdentity();
+            test.assertTrue(isfield(def, variable), variable + " isn't saved");
+            test.verifyEqual(def.(variable), prodserver.mcp.internal.frameworkIdentity());
+        end
+
+        function theSavedDefinitionHoldsNoFrameworkValues(test)
+            % No value of a framework class in McpServices.mat: loading one
+            % in a worker where another copy of its class was removed
+            % crashed the worker (implementation plan MV-23). Each way a
+            % definition reaches build: observed (example=), supplied
+            % (definition=, as schema returns it) and generated from the
+            % function's text; and the options that save more: import=,
+            % whose matlab.io.ImportOptions are MATLAB's and allowed, and
+            % app=.
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            fcn = "schemaComputeNoBlock";
+            example = @() schemaComputeNoBlock(1.0, 2.0, 3.0);
+            app = fullfile(test.tempFolder, "app.html");
+            writelines("<html><body>test</body></html>", app);
+            % Generating needs an arguments block, which schemaComputeNoBlock
+            % lacks, so those ways build another tool.
+            withBlock = "schemaOptionalWithBlock";
+            fcns = [fcn, fcn, withBlock, withBlock, withBlock];
+            ways = {{"example", example}, ...
+                {"definition", prodserver.mcp.schema(fcn, example)}, {}, ...
+                {"import", struct("signal", delimitedTextImportOptions)}, ...
+                {"app", app}};
+            labels = ["example=", "definition=", "generated", "import=", "app="];
+            for k = 1:numel(ways)
+                folder = fullfile(test.tempFolder, "plain" + k);
+                prodserver.mcp.build(fcns(k), ways{k}{:}, folder=folder, ...
+                    archive="buildTestsPlain" + k, stop="Definition");
+                saved = load(fullfile(folder, MCPConstants.DefinitionFile));
+                [~, converted, others] = prodserver.mcp.internal.plainDefinition(saved);
+                found = [converted; others];
+                test.verifyEmpty(found, labels(k) + ": " + strjoin(found, newline));
+                if labels(k) == "import="
+                    test.verifyClass(saved.(MCPConstants.ImporterVariable).signal, ...
+                        "matlab.io.text.DelimitedTextImportOptions", ...
+                        "import= no longer saves its options; the test proves less.");
+                end
+            end
+        end
+
         function testsGeneratesDefinition(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             fcn = "schemaComputeNoBlock";
             prodserver.mcp.build(fcn, ...
@@ -195,7 +247,7 @@ classdef tBuildTests < matlab.unittest.TestCase
         % schemaColumnVector's (:,1) input would make the default (Auto)
         % generate a large-data wrapper. With example= it must not, and the
         % tool must call the function the definition was observed from.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             fcn = "schemaColumnVector";
             prodserver.mcp.build(fcn, ...
@@ -213,7 +265,7 @@ classdef tBuildTests < matlab.unittest.TestCase
         end
 
         function testsEmptyNoEffect(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             fcn = "schemaCompute";
             prodserver.mcp.build(fcn, example=[], ...
@@ -226,7 +278,7 @@ classdef tBuildTests < matlab.unittest.TestCase
         end
 
         function testsMultiToolBuild(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             fcns = ["schemaComputeNoBlock", "schemaVectorNoBlock"];
             prodserver.mcp.build(fcns, ...
@@ -247,7 +299,7 @@ classdef tBuildTests < matlab.unittest.TestCase
         function testsEncodingPerToolBuild(test)
             % One encoding per function, as without examples. schema takes
             % only one, so it used to be given the whole vector and fail.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             fcns = ["schemaComputeNoBlock", "schemaVectorNoBlock"];
             setappdata(0, "tBuildTestsExampleRuns", 0);
@@ -324,6 +376,27 @@ classdef tBuildTests < matlab.unittest.TestCase
                 "prodserver:mcp:FrameworkShadowed");
         end
 
+        function anotherFrameworkCopyErrors(test)
+        % A packaged release's classes (prodserver.mcp.internal.r<release>)
+        % on the path beside this copy's, which are plain-named in a clone
+        % and r<this release> in a packaged copy. An archive could mix them.
+            import matlab.unittest.fixtures.PathFixture
+            other = fullfile(test.tempFolder, "otherRelease");
+            pkg = fullfile(other, "+prodserver", "+mcp", "+internal", "+r9_9_9");
+            mkdir(pkg);
+            writelines(["classdef MCPConstants", "end"], fullfile(pkg, "MCPConstants.m"));
+            test.applyFixture(PathFixture(other));
+            try
+                prodserver.mcp.build("schemaComputeNoBlock", ...
+                    folder=test.tempFolder, archive="mixed", stop="Definition");
+                test.verifyFail("build didn't refuse two copies of the framework.");
+            catch e
+                test.verifyEqual(string(e.identifier), "prodserver:mcp:MixedFrameworkCopies", e.message);
+                test.verifySubstring(e.message, "2 copies");
+                test.verifySubstring(e.message, "release 9.9.9, at " + other);
+            end
+        end
+
         function shadowedResourceTool(test)
         % A user function with the same name as the built-in resource tool,
         % earlier on the path. build moves the built-in tools folder ahead
@@ -331,7 +404,7 @@ classdef tBuildTests < matlab.unittest.TestCase
         % build mustn't move. Then the user's function wins, and build
         % refuses to continue.
             import matlab.unittest.fixtures.PathFixture
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             shadow = fullfile(test.tempFolder, "shadow");
             mkdir(shadow);
             tool = MCPConstants.ReadResourceTool;
@@ -365,7 +438,7 @@ classdef tBuildTests < matlab.unittest.TestCase
         % As shadowedResourceTool, for uri2json, which a server built with
         % an app includes.
             import matlab.unittest.fixtures.PathFixture
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             shadow = fullfile(test.tempFolder, "shadow");
             mkdir(shadow);
             tool = MCPConstants.Uri2JsonTool;
@@ -403,7 +476,7 @@ classdef tBuildTests < matlab.unittest.TestCase
         % change folder, not to change the path, which it isn't on.
             import matlab.unittest.fixtures.CurrentFolderFixture
             import matlab.unittest.fixtures.PathFixture
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             here = fullfile(test.tempFolder, "here");
             mkdir(here);
             writelines(["function " + MCPConstants.Uri2JsonTool + "()", "end"], ...
@@ -440,3 +513,4 @@ function exerciseCounted()
     setappdata(0, "tBuildTestsExampleRuns", getappdata(0, "tBuildTestsExampleRuns") + 1);
     exerciseMultiTool();
 end
+

@@ -109,7 +109,7 @@ classdef tSchemaBuildCompat < matlab.unittest.TestCase
             defs = prodserver.mcp.schema("toyScalarOne", ...
                 @() exerciseToyScalarOne(), encoding="Invertible");
             test.verifyTrue(contains(defs.tools.description, ...
-                prodserver.mcp.MCPConstants.WireEncodingResourceURI));
+                prodserver.mcp.internal.r1_7_1.MCPConstants.WireEncodingResourceURI));
         end
 
         function jsonEncodingNoWrapper(test)

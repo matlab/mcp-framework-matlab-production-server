@@ -7,7 +7,7 @@ function td = toolServices(opts)
         opts.action string { mustBeMember(opts.action, ["get","clear"]) } = "get";
     end
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     td = [];
 
@@ -46,7 +46,7 @@ function dd = loadDefinition(archive)
 %   definition clash between archives, which only restarting the server in
 %   multi-MCOS mode cures, so that case says so. Either way the original
 %   error is kept as the cause, for the server log.
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     try
         dd = load(MCPConstants.DefinitionFile);
     catch loadErr
@@ -55,7 +55,7 @@ function dd = loadDefinition(archive)
                 "Internal error loading the tool definitions of archive " + ...
                 "'%s'. Restart server in multi-MCOS mode: set environment " + ...
                 "variable %s to ""true"" on server machine and restart server.", ...
-                archive, prodserver.mcp.internal.Constants.MultiMCOSEnvVar);
+                archive, prodserver.mcp.internal.r1_7_1.internal.Constants.MultiMCOSEnvVar);
         else
             err = MException("prodserver:mcp:DefinitionLoadFailed", ...
                 "Unable to load the tool definitions of archive '%s' " + ...

@@ -38,12 +38,12 @@ function [ctf,endpoint] = build(fcn, opts)
 
         % Maximum number of elements in a literal variable. Variables
         % larger than this are passed by reference via URLs.
-        opts.maxLiteralSize (1,1) double = prodserver.mcp.MCPConstants.MaxLiteralSize;
+        opts.maxLiteralSize (1,1) double = prodserver.mcp.internal.r1_7_1.MCPConstants.MaxLiteralSize;
 
         % Wire encoding. A scalar applies to all tools, or specify a vector
         % the same length as the number of tools to give each tool its own
         % encoding strategy. Default: plain JSON encoding.
-        opts.encoding prodserver.mcp.WireEncoding = "JSON";
+        opts.encoding prodserver.mcp.internal.r1_7_1.WireEncoding = "JSON";
 
         % MCP server resources. A structure with at least two fields: uri
         % and contents. Allow a struct array or a cell array.
@@ -55,13 +55,13 @@ function [ctf,endpoint] = build(fcn, opts)
         opts.app string {mustBeScalarOrEmpty, prodserver.mcp.validation.mustBeFileOrEmpty} = string.empty
 
         % Embed routes in archive or use MPS instance-global routes?
-        opts.routes prodserver.mcp.RoutesType = prodserver.mcp.RoutesType.Archive
+        opts.routes prodserver.mcp.internal.r1_7_1.RoutesType = prodserver.mcp.internal.r1_7_1.RoutesType.Archive
 
         % ImportOptions objects for auto-generated wrapper functions.
         opts.import {prodserver.mcp.validation.mustBeArgImport} = struct.empty
 
         % Wrapper function for marshaling large data as files.
-        opts.wrapper string {prodserver.mcp.validation.mustBeWrapper} = repmat(prodserver.mcp.MCPConstants.AutoWrapper, 1, numel(fcn))
+        opts.wrapper string {prodserver.mcp.validation.mustBeWrapper} = repmat(prodserver.mcp.internal.r1_7_1.MCPConstants.AutoWrapper, 1, numel(fcn))
 
         % Map of MATLAB to JSON types used in description generation. A
         % scalar struct. Fieldnames are MATLAB type names, values are JSON
@@ -75,13 +75,13 @@ function [ctf,endpoint] = build(fcn, opts)
         opts.retry (1,1) double = 2
 
         % Stage at which to stop the build process. Useful for testing.
-        opts.stop (1,1) prodserver.mcp.BuildStage = prodserver.mcp.BuildStage.Deploy
+        opts.stop (1,1) prodserver.mcp.internal.r1_7_1.BuildStage = prodserver.mcp.internal.r1_7_1.BuildStage.Deploy
 
         % Include discovery metadata in archive for /api/discovery endpoint.
         opts.discovery (1,1) logical = true
     end
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     if ~isempty(opts.example) && ~isempty(opts.definition)
         error("prodserver:mcp:ExampleDefinitionConflict", ...
@@ -151,6 +151,7 @@ function [ctf,endpoint] = build(fcn, opts)
     root = prodserver.mcp.internal.packageFolder();
     prodserver.mcp.internal.prependPath(fullfile(root,"server","tools"));
     checkShadowing(root, ~isempty(opts.app));
+    checkFrameworkCopies();
 
     % Determine path to user-supplied function(s)
     files = arrayfun(@(f)string(which(f)),fcn);
@@ -199,7 +200,7 @@ function [ctf,endpoint] = build(fcn, opts)
 
     % Not possible, currently, but in place just in case another, earlier
     % stage is developed later.
-    if opts.stop < prodserver.mcp.BuildStage.Wrapper, return; end
+    if opts.stop < prodserver.mcp.internal.r1_7_1.BuildStage.Wrapper, return; end
 
     % Generate or copy wrappers for each MCP tool. fcn MUST NOT be a file
     % path, because wrapForMCP requires MATLAB-callable identifiers -- just
@@ -219,7 +220,7 @@ function [ctf,endpoint] = build(fcn, opts)
     if isempty(opts.import) == false
         def.(MCPConstants.ImporterVariable) = opts.import;
         definitionFile = fullfile(opts.folder,MCPConstants.DefinitionFile);
-        save(definitionFile,"-struct","def");
+        saveDefinition(definitionFile, def);
         appendDefinition = {"-append"};
     end
 
@@ -237,7 +238,7 @@ function [ctf,endpoint] = build(fcn, opts)
     % Only generate definition if stop-stage permits it. Definition
     % includes both tools and resources. There's no way to generate only
     % tools or only resources.
-    if opts.stop < prodserver.mcp.BuildStage.Definition, return; end
+    if opts.stop < prodserver.mcp.internal.r1_7_1.BuildStage.Definition, return; end
 
     % All servers have a tool that reads resources because some agent
     % environments (Claude desktop and Claude Code as of April 2026) cannot
@@ -285,7 +286,7 @@ function [ctf,endpoint] = build(fcn, opts)
     end
     definition = prodserver.mcp.internal.defineForMCP(toolList, ...
         wrapperFcn,defArgs{:},encoding=wireEncoding, typemap=opts.typemap, ...
-        stage=prodserver.mcp.BuildStage.Definition);
+        stage=prodserver.mcp.internal.r1_7_1.BuildStage.Definition);
 
     % Include the wire-encoding resource only when at least one tool uses
     % Invertible encoding.
@@ -350,18 +351,38 @@ function [ctf,endpoint] = build(fcn, opts)
     % fields of the structure as named variables. "def" itself does not
     % become a name.
     def.(MCPConstants.DefinitionVariable) = definition;
+    % The framework identity, which the worker guard compares with the first
+    % archive's in a worker (frameworkGuard).
+    [~, buildVariable] = prodserver.mcp.internal.deployedFrameworkIdentity();
+    def.(buildVariable) = prodserver.mcp.internal.frameworkIdentity(root);
     definitionFile = fullfile(opts.folder,MCPConstants.DefinitionFile);
-    save(definitionFile,"-struct","def",appendDefinition{:});
+    saveDefinition(definitionFile, def, appendDefinition{:});
 
     % Build the MCP-enabled CTF archive unless stop-stage prevents it.
     ctf = buildMCP(files,opts.folder,opts.archive,definitionFile, ...
-        opts.routes, opts.stop, opts.discovery);
+        opts.routes, opts.stop, opts.discovery, def.(buildVariable));
 
     % If a server was provided, publish the archive to the server.
-    if opts.stop < prodserver.mcp.BuildStage.Deploy, return; end
+    if opts.stop < prodserver.mcp.internal.r1_7_1.BuildStage.Deploy, return; end
     if ~isempty(opts.server)
         endpoint = prodserver.mcp.deploy(ctf,opts.server);
     end
+end
+
+function saveDefinition(file, def, varargin)
+% Save DEF's fields to FILE as variables, refusing any value of a framework
+% class: loading one in a worker where another copy of its class was
+% removed can crash the worker (implementation plan MV-23). defineForMCP
+% already turns framework enumerations into text, so any here came from
+% elsewhere, and need converting where they're made (plainDefinition).
+    [~, converted, others] = prodserver.mcp.internal.plainDefinition(def);
+    found = [converted; others];
+    if ~isempty(found)
+        error("prodserver:mcp:FrameworkValueSaved", "%s", "Internal error: the " + ...
+            "definition file would hold values of framework classes, which " + ...
+            "archives must not save:" + newline + strjoin("    " + found, newline));
+    end
+    save(file, "-struct", "def", varargin{:});
 end
 
 function tf = mustBeServerOrEmpty(x)
@@ -372,7 +393,7 @@ function tf = mustBeServerOrEmpty(x)
 end
 
 function [resources, uriMap] = buildAppResources(app, archive, tools)
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     resources = {};
     uriMap = repmat("", size(tools));
     if ~isempty(app)
@@ -404,9 +425,9 @@ function checkShadowing(root, withApp)
 %the path, or a user function with the same name, would otherwise be built
 %into the archive in their place. With an app, that includes uri2json.
     import prodserver.mcp.internal.canonicalFolder
-    fcns = [routeHandlers(), prodserver.mcp.MCPConstants.ReadResourceTool];
+    fcns = [routeHandlers(), prodserver.mcp.internal.r1_7_1.MCPConstants.ReadResourceTool];
     if withApp
-        fcns = [fcns, prodserver.mcp.MCPConstants.Uri2JsonTool];
+        fcns = [fcns, prodserver.mcp.internal.r1_7_1.MCPConstants.Uri2JsonTool];
     end
     croot = canonicalFolder(root);
     root = strip(root, "right", filesep);
@@ -440,6 +461,49 @@ function checkShadowing(root, withApp)
     end
 end
 
+function checkFrameworkCopies()
+%checkFrameworkCopies Refuse to build when MATLAB can see more than one
+%copy of the framework's classes. The toolbox packages each release's
+%classes under prodserver.mcp.internal.r<release> (MCPInternal/multi-version
+%review.md, Section 6.1), and a clone or zip has them under their plain names.
+%With two copies on the path, which class an archive gets depends on the
+%path order, and an archive could mix the two.
+%
+%   The plain class's name is built so that renameClasses leaves it alone:
+%   in every copy, it must name the plain class. The namespace that holds
+%   the release namespaces comes from the rule (releaseNamespace).
+    copies = string.empty;
+    plain = "prodserver.mcp" + ".MCPConstants"; % renameClasses:ok
+    if exist(plain, "class") == 8
+        copies(end + 1) = "plain-named classes, at " + copyRoot(which(plain));
+    end
+    [parent, anyRelease] = prodserver.mcp.internal.releaseNamespace(Form="parent");
+    internal = matlab.metadata.Namespace.fromName(parent);
+    if ~isempty(internal)
+        for ns = internal.InnerNamespaces'
+            if matches(ns.Name, anyRelease)
+                [~, release] = prodserver.mcp.internal.plainClassName(ns.Name);
+                copies(end + 1) = "release " + release + ", at " + ...
+                    copyRoot(which(ns.Name + ".MCPConstants")); %#ok<AGROW>
+            end
+        end
+    end
+    if numel(copies) > 1
+        error("prodserver:mcp:MixedFrameworkCopies", ...
+            "MATLAB can see %d copies of the MCP framework's classes: %s. " + ...
+            "An archive built now could mix them. Remove all but one " + ...
+            "from the MATLAB path.", numel(copies), strjoin(copies, "; "));
+    end
+end
+
+function root = copyRoot(file)
+%copyRoot The folder above +prodserver that holds FILE, or FILE's folder.
+    root = string(fileparts(file));
+    if contains(root, filesep + "+prodserver")
+        root = extractBefore(root, filesep + "+prodserver");
+    end
+end
+
 function name = basename(fcn)
 %basename The base name (function name) of fcn. fcn may be the name of a
 %function on the path or the full or relative path to a file. fcn may be a
@@ -461,7 +525,7 @@ function name = basename(fcn)
     name = arrayfun(@(f)fcnName(f),fcn);
 end
 
-function ctf = buildMCP(files, folder, archive, definition, routesType, stop, discovery)
+function ctf = buildMCP(files, folder, archive, definition, routesType, stop, discovery, frameworkIdentity)
 %buildMCP Create a Model Context Protocol-enabled CTF archive for MATLAB
 %Production Server.
 
@@ -469,7 +533,7 @@ function ctf = buildMCP(files, folder, archive, definition, routesType, stop, di
     ctf = "";
 
     % buildMCP produces the routes file and the archive.
-    if stop < prodserver.mcp.BuildStage.Routes, return; end
+    if stop < prodserver.mcp.internal.r1_7_1.BuildStage.Routes, return; end
 
     % Copy boiler-plate routes files into customer-provided deployment
     % artifact folder (which must exist). Copy even if targets are
@@ -495,7 +559,7 @@ function ctf = buildMCP(files, folder, archive, definition, routesType, stop, di
 
     % No error checking here, because the only caller is build, whom we
     % assume makes no mistakes.
-    if ismember(prodserver.mcp.RoutesType.Archive,routesType)
+    if ismember(prodserver.mcp.internal.r1_7_1.RoutesType.Archive,routesType)
         args = { "RoutesFile", fullfile(folder,"archive_routes.json") };
     else
         args = {};
@@ -522,29 +586,29 @@ function ctf = buildMCP(files, folder, archive, definition, routesType, stop, di
     % impossible for MATLAB Compiler to find by inspection. Assemble a list
     % of them and build them into the archive via "AdditionalFiles". Each
     % Scheme subclass has an associated YAML file -- bring those along too.
-    schemes = prodserver.mcp.io.Scheme.SchemeClasses("get");
+    schemes = prodserver.mcp.internal.r1_7_1.io.Scheme.SchemeClasses("get");
     schemes = arrayfun(@(s)string(which(s)),schemes);
     yaml = arrayfun(@(s)replace(s,".m"+textBoundary("end"),".yaml"), schemes);
     schemes = [ schemes, yaml ];
 
     % The marshaller dispatches I/O to functions named in YAML configs.
     % These are invisible to MATLAB Compiler — resolve and include them.
-    mu = prodserver.mcp.io.MarshallURI();
+    mu = prodserver.mcp.internal.r1_7_1.io.MarshallURI();
     dlg = delegates(mu);
     dlg = arrayfun(@(f)string(which(f)), dlg);
     dlg = dlg(strlength(dlg) > 0 & ~startsWith(dlg, ["built-in", matlabroot]));
     schemes = [schemes, dlg];
 
-    % Protocol adapter subclasses are discovered via meta.package
+    % Protocol adapter subclasses are discovered via namespace
     % introspection at runtime, invisible to MATLAB Compiler. Resolve
     % all classes and functions in each adapter's package so the CTF
     % includes the entire drop-in package for each protocol version.
-    adapterNames = prodserver.mcp.protocol.ProtocolRegistry.adapterClasses();
+    adapterNames = prodserver.mcp.internal.r1_7_1.protocol.ProtocolRegistry.adapterClasses();
     adapterPkgFiles = string.empty;
     for ai = 1:numel(adapterNames)
         parts = split(adapterNames(ai), ".");
         pkgName = join(parts(1:end-1), ".");
-        subpkg = meta.package.fromName(pkgName);
+        subpkg = matlab.metadata.Namespace.fromName(pkgName);
         for ci = 1:numel(subpkg.ClassList)
             adapterPkgFiles(end+1) = string(which(subpkg.ClassList(ci).Name)); %#ok<AGROW>
         end
@@ -565,7 +629,7 @@ function ctf = buildMCP(files, folder, archive, definition, routesType, stop, di
     % a dictionary, invisible to MATLAB Compiler. Resolve them from the
     % dispatcher's single source of truth.
     dispatcherFiles = ...
-        prodserver.mcp.handler.ProtocolDispatcher.instance().handlerFiles();
+        prodserver.mcp.internal.r1_7_1.handler.ProtocolDispatcher.instance().handlerFiles();
 
     % Add the custom route handling functions. These are bound directly
     % to the web routes.
@@ -606,11 +670,11 @@ function ctf = buildMCP(files, folder, archive, definition, routesType, stop, di
     discoveryArgs = {};
     if discovery
         discoveryFile = prodserver.mcp.internal.discoverySignatures( ...
-            folder, archive);
+            folder, archive, frameworkIdentity);
         discoveryArgs = {"FunctionSignatures", discoveryFile};
     end
 
-    if stop < prodserver.mcp.BuildStage.Archive, return; end
+    if stop < prodserver.mcp.internal.r1_7_1.BuildStage.Archive, return; end
 
     % This is a terrible, temporary, solution to a complex problem. It must
     % be removed when the schema management change is integrated with the

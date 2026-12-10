@@ -4,8 +4,8 @@ classdef tHttpError < prodserver.mcp.test.base.MCPHandlerBase
 % Copyright 2026 The MathWorks, Inc.
 
     properties (ClassSetupParameter)
-        encoding = { prodserver.mcp.WireEncoding.JSON, ...
-            prodserver.mcp.WireEncoding.Invertible };
+        encoding = { prodserver.mcp.internal.r1_7_1.WireEncoding.JSON, ...
+            prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible };
     end
 
     methods (TestClassSetup)
@@ -33,7 +33,7 @@ classdef tHttpError < prodserver.mcp.test.base.MCPHandlerBase
 
     methods(Test)
         function sendBadDataType(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
 
             % Get base request structure

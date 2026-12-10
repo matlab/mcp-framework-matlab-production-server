@@ -53,7 +53,7 @@ classdef tDiscover < matlab.unittest.TestCase
         function tAdvertisesUIExtensionWithApp(test)
             % An archive built with an MCP App advertises the UI extension
             % under 2026-07-28 too: both revisions share capabilities().
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import matlab.unittest.fixtures.PathFixture
             import matlab.unittest.fixtures.TemporaryFolderFixture
 

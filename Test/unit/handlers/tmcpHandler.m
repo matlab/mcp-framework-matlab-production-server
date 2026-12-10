@@ -4,8 +4,8 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
 % Copyright 2026 The MathWorks, Inc.
 
     properties (ClassSetupParameter)
-        encoding = { prodserver.mcp.WireEncoding.JSON, ...
-            prodserver.mcp.WireEncoding.Invertible };
+        encoding = { prodserver.mcp.internal.r1_7_1.WireEncoding.JSON, ...
+            prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible };
     end
 
     methods (TestClassSetup)
@@ -35,7 +35,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
 
     methods
         function validateWireEncoding(test, result, contentsExists)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             if contentsExists == false
                 test.verifyTrue(isfield(result,"uri"),"uri missing");
@@ -97,7 +97,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
 
         function resourcesRead(test)
             import prodserver.mcp.internal.hasField
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Get base request structure
             req = test.request;
@@ -130,7 +130,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
 
         function resourcesList(test)
             import prodserver.mcp.internal.hasField
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Get base request structure
             req = test.request;
@@ -159,7 +159,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
 
         function toolsList(test)
             import prodserver.mcp.internal.hasField
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import matlab.unittest.constraints.IsSameSetAs
 
             % Get base request structure
@@ -188,7 +188,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
 
         function notStreamable(test)
         % Streamable HTTP not supported. Must proactively reject it. 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
 
             % Get base request structure
@@ -210,7 +210,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
         end
 
         function resourceContent(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
 
             % Get base request structure
@@ -249,7 +249,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
             toolEncoding = prodserver.mcp.jsonrpc.toolEncoding("primeSequence", ...
                 defFile=test.definitionFile);
 
-            if toolEncoding == prodserver.mcp.WireEncoding.JSON
+            if toolEncoding == prodserver.mcp.internal.r1_7_1.WireEncoding.JSON
                 txtClass = 'char';
             else
                 txtClass = 'string';
@@ -272,7 +272,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
         end
 
         function content(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
 
             % Get base request structure
@@ -317,7 +317,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
             % encoding turns vectors into columns by default (orientation
             % is lost).
             expected.seq = primeSequence(13,"Eisenstein");
-            if toolEncoding == prodserver.mcp.WireEncoding.JSON
+            if toolEncoding == prodserver.mcp.internal.r1_7_1.WireEncoding.JSON
                 expected.seq = expected.seq';
             end
             test.verifyEqual(response.result.structuredContent,expected);
@@ -357,7 +357,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
         % would reject it as -32600; and a 2026-07-28 notification legitimately
         % carries no _meta, so detection would reject it as unattributable.
         % Each method below is a live 202 that proves one of those orderings.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             notifMethods = ["notifications/initialized", ...
                             "notifications/cancelled", ...
@@ -389,7 +389,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
         function notificationWithParamsStillAccepted(test)
         % notifications/cancelled carries params; they must not drag it into
         % the request path.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             req = test.request;
             req.Headers = [req.Headers; ...
@@ -419,7 +419,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
         function emptyBodyIsInvalidRequest(test)
         % Stage A, strict mode: an empty POST body is -32600 over HTTP 400,
         % not a -32603/500 from a raw MATLAB error falling through.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
 
             req = test.request;
@@ -449,7 +449,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
 
         function malformedJsonIsParseError(test)
         % Stage A, strict mode: -32700 over HTTP 400.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
 
             req = test.request;
@@ -476,7 +476,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
 
         function unsupportedMediaTypeIs415(test)
         % Stage A, strict mode: we simply do not speak this media type.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             req = test.request;
             req.Headers = [req.Headers; ...
@@ -498,7 +498,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
         % Stage B': a non-notification method with no id is a malformed
         % request. The carve-out above is what keeps this from catching
         % notifications, which legitimately have none.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
 
             req = test.request;
@@ -523,7 +523,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
 
         function wrongJsonrpcVersionIsInvalidRequest(test)
         % Stage B': 'jsonrpc' must be the string "2.0".
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
 
             req = test.request;
@@ -565,7 +565,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
         % No applyProtocol: the batch is refused before protocol detection,
         % so there is no envelope to add -- and the 2026-07-28 branch would
         % itself fail trying to graft _meta onto a struct array.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
 
             req = test.request;
@@ -598,7 +598,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
         % the bare request, so it got past the struct-array check above and
         % its element was answered as a single request. Otherwise valid for
         % the revision under test, so the array is the only thing wrong.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
 
             req = test.request;
@@ -627,7 +627,7 @@ classdef tmcpHandler < prodserver.mcp.test.base.MCPHandlerBase
         function malformedCancelledIsStillAccepted(test)
         % XD10: badly typed members used to throw inside cancelled, and the
         % catch answered the notification with a 500 and a JSON body.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             req = test.request;
             req.Headers = [req.Headers; ...

@@ -31,7 +31,7 @@ classdef tExternalCI < prodserver.mcp.test.base.MCPCaller & ...
     methods (Test)
 
         function optionalAndExternal(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
 
             % Generate a wrapper for optInExtOut
@@ -56,8 +56,8 @@ classdef tExternalCI < prodserver.mcp.test.base.MCPCaller & ...
             test.verifyEqual(m,t);
 
             for proto = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=proto);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=proto);
 
                 % Validate
                 tf = prodserver.mcp.exist(endpoint,fcn,"Tool",protocol=proto);

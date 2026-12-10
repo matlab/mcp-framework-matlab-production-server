@@ -401,8 +401,8 @@ function [isValid, errMsg] = validateStringConstraints(s, schema)
             % this one came another way. regexp would match it otherwise
             % than JSON Schema means, or match nothing and reject every
             % call: skip the check.
-            prodserver.mcp.logging.Log.instance().logOnce( ...
-                "SchemaPattern|" + p, prodserver.mcp.logging.Level.Warning, ...
+            prodserver.mcp.internal.r1_7_1.logging.Log.instance().logOnce( ...
+                "SchemaPattern|" + p, prodserver.mcp.internal.r1_7_1.logging.Level.Warning, ...
                 "prodserver:mcp:InvalidJsonSchemaPattern", ...
                 "Not checking the pattern ""%s"": %s", p, reason);
             matched = true;
@@ -429,7 +429,7 @@ function [isValid, errMsg] = validateString(value, schema)
         [~, isValid] = prodserver.mcp.jsonrpc.parseISODateTime(value);
         if ~isValid
             errMsg = sprintf("%s, got '%s'", ...
-                prodserver.mcp.MCPConstants.DateTimeExpected, value);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.DateTimeExpected, value);
         end
     end
 end

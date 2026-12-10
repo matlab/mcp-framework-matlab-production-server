@@ -1,5 +1,5 @@
 classdef tAdapterV20260728 < matlab.unittest.TestCase
-% Test prodserver.mcp.protocol.v20260728.Adapter.
+% Test prodserver.mcp.internal.r1_7_1.protocol.v20260728.Adapter.
 
 % Copyright 2026 The MathWorks, Inc.
 
@@ -9,15 +9,15 @@ classdef tAdapterV20260728 < matlab.unittest.TestCase
 
     methods (TestMethodSetup)
         function createAdapter(test)
-            test.adapter = prodserver.mcp.protocol.v20260728.Adapter();
+            test.adapter = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Adapter();
         end
     end
 
     methods (Access = private)
 
         function jrpc = buildJrpc(~, method, id)
-            C = prodserver.mcp.protocol.v20260728.Constants;
-            MetaField = prodserver.mcp.MCPConstants.MetaField;
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
+            MetaField = prodserver.mcp.internal.r1_7_1.MCPConstants.MetaField;
             jrpc.jsonrpc = "2.0";
             if nargin >= 3
                 jrpc.id = id;
@@ -35,8 +35,8 @@ classdef tAdapterV20260728 < matlab.unittest.TestCase
         %   validateHeaders requires the header as of Phase 3, so the two
         %   handlePost callers below must supply it or earn a -32020 on a
         %   request that is otherwise correct.
-            C = prodserver.mcp.protocol.v20260728.Constants;
-            rows = {prodserver.mcp.MCPConstants.ProtocolVersion, ...
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
+            rows = {prodserver.mcp.internal.r1_7_1.MCPConstants.ProtocolVersion, ...
                 char(C.Version)};
             if nargin >= 2
                 rows = [rows; {C.McpMethod, char(method)}];
@@ -63,8 +63,8 @@ classdef tAdapterV20260728 < matlab.unittest.TestCase
         function tMatchesAnyPerRequestField(test)
         % Any one per-request field is the marker, so a request that omits
         % protocolVersion still reaches this adapter's MissingProtocolVersion.
-            C = prodserver.mcp.protocol.v20260728.Constants;
-            MetaField = prodserver.mcp.MCPConstants.MetaField;
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
+            MetaField = prodserver.mcp.internal.r1_7_1.MCPConstants.MetaField;
             request = struct('Headers', {{}});
             for f = [C.MetaProtocolVersion_Field, C.MetaCapabilities_Field, ...
                     C.MetaCapabilitiesAlt_Field, C.MetaClientInfo_Field, ...
@@ -77,7 +77,7 @@ classdef tAdapterV20260728 < matlab.unittest.TestCase
 
         function tDoesNotMatchLegacyMeta(test)
         % _meta keys reserved in both eras are not per-request fields.
-            MetaField = prodserver.mcp.MCPConstants.MetaField;
+            MetaField = prodserver.mcp.internal.r1_7_1.MCPConstants.MetaField;
             request = struct('Headers', {{}});
             for f = ["progressToken", "traceparent"]
                 jrpc = struct('method', 'tools/list');
@@ -87,7 +87,7 @@ classdef tAdapterV20260728 < matlab.unittest.TestCase
         end
 
         function tDoesNotMatchNonStructMeta(test)
-            MetaField = prodserver.mcp.MCPConstants.MetaField;
+            MetaField = prodserver.mcp.internal.r1_7_1.MCPConstants.MetaField;
             request = struct('Headers', {{}});
             jrpc = struct('method', 'tools/list');
             jrpc.params.(MetaField) = [];
@@ -119,8 +119,8 @@ classdef tAdapterV20260728 < matlab.unittest.TestCase
         function tContextCarriesCapabilities(test)
         % The request context holds the capabilities and client info from
         % params._meta, under this revision.
-            C = prodserver.mcp.protocol.v20260728.Constants;
-            MetaField = prodserver.mcp.MCPConstants.MetaField;
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
+            MetaField = prodserver.mcp.internal.r1_7_1.MCPConstants.MetaField;
             jrpc = test.buildJrpc("tools/list", 1);
             jrpc.params.(MetaField).(C.MetaCapabilities_Field) = jsondecode( ...
                 '{"extensions":{"io.modelcontextprotocol/ui":{"mimeTypes":["text/html;profile=mcp-app"]}}}');
@@ -146,12 +146,12 @@ classdef tAdapterV20260728 < matlab.unittest.TestCase
         % An adapter that has already read the capabilities and client info
         % passes them in; requestContext uses them instead of reading the
         % request again.
-            C = prodserver.mcp.protocol.v20260728.Constants;
-            MetaField = prodserver.mcp.MCPConstants.MetaField;
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
+            MetaField = prodserver.mcp.internal.r1_7_1.MCPConstants.MetaField;
             jrpc = test.buildJrpc("tools/list", 1);
             jrpc.params.(MetaField).(C.MetaCapabilities_Field) = jsondecode( ...
                 '{"extensions":{"io.modelcontextprotocol/ui":{}}}');
-            given = prodserver.mcp.protocol.ClientCapabilities.none();
+            given = prodserver.mcp.internal.r1_7_1.protocol.ClientCapabilities.none();
             ctx = test.adapter.requestContext(test.buildRequest("tools/list"), ...
                 jrpc, Capabilities=given, ClientInfo=[]);
             test.verifyFalse(supports(ctx.Capabilities, "io.modelcontextprotocol/ui"), ...
@@ -162,8 +162,8 @@ classdef tAdapterV20260728 < matlab.unittest.TestCase
         function tContextFromAlternativeKey(test)
         % Some clients send "capabilities" instead of "clientCapabilities";
         % validateMeta accepts both, and so does the context.
-            C = prodserver.mcp.protocol.v20260728.Constants;
-            MetaField = prodserver.mcp.MCPConstants.MetaField;
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
+            MetaField = prodserver.mcp.internal.r1_7_1.MCPConstants.MetaField;
             jrpc = test.buildJrpc("tools/list", 1);
             jrpc.params.(MetaField) = rmfield(jrpc.params.(MetaField), ...
                 C.MetaCapabilities_Field);
@@ -204,8 +204,8 @@ classdef tAdapterV20260728 < matlab.unittest.TestCase
             % row even though the code matches the shared answer: the status is
             % 200 while its missing-_meta neighbours on the same code are 400,
             % and the pair of rows is the assertion.
-            import prodserver.mcp.MCPConstants
-            C = prodserver.mcp.protocol.v20260728.Constants;
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
 
             % {identifier, expected code, expected status}
             rows = {
@@ -268,12 +268,12 @@ classdef tAdapterV20260728 < matlab.unittest.TestCase
             jrpc = struct();
             headers = test.adapter.responseHeaders(request, jrpc);
             test.verifyEqual(string(headers{1,1}), ...
-                string(prodserver.mcp.MCPConstants.ProtocolVersion));
+                string(prodserver.mcp.internal.r1_7_1.MCPConstants.ProtocolVersion));
             test.verifyEqual(string(headers{1,2}), "2026-07-28");
         end
 
         function tPostEncodeReplacesMetaSubfields(test)
-            C = prodserver.mcp.protocol.v20260728.Constants;
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
             json = '{"_meta":{"io_modelcontextprotocol_serverInfo":{"name":"test"}}}';
             result = test.adapter.postEncode(json);
             test.verifyTrue(contains(result, C.MetaServerInfo_JSON));
@@ -291,16 +291,16 @@ classdef tAdapterV20260728 < matlab.unittest.TestCase
 
             [result, ~, ~, ~] = test.adapter.handlePost(request, jrpc);
 
-            C = prodserver.mcp.protocol.v20260728.Constants;
-            MetaField = prodserver.mcp.MCPConstants.MetaField;
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
+            MetaField = prodserver.mcp.internal.r1_7_1.MCPConstants.MetaField;
 
             test.verifyEqual(string(result.result.resultType), "complete");
             test.verifyTrue(isfield(result.result, MetaField));
             serverInfo = result.result.(MetaField).(C.MetaServerInfo_Field);
             test.verifyEqual(string(serverInfo.name), ...
-                string(prodserver.mcp.MCPConstants.ServerName));
+                string(prodserver.mcp.internal.r1_7_1.MCPConstants.ServerName));
             test.verifyEqual(string(serverInfo.version), ...
-                string(prodserver.mcp.MCPConstants.ServerVersion));
+                string(prodserver.mcp.internal.r1_7_1.MCPConstants.ServerVersion));
         end
 
         function tServerInfoTitleIsArchiveName(test)
@@ -313,8 +313,8 @@ classdef tAdapterV20260728 < matlab.unittest.TestCase
             request.Path = "/myArchive/mcp";
             jrpc = test.buildJrpc("server/discover", 1);
             [result, ~, ~, ~] = test.adapter.handlePost(request, jrpc);
-            C = prodserver.mcp.protocol.v20260728.Constants;
-            serverInfo = result.result.(prodserver.mcp.MCPConstants.MetaField ...
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
+            serverInfo = result.result.(prodserver.mcp.internal.r1_7_1.MCPConstants.MetaField ...
                 ).(C.MetaServerInfo_Field);
             test.verifyEqual(string(serverInfo.title), "myArchive");
         end

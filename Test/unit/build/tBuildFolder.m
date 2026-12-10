@@ -25,7 +25,7 @@ classdef tBuildFolder < matlab.unittest.TestCase
                 stop="Definition");
             test.verifyTrue(isfolder(tool));
             test.verifyTrue(isfile(fullfile(tool, ...
-                prodserver.mcp.MCPConstants.DefinitionFile)));
+                prodserver.mcp.internal.r1_7_1.MCPConstants.DefinitionFile)));
         end
 
         function aFileWhereTheFolderShouldBe(test)

@@ -11,7 +11,7 @@ function x = cast(type, x, opts)
         opts.schema string = ""
     end
     
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
 
     if type == "struct" && ~isa(x, "struct") && opts.schema == ""
         error("prodserver:mcp:StructCastRequiresSchema", ...

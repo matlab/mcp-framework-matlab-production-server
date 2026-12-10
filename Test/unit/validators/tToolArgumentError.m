@@ -17,7 +17,7 @@ classdef tToolArgumentError < matlab.unittest.TestCase
                 encoding = "JSON";
             end
             msg = prodserver.mcp.validation.toolArgumentError(t, args, ...
-                prodserver.mcp.WireEncoding(encoding));
+                prodserver.mcp.internal.r1_7_1.WireEncoding(encoding));
         end
 
         function w = wrapped(dataSchema)
@@ -106,7 +106,7 @@ classdef tToolArgumentError < matlab.unittest.TestCase
 
         function dateTimeText(test)
             % "format": "date-time" is checked, under either encoding.
-            import prodserver.mcp.jsonrpc.WireShape
+            import prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape
             inv = prodserver.mcp.jsonrpc.wireTypeSchema("datetime", WireShape.Scalar);
             t = test.tool(struct('d', inv));
             test.verifyEqual(test.check(t, struct('d', "2026-01-02T03:04:05Z"), ...

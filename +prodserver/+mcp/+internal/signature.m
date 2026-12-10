@@ -6,13 +6,13 @@ function sig = signature(tool, endpoint, client, opts)
     arguments
         tool string
         endpoint string { prodserver.mcp.validation.mustBeURI }
-        client prodserver.mcp.client.Adapter
+        client prodserver.mcp.internal.r1_7_1.client.Adapter
         opts.timeout double { mustBePositive } = 60
     end
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     import prodserver.mcp.internal.hasField
-    import prodserver.mcp.internal.ParameterKind
+    import prodserver.mcp.internal.r1_7_1.internal.ParameterKind
 
     headers = [
  matlab.net.http.HeaderField(MCPConstants.ContentType, 'text/plain'), ...

@@ -13,8 +13,8 @@ function [sid, caps, ok] = decodeSession(id)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.protocol.v20250618.Constants
-    import prodserver.mcp.protocol.ClientCapabilities
+    import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
+    import prodserver.mcp.internal.r1_7_1.protocol.ClientCapabilities
 
     sid = "";
     caps = ClientCapabilities.none();

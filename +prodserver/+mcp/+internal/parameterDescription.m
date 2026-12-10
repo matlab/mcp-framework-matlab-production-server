@@ -171,7 +171,7 @@ function [ad,hasGroup] = argDescriptionFromBlock(textLines,argBlockLine,file,blo
 % pos. Return dictionary:
 %    <arg name> --> <description> + <validation> + <group>
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     ad = configureDictionary("string","struct");
     hasGroup = false;
@@ -202,15 +202,23 @@ function [ad,hasGroup] = argDescriptionFromBlock(textLines,argBlockLine,file,blo
         n = n + 1;
     end
 
-    % No description may be empty. Validation may be empty.
+    % No description may be empty. Validation may be empty. The test is on
+    % the text that is published: a %#schema line is a build-time pragma,
+    % not description, and blank comment lines join to whitespace, so a
+    % comment of nothing else is no description.
     if strict
         for a = keys(ad)'
             d = ad(a).description;
-            if isempty(d) || all(strlength(d) == 0)
+            if isempty(d) || strlength(strtrim(prodserver.mcp.internal.descriptionText( ...
+                    d, prodserver.mcp.internal.r1_7_1.BuildStage.Definition))) == 0
+                why = "";
+                if any(startsWith(d, prodserver.mcp.internal.r1_7_1.internal.Constants.Schema))
+                    why = " A %#schema line is not a description.";
+                end
                 error("prodserver:mcp:ArgumentDescriptionMissing", ...
                     "Missing description for %s argument %s in %s. Add a " + ...
                     "descriptive comment above or to the right of the " + ...
-                    "declaration of %s.", block, a, file, a);
+                    "declaration of %s.%s", block, a, file, a, why);
             end
         end
     end

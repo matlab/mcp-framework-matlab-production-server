@@ -52,7 +52,7 @@ classdef tMetrics < prodserver.mcp.test.base.MCPCaller
 
         function mcpScopeReturnsFrameworkMetric(test)
         % MCP scope should include the framework request counter.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             catalog = prodserver.mcp.metrics(test.endpoint);
             m = catalog.scope(prodserver.mcp.metrics.Scope.MCP);
@@ -95,15 +95,15 @@ classdef tMetrics < prodserver.mcp.test.base.MCPCaller
 
         function toolCallMetricIncrements(test)
         % Calling a tool should increment its call counter by exactly 1.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             toolMetric = MCPConstants.MCPMetricPrefix + ...
                 test.toolName + MCPConstants.MCPToolCallSuffix;
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(test.endpoint, ...
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(test.endpoint, ...
                     action="clear");
-                prodserver.mcp.client.Adapter.create(test.endpoint, ...
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(test.endpoint, ...
                     protocol=p);
                     
                 % Baseline -- must test against the most recent archive. Use archive
@@ -150,7 +150,7 @@ classdef tMetrics < prodserver.mcp.test.base.MCPCaller
         function duplicateToolNameAcrossArchivesRetainsCorrectValue(test)
         % Two archives with the same tool should not collide in
         % the parsed metrics.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import matlab.unittest.fixtures.TemporaryFolderFixture
 
             archiveA = "MetricsDupA";
@@ -176,13 +176,13 @@ classdef tMetrics < prodserver.mcp.test.base.MCPCaller
             % Call tool on archive A three times, archive Z once, for each
             % protocol.
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpointA, ...
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpointA, ...
                     action="clear");
-                prodserver.mcp.client.Adapter.create(endpointA, ...
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpointA, ...
                     protocol=p);
-                prodserver.mcp.client.Adapter.create(endpointZ, ...
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpointZ, ...
                     action="clear");
-                prodserver.mcp.client.Adapter.create(endpointZ, ...
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpointZ, ...
                     protocol=p);
 
                 prodserver.mcp.call(endpointA, test.toolName, 1);

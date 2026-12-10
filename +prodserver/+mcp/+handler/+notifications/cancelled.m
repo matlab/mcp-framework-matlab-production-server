@@ -1,6 +1,6 @@
 function [result, httpCode, httpMsg, msgHeaders] = cancelled(jrpc)
 %cancelled Handle MCP notifications/cancelled notification. Logs every
-%   cancellation as prodserver.mcp.logging.Event.RequestCancelled, at
+%   cancellation as prodserver.mcp.internal.r1_7_1.logging.Event.RequestCancelled, at
 %   Information, with the request id and the reason; MCP makes the reason
 %   optional, and a cancellation without one is logged with "(no reason)".
 %   Returns 202 Accepted with no response body per the MCP specification.
@@ -23,9 +23,9 @@ function [result, httpCode, httpMsg, msgHeaders] = cancelled(jrpc)
     if hasField(jrpc, "params.reason")
         reason = scalarText(jrpc.params.reason, "(unreadable reason)");
     end
-    prodserver.mcp.logging.Log.instance().log( ...
-        prodserver.mcp.logging.Level.Information, ...
-        prodserver.mcp.logging.Event.RequestCancelled, ...
+    prodserver.mcp.internal.r1_7_1.logging.Log.instance().log( ...
+        prodserver.mcp.internal.r1_7_1.logging.Level.Information, ...
+        prodserver.mcp.internal.r1_7_1.logging.Event.RequestCancelled, ...
         "Request %s cancelled: %s", id, reason);
 
     result = [];

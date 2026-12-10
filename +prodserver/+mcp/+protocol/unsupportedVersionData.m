@@ -20,7 +20,7 @@ function data = unsupportedVersionData(requested)
         requested (1,1) string = ""
     end
 
-    registry = prodserver.mcp.protocol.ProtocolRegistry.instance();
+    registry = prodserver.mcp.internal.r1_7_1.protocol.ProtocolRegistry.instance();
     data.supported = registry.supportedVersions();
     data.requested = requested;
 end

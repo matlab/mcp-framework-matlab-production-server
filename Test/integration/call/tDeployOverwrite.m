@@ -41,7 +41,7 @@ classdef tDeployOverwrite < prodserver.mcp.test.base.MCPCaller
             response = request.send( ...
                 matlab.net.URI(replace(endpoint, "/mcp", "/ping")));
             field = response.getFields( ...
-                prodserver.mcp.internal.Constants.ArchiveUUIDHeader);
+                prodserver.mcp.internal.r1_7_1.internal.Constants.ArchiveUUIDHeader);
             test.assertNotEmpty(field, "ping must name the build answering");
             test.verifyEqual(string(field(1).Value), uuid);
 

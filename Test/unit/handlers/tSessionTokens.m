@@ -33,7 +33,7 @@ classdef tSessionTokens < matlab.unittest.TestCase
             token = test.sessionHeader(response);
             test.verifyTrue(startsWith(token, "v1."), token);
             test.verifyLessThanOrEqual(strlength(token), ...
-                prodserver.mcp.protocol.v20250618.Constants.SessionTokenMaxLength);
+                prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.SessionTokenMaxLength);
             [~, caps, ok] = prodserver.mcp.protocol.v20250618.decodeSession(token);
             test.verifyTrue(ok);
             test.verifyTrue(supports(caps, test.UI));
@@ -71,7 +71,7 @@ classdef tSessionTokens < matlab.unittest.TestCase
                 test.verifyEqual(response.HttpCode, 404, label);
                 decoded = prodserver.mcp.internal.decodeBody(response);
                 test.verifyEqual(decoded.error.code, ...
-                    prodserver.mcp.protocol.v20250618.Constants.ErrorSessionNotFound, label);
+                    prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.ErrorSessionNotFound, label);
                 test.verifyFalse(isfield(decoded, "result"), label);
                 test.verifyEqual(test.sessionHeader(response), "", ...
                     "Unknown session ID echoed: " + label);
@@ -94,7 +94,7 @@ classdef tSessionTokens < matlab.unittest.TestCase
         % The capabilities a session ID carries reach the handlers: on an
         % app server, tools/list includes uri2json only for a session that
         % declared MCP Apps support.
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
             test.seedAppDefinitions();
             cases = {'{"extensions":{"io.modelcontextprotocol/ui":{}}}', true; ...
                 '{}', false};
@@ -123,7 +123,7 @@ classdef tSessionTokens < matlab.unittest.TestCase
         function seedAppDefinitions(test)
         % Make this an app server: a definition file with the app flag, a
         % user tool and uri2json. tools/list only looks at the names.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import matlab.unittest.fixtures.PathFixture
             import matlab.unittest.fixtures.TemporaryFolderFixture
             tFolder = test.applyFixture(TemporaryFolderFixture);
@@ -148,13 +148,13 @@ classdef tSessionTokens < matlab.unittest.TestCase
         end
 
         function response = ping(test, session)
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
             response = test.post('{"jsonrpc":"2.0","id":2,"method":"ping","params":{}}', ...
                 {Constants.SessionId, char(session)});
         end
 
         function response = post(test, body, headers)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             req = test.baseRequest;
             req.Headers = [req.Headers; ...
                 {MCPConstants.ContentType, 'application/json'}; ...
@@ -168,8 +168,8 @@ classdef tSessionTokens < matlab.unittest.TestCase
         end
 
         function response = deleteSession(test, session)
-            import prodserver.mcp.MCPConstants
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
             req = test.baseRequest;
             req.Method = "DELETE";
             req.Path = "/prime/mcp";
@@ -181,7 +181,7 @@ classdef tSessionTokens < matlab.unittest.TestCase
 
         function session = sessionHeader(~, response)
         % The response's Mcp-Session-Id, or "" if it has none.
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
             session = string(prodserver.mcp.internal.getHeaderValue( ...
                 Constants.SessionId, response.Headers));
             if isempty(session)

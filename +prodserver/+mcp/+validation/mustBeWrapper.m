@@ -4,7 +4,7 @@ function mustBeWrapper(x)
 
 % Copyright 2025-2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     
     if isempty(x) || (isstring(x) && all(strlength(x) == 0))
         return;

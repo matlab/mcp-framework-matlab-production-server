@@ -87,8 +87,8 @@ classdef tWrapper < matlab.unittest.TestCase
         function schemaLiteral(test)
         % Manage schemas of literal variables. Make sure they appear
         % in the tool description.
-            import prodserver.mcp.MCPConstants
-            import prodserver.mcp.internal.Constants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.internal.Constants
             import matlab.unittest.fixtures.PathFixture
 
             rtt = test.applyFixture(prodserver.mcp.test.mixin.RequireParamTools());
@@ -199,8 +199,8 @@ classdef tWrapper < matlab.unittest.TestCase
         % Manage schemas of a tool with both external and literal 
         % variables. Make sure all schemas appear in the tool description.
 
-            import prodserver.mcp.MCPConstants
-            import prodserver.mcp.internal.Constants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.internal.Constants
 
             rtt = test.applyFixture(prodserver.mcp.test.mixin.RequireParamTools());
             test.toolFolder = rtt.toolFolder;
@@ -213,7 +213,7 @@ classdef tWrapper < matlab.unittest.TestCase
         % Manage schemas of externalized variables. Make sure they appear
         % in the tool description.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             rtt = test.applyFixture(prodserver.mcp.test.mixin.RequireToyTools());
             test.toolFolder = rtt.toolFolder;
@@ -282,7 +282,7 @@ classdef tWrapper < matlab.unittest.TestCase
         % contain Invertible-specific content (wire-encoding references,
         % $defs, encoding resource URI).
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             rtt = test.applyFixture(prodserver.mcp.test.mixin.RequireParamTools());
             test.toolFolder = rtt.toolFolder;
@@ -312,7 +312,7 @@ classdef tWrapper < matlab.unittest.TestCase
         function noWireResourceForJSON(test)
         % JSON-encoded build should not include the wire-encoding resource.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             rtt = test.applyFixture(prodserver.mcp.test.mixin.RequireParamTools());
             test.toolFolder = rtt.toolFolder;
@@ -402,7 +402,7 @@ classdef tWrapper < matlab.unittest.TestCase
         % toyToolTwo's inputs are of class geom, which has no JSON type
         % unless typemap supplies one.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             fcn = "toyToolTwo";
             types.geom = "double";

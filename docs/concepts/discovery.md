@@ -28,7 +28,7 @@ The response lists every deployed archive on the instance. Each archive entry in
         "prodserver.mcp.internal.mcpHandler": {
           "signatures": [
             {
-              "help": "Model Context Protocol entry point enabling AI agents to invoke MCP tools. MCP-Versions: 2025-06-18, 2026-07-28",
+              "help": "Model Context Protocol entry point enabling AI agents to invoke MCP tools. MCP-Framework-Identity: 1.7.1. MCP-Versions: 2025-06-18, 2026-07-28",
               "inputs": [
                 {"name": "request", "mwtype": "struct", "mwsize": [],
                  "help": "MCP JSON-RPC request"}
@@ -48,7 +48,7 @@ The response lists every deployed archive on the instance. Each archive entry in
 }
 ```
 
-The archive name (`analysisTools`) is the key you need for step 2. An archive hosts an MCP server if its functions include `prodserver.mcp.internal.mcpHandler`. The `help` text ends with `MCP-Versions:` followed by the MCP revisions the server supports.
+The archive name (`analysisTools`) is the key you need for step 2. An archive hosts an MCP server if its functions include `prodserver.mcp.internal.mcpHandler`. The `help` text ends with `MCP-Versions:` followed by the MCP revisions the server supports. Before that, from 1.7.1, `MCP-Framework-Identity:` names the framework identity the archive was built with: its release, or for a development build of the framework, `dev-` and a hash of the framework's files. `deploy` reads it to warn about archives whose framework classes may clash (see [Several Archives on One Server](../reference/deploy.md#several-archives-on-one-server)).
 
 From R2027a, discovery is on for every archive, so an archive built with `discovery=false` is listed too. Its entry has a stand-in for each exported function, `mcpHandler` among them, with argument names but empty help, types and sizes. Only an archive built with `discovery=true` has the `MCP-Versions:` help text. Up to R2026b, an archive built with `discovery=false` isn't listed.
 

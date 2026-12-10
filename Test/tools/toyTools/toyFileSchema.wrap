@@ -28,7 +28,7 @@ function [q] = toyFileSchemaMCP(m,rURL,out)
         % You must decode data as described by this MCP resource: mcp://protocol/tools/wire-format/parameters/encoding_rules
         q (1,:) double
     end
-    !marshalVar = prodserver.mcp.io.MarshallURI();
+    !marshalVar = prodserver.mcp.internal.r1_7_1.io.MarshallURI();
     % deserialize always returns a cell array.
     r = deserialize(!marshalVar,rURL);
     r = r{1};

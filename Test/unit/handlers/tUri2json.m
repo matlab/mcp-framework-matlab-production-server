@@ -22,7 +22,7 @@ classdef tUri2json < matlab.unittest.TestCase
     methods (TestMethodSetup)
         function seedDefinitions(test)
         % A definition file with one registered resource, and a data file.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import matlab.unittest.fixtures.PathFixture
             import matlab.unittest.fixtures.TemporaryFolderFixture
 
@@ -39,7 +39,7 @@ classdef tUri2json < matlab.unittest.TestCase
                 struct("uri", "ui://app/app.html", ...
                     "mimeType", MCPConstants.AppResourceMimeType, ...
                     "contents", "<html></html>"), ...
-                struct("uri", prodserver.mcp.io.uri.File.Path2FileURI(test.registered), ...
+                struct("uri", prodserver.mcp.internal.r1_7_1.io.uri.File.Path2FileURI(test.registered), ...
                     "mimeType", "text/plain", "contents", "registered")};
             save(fullfile(test.folder, MCPConstants.DefinitionFile), ...
                 "-struct", "def");
@@ -58,14 +58,14 @@ classdef tUri2json < matlab.unittest.TestCase
             r = uri2json("ui://app/app.html");
             test.verifyEqual(string(r.uri), "ui://app/app.html");
             test.verifyEqual(string(r.mimeType), ...
-                prodserver.mcp.MCPConstants.AppResourceMimeType);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.AppResourceMimeType);
             test.verifyEqual(string(r.text), "<html></html>");
         end
 
         function tResourceBeforeScheme(test)
         % A URI that names a registered resource is read from the resource,
         % even when the scheme could read it too.
-            r = uri2json(prodserver.mcp.io.uri.File.Path2FileURI(test.registered));
+            r = uri2json(prodserver.mcp.internal.r1_7_1.io.uri.File.Path2FileURI(test.registered));
             test.verifyEqual(string(r.text), "registered");
             test.verifyFalse(isfield(r, "data"), ...
                 "The file's data, not the resource, was returned");
@@ -73,12 +73,12 @@ classdef tUri2json < matlab.unittest.TestCase
 
         function tFileURI(test)
         % Any other URI is read with MarshallURI, and its data returned.
-            r = uri2json(prodserver.mcp.io.uri.File.Path2FileURI(test.csv));
+            r = uri2json(prodserver.mcp.internal.r1_7_1.io.uri.File.Path2FileURI(test.csv));
             test.verifyEqual(r.data, [1; 2; 3]);
         end
 
         function tMissingFile(test)
-            test.verifyError(@() uri2json(prodserver.mcp.io.uri.File.Path2FileURI( ...
+            test.verifyError(@() uri2json(prodserver.mcp.internal.r1_7_1.io.uri.File.Path2FileURI( ...
                 fullfile(test.folder, "missing.csv"))), ...
                 "prodserver:mcp:InaccessibleDataSource");
         end

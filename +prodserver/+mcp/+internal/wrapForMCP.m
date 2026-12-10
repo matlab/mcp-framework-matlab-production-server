@@ -10,14 +10,14 @@ function [wrappers,indirect] = wrapForMCP(fcns,wrappers,folder,opts)
         wrappers { prodserver.mcp.validation.mustBeText }
         folder { mustBeFolder }
         opts.typemap struct = [];
-        opts.maxLiteralSize = prodserver.mcp.MCPConstants.MaxLiteralSize
+        opts.maxLiteralSize = prodserver.mcp.internal.r1_7_1.MCPConstants.MaxLiteralSize
         opts.import string = string.empty
         opts.timeout double = 30
         opts.retry double = 2
-        opts.encoding prodserver.mcp.WireEncoding = "JSON"
+        opts.encoding prodserver.mcp.internal.r1_7_1.WireEncoding = "JSON"
     end
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     
     prodserver.mcp.validation.mustBeSameSize(["wrappers","fcns"],wrappers,fcns);
 
@@ -49,10 +49,7 @@ function [wrappers,indirect] = wrapForMCP(fcns,wrappers,folder,opts)
                          "prodserver:mcp:OutputArgBlockRequired"])
                     % No argument blocks — cannot determine parameter
                     % sizes. Skip wrapper generation; use original function.
-                    wrappers(n) = which(fcns(n));
-                    copyfile(wrappers(n),folder);
-                    [~,file] = fileparts(wrappers(n));
-                    wrappers(n) = fullfile(folder,file+".m");
+                    wrappers(n) = copyToFolder(which(fcns(n)), folder);
                     continue;
                 end
                 rethrow(me);
@@ -61,10 +58,7 @@ function [wrappers,indirect] = wrapForMCP(fcns,wrappers,folder,opts)
             % Auto mode: discard the wrapper if all parameters are literal.
             if isAuto && isempty(def)
                 % No externalized parameters — wrapper is unnecessary.
-                wrappers(n) = which(fcns(n));
-                copyfile(wrappers(n),folder);
-                [~,file] = fileparts(wrappers(n));
-                wrappers(n) = fullfile(folder,file+".m");
+                wrappers(n) = copyToFolder(which(fcns(n)), folder);
                 continue;
             end
 
@@ -98,9 +92,17 @@ function [wrappers,indirect] = wrapForMCP(fcns,wrappers,folder,opts)
             end
             % Copy wrapper to deployment artifacts folder and adjust the
             % wrapper's path.
-            copyfile(wrappers(n),folder);
-            [~,file] = fileparts(wrappers(n));
-            wrappers(n) = fullfile(folder,file+".m");
+            wrappers(n) = copyToFolder(wrappers(n), folder);
         end
     end
+end
+function copy = copyToFolder(file, folder)
+%copyToFolder Copy the user's FILE into the output folder, and rename the
+%framework classes the copy names for this release (rewriteWrapper). The
+%user's file doesn't change. Generated wrappers need nothing: they're
+%written from the framework's own code, which the renaming script rewrote.
+    copyfile(file, folder);
+    [~, name] = fileparts(file);
+    copy = string(fullfile(folder, name + ".m"));
+    prodserver.mcp.internal.rewriteWrapper(copy, file);
 end

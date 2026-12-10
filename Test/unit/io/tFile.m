@@ -14,7 +14,7 @@ classdef tFile < matlab.unittest.TestCase
             test.tempDir = TemporaryFolderFixture(WithSuffix="sp a ce");
             test.applyFixture(test.tempDir);
 
-            test.marshaller = prodserver.mcp.io.MarshallURI();
+            test.marshaller = prodserver.mcp.internal.r1_7_1.io.MarshallURI();
 
         end
     end
@@ -30,32 +30,32 @@ classdef tFile < matlab.unittest.TestCase
                 % Absolute path, because of drive letter.
                 % file://C:/high/speed/storage/data.csv
                 u = "file:/" + "/C:" + f;
-                p = prodserver.mcp.io.uri.File.FileURI2Path(u);
+                p = prodserver.mcp.internal.r1_7_1.io.uri.File.FileURI2Path(u);
                 test.verifyEqual(p,"C:"+f);
             end
 
             % UNC path -- allowed on all platforms.
             % file:////high/speed/storage/data.csv
             u = "file:///"+f;
-            p = prodserver.mcp.io.uri.File.FileURI2Path(u);
+            p = prodserver.mcp.internal.r1_7_1.io.uri.File.FileURI2Path(u);
             test.verifyEqual(p,"/"+f);
 
             % Absolute Unix-style path
             u = "file:"+f;
-            p = prodserver.mcp.io.uri.File.FileURI2Path(u);
+            p = prodserver.mcp.internal.r1_7_1.io.uri.File.FileURI2Path(u);
             test.verifyEqual(p,f);
 
             if ispc
                 % file:C:/high/speed/storage/data.csv
                 u = "file:" + "C:" + f;
-                p = prodserver.mcp.io.uri.File.FileURI2Path(u);
+                p = prodserver.mcp.internal.r1_7_1.io.uri.File.FileURI2Path(u);
                 test.verifyEqual(p,"C:"+f);
             end
 
             % Absolute path
             % file:///high/speed/storage/data.csv
             u = "file://"+f;
-            p = prodserver.mcp.io.uri.File.FileURI2Path(u);
+            p = prodserver.mcp.internal.r1_7_1.io.uri.File.FileURI2Path(u);
             test.verifyEqual(p,f);
 
             % A path on host "high", another machine. It used to read the
@@ -63,7 +63,7 @@ classdef tFile < matlab.unittest.TestCase
             % refused (see fileURIRefusesOtherHosts).
             % file://high/speed/storage/data.csv
             u = "file:/"+f;
-            test.verifyError(@() prodserver.mcp.io.uri.File.FileURI2Path(u), ...
+            test.verifyError(@() prodserver.mcp.internal.r1_7_1.io.uri.File.FileURI2Path(u), ...
                 "prodserver:mcp:BadFilePath");
 
         end
@@ -72,7 +72,7 @@ classdef tFile < matlab.unittest.TestCase
             % file:///<path> (and file:///C:/<path> on Windows) names an
             % existing file.
             [yes, no] = fileURIs(test, "file:///");
-            fs = prodserver.mcp.io.uri.File();
+            fs = prodserver.mcp.internal.r1_7_1.io.uri.File();
 
             test.verifyTrue(conforms(fs,yes),"conforms");
             test.verifyTrue(exist(fs,yes),"exist File");
@@ -84,7 +84,7 @@ classdef tFile < matlab.unittest.TestCase
         function existArray(test)
             % conforms and exist take arrays, in any order, including
             % URIs of other schemes.
-            fs = prodserver.mcp.io.uri.File();
+            fs = prodserver.mcp.internal.r1_7_1.io.uri.File();
             for prefix = ["file:", "file:///"]
                 [yes, no] = fileURIs(test, prefix);
                 test.verifyEqual(conforms(fs,[yes "json:x?1"]),[true false], ...
@@ -101,7 +101,7 @@ classdef tFile < matlab.unittest.TestCase
         function charURIs(test)
             % A char URI is one URI, not one per character, for File and
             % for MarshallURI.
-            fs = prodserver.mcp.io.uri.File();
+            fs = prodserver.mcp.internal.r1_7_1.io.uri.File();
             [yes, no] = fileURIs(test, "file:///");
             yes = char(yes);
             no = char(no);
@@ -136,9 +136,9 @@ classdef tFile < matlab.unittest.TestCase
             root = test.applyFixture(TemporaryFolderFixture).Folder;
             uuid = matlab.lang.internal.uuid();
             sid = "SID:MathWorks-Production-MCP-Server:tFile:" + uuid;
-            fs = prodserver.mcp.io.uri.File(dictionary( ...
-                [prodserver.mcp.io.Scheme.sessionIdToken, ...
-                 prodserver.mcp.io.uri.File.persistRootToken], ...
+            fs = prodserver.mcp.internal.r1_7_1.io.uri.File(dictionary( ...
+                [prodserver.mcp.internal.r1_7_1.io.Scheme.sessionIdToken, ...
+                 prodserver.mcp.internal.r1_7_1.io.uri.File.persistRootToken], ...
                 [sid, string(root)]));
 
             % activate attaches to the session root, which must exist.
@@ -167,17 +167,17 @@ classdef tFile < matlab.unittest.TestCase
             % character; see path2FileURIEncodesQueryAndFragment.)
             names = ["my data", "50% off", "a#b", "[x]", "a@b", ...
                 "a+b;c", "%41", "été", "日本", "emoji😀"];
-            fs = prodserver.mcp.io.uri.File();
+            fs = prodserver.mcp.internal.r1_7_1.io.uri.File();
             for nm = names
                 d = fullfile(test.tempDir.Folder, nm);
                 mkdir(d);
                 f = fullfile(d, "v.json");
                 writelines('{"v":7}', f);
 
-                u = prodserver.mcp.io.uri.File.Path2FileURI(f);
+                u = prodserver.mcp.internal.r1_7_1.io.uri.File.Path2FileURI(f);
                 test.verifyTrue(startsWith(u, "file:///"), nm);
 
-                p = prodserver.mcp.io.uri.File.FileURI2Path(u);
+                p = prodserver.mcp.internal.r1_7_1.io.uri.File.FileURI2Path(u);
                 test.verifyEqual(p, replace(string(f), filesep, "/"), nm);
 
                 pu = prodserver.mcp.io.parseURI(u);
@@ -193,8 +193,8 @@ classdef tFile < matlab.unittest.TestCase
             import matlab.unittest.fixtures.CurrentFolderFixture
             test.applyFixture(CurrentFolderFixture(test.tempDir.Folder));
             here = replace(string(pwd), filesep, "/");
-            P2U = @prodserver.mcp.io.uri.File.Path2FileURI;
-            U2P = @prodserver.mcp.io.uri.File.FileURI2Path;
+            P2U = @prodserver.mcp.internal.r1_7_1.io.uri.File.Path2FileURI;
+            U2P = @prodserver.mcp.internal.r1_7_1.io.uri.File.FileURI2Path;
 
             % A relative path is made absolute against the current folder.
             test.verifyEqual(U2P(P2U("sub/x.json")), here + "/sub/x.json");
@@ -235,11 +235,11 @@ classdef tFile < matlab.unittest.TestCase
             test.applyFixture(CurrentFolderFixture(unc));
             share = "//localhost/" + extractBefore(local, 2) + "$";
             % Windows may report the share in another case (c$).
-            u = prodserver.mcp.io.uri.File.Path2FileURI("\x.json");
-            test.verifyEqual(lower(prodserver.mcp.io.uri.File.FileURI2Path(u)), ...
+            u = prodserver.mcp.internal.r1_7_1.io.uri.File.Path2FileURI("\x.json");
+            test.verifyEqual(lower(prodserver.mcp.internal.r1_7_1.io.uri.File.FileURI2Path(u)), ...
                 lower(share + "/x.json"));
-            u = prodserver.mcp.io.uri.File.Path2FileURI("x.json");
-            test.verifyEqual(lower(prodserver.mcp.io.uri.File.FileURI2Path(u)), ...
+            u = prodserver.mcp.internal.r1_7_1.io.uri.File.Path2FileURI("x.json");
+            test.verifyEqual(lower(prodserver.mcp.internal.r1_7_1.io.uri.File.FileURI2Path(u)), ...
                 lower(replace(unc, "\", "/") + "/x.json"));
         end
 
@@ -247,7 +247,7 @@ classdef tFile < matlab.unittest.TestCase
             % file://evilhost/share/x.mat named the server's own
             % /share/x.mat: the host was dropped. A file: URI names a file
             % on this machine, so its host is empty or localhost.
-            U2P = @prodserver.mcp.io.uri.File.FileURI2Path;
+            U2P = @prodserver.mcp.internal.r1_7_1.io.uri.File.FileURI2Path;
             for u = ["file://evilhost/share/x.mat", "file://evilhost//share/x.mat", ...
                     "file://127.0.0.1/x", "file://user@localhost/x", ...
                     "file://localhost:445/x"]
@@ -273,7 +273,7 @@ classdef tFile < matlab.unittest.TestCase
 
         function fileURIRefusesEscapes(test)
             % A client's URI can't climb out of the folder it names.
-            U2P = @prodserver.mcp.io.uri.File.FileURI2Path;
+            U2P = @prodserver.mcp.internal.r1_7_1.io.uri.File.FileURI2Path;
             for u = ["file:///tmp/a/../../etc/passwd", ...
                     "file:///tmp/a%2F..%2F..%2Fetc/passwd", "file:///tmp/a%2fb"]
                 test.verifyError(@() U2P(u), "prodserver:mcp:BadFilePath", u);
@@ -286,7 +286,7 @@ classdef tFile < matlab.unittest.TestCase
                 test.verifyEqual(U2P("file:///a%5Cb.json"), "/a\b.json");
             end
             % A dot segment in a local path is resolved, not refused.
-            P2U = @prodserver.mcp.io.uri.File.Path2FileURI;
+            P2U = @prodserver.mcp.internal.r1_7_1.io.uri.File.Path2FileURI;
             here = replace(string(pwd), filesep, "/");
             test.verifyEqual(U2P(P2U("sub/../x.json")), here + "/x.json");
             test.verifyEqual(U2P(P2U("./x.json")), here + "/x.json");
@@ -304,7 +304,7 @@ classdef tFile < matlab.unittest.TestCase
 
         function path2FileURILongPathPrefix(test)
             test.assumeTrue(ispc, "The long-path prefix is a Windows prefix.");
-            P2U = @prodserver.mcp.io.uri.File.Path2FileURI;
+            P2U = @prodserver.mcp.internal.r1_7_1.io.uri.File.Path2FileURI;
             test.verifyEqual(P2U("\\?\C:\x.txt"), "file:///C:/x.txt");
             test.verifyEqual(P2U("\\?\UNC\server\share\x.txt"), ...
                 "file:////server/share/x.txt");
@@ -316,16 +316,16 @@ classdef tFile < matlab.unittest.TestCase
             else
                 f = "/a?b#c.json";
             end
-            u = prodserver.mcp.io.uri.File.Path2FileURI(f);
+            u = prodserver.mcp.internal.r1_7_1.io.uri.File.Path2FileURI(f);
             test.verifyTrue(contains(u, "a%3Fb%23c.json"));
             pu = prodserver.mcp.io.parseURI(u);
             test.verifyEqual(strlength(strjoin(["" string(pu.query)], "")), 0);
-            test.verifyEqual(prodserver.mcp.io.uri.File.FileURI2Path(u), ...
+            test.verifyEqual(prodserver.mcp.internal.r1_7_1.io.uri.File.FileURI2Path(u), ...
                 replace(f, "\", "/"));
         end
 
         function path2FileURIEmptyErrors(test)
-            test.verifyError(@()prodserver.mcp.io.uri.File.Path2FileURI(""), ...
+            test.verifyError(@()prodserver.mcp.internal.r1_7_1.io.uri.File.Path2FileURI(""), ...
                 "prodserver:mcp:BadFilePath");
         end
 
@@ -338,7 +338,7 @@ classdef tFile < matlab.unittest.TestCase
                 u = "file:///a%2541.json";
                 expected = "/a%41.json";
             end
-            test.verifyEqual(prodserver.mcp.io.uri.File.FileURI2Path(u), ...
+            test.verifyEqual(prodserver.mcp.internal.r1_7_1.io.uri.File.FileURI2Path(u), ...
                 expected);
         end
     end

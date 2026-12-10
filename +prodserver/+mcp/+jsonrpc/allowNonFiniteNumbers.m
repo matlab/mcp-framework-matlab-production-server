@@ -40,7 +40,7 @@ function s = allowOne(s)
     if isfield(s, 'type') && (ischar(s.type) || (isstring(s.type) && isscalar(s.type))) ...
             && string(s.type) == "number" && ~isfield(s, 'pattern')
         s.type = {"number"; "null"; "string"};
-        s.pattern = prodserver.mcp.MCPConstants.InfTextPattern;
+        s.pattern = prodserver.mcp.internal.r1_7_1.MCPConstants.InfTextPattern;
     end
     for f = ["items" "additionalProperties" "anyOf" "oneOf" "allOf"]
         if isfield(s, f)

@@ -17,7 +17,7 @@ classdef tHeaders < matlab.unittest.TestCase
 
             len = string(17);
             response.Headers = prodserver.mcp.internal.setHeaderValue(...
-                response.Headers,prodserver.mcp.MCPConstants.ContentLength, ...
+                response.Headers,prodserver.mcp.internal.r1_7_1.MCPConstants.ContentLength, ...
                 {char(len)});
 
             test.verifyEqual(response.Headers{2,2},char(len));
@@ -31,7 +31,7 @@ classdef tHeaders < matlab.unittest.TestCase
                 'MATLAB Production Server/Model Context Protocol (v1.0)')];
             response.Headers = headers;
             response.Headers = prodserver.mcp.internal.setHeaderValue(...
-                response.Headers,prodserver.mcp.MCPConstants.ContentLength, ...
+                response.Headers,prodserver.mcp.internal.r1_7_1.MCPConstants.ContentLength, ...
                 {char(len)});
             test.verifyEqual(response.Headers(3).Value,len);
 
@@ -49,7 +49,7 @@ classdef tHeaders < matlab.unittest.TestCase
                 'Content-Type' ct}});
 
             value = prodserver.mcp.internal.getHeaderValue(...
-                prodserver.mcp.MCPConstants.ContentType, response.Headers);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.ContentType, response.Headers);
             test.verifyEqual(value,ct);
 
             ct = 'text/plain';
@@ -61,7 +61,7 @@ classdef tHeaders < matlab.unittest.TestCase
                 'MATLAB Production Server/Model Context Protocol (v1.0)')];
           
             value = prodserver.mcp.internal.getHeaderValue(...
-                prodserver.mcp.MCPConstants.ContentType, headers);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.ContentType, headers);
             test.verifyEqual(value,string(ct));
         end
 
@@ -69,7 +69,7 @@ classdef tHeaders < matlab.unittest.TestCase
             % A cell array that isn't Nx2 can't be read as name-value pairs.
             headers = {'Content-Type' 'application/json' 'Content-Length'};
             test.verifyError(@()prodserver.mcp.internal.getHeaderValue( ...
-                prodserver.mcp.MCPConstants.ContentType, headers), ...
+                prodserver.mcp.internal.r1_7_1.MCPConstants.ContentType, headers), ...
                 "prodserver:mcp:InvalidHeaderList");
         end
 

@@ -134,8 +134,8 @@ function v = prepare(v, member, schema, where)
     end
     infiniteText = ~infinite && ~isequal(whole, schema) && ...
         ((ischar(v) && isrow(v)) || isstring(v)) && ...
-        any(matches(string(v), [prodserver.mcp.MCPConstants.InfText ...
-        prodserver.mcp.MCPConstants.NegInfText]), "all");
+        any(matches(string(v), [prodserver.mcp.internal.r1_7_1.MCPConstants.InfText ...
+        prodserver.mcp.internal.r1_7_1.MCPConstants.NegInfText]), "all");
     if infiniteText
         text = string(v);
     end
@@ -307,7 +307,7 @@ function v = infText(v)
 % place: a vector's elements, or for a matrix, a cell of its rows (slices
 % along the first dimension), as jsonencode nests a numeric matrix. NaN
 % stays NaN, which jsonencode writes, in a cell, as null.
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     if isscalar(v)
         if isinf(v) && v > 0
             v = MCPConstants.InfText;

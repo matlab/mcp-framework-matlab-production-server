@@ -18,16 +18,16 @@ function result = read(endpoint, uri, opts)
         opts.TextAsString logical = true;
         opts.timeout double {mustBePositive} = 60
         opts.retry double {mustBePositive} = ...
-            prodserver.mcp.internal.Constants.ArchiveRetry
+            prodserver.mcp.internal.r1_7_1.internal.Constants.ArchiveRetry
         opts.delay double {mustBePositive} = ...
-            prodserver.mcp.internal.Constants.ArchiveDelay
+            prodserver.mcp.internal.r1_7_1.internal.Constants.ArchiveDelay
     end
 
     try
         result = doRead(endpoint, uri, opts);
     catch me
         if opts.protocol == "discover" && prodserver.mcp.protocol.isProtocolError(me)
-            prodserver.mcp.client.Adapter.create(endpoint, action="clear");
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
             result = doRead(endpoint, uri, opts);
         else
             rethrow(me);
@@ -36,10 +36,10 @@ function result = read(endpoint, uri, opts)
 end
 
 function result = doRead(endpoint, uri, opts)
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     import prodserver.mcp.internal.hasField
 
-    client = prodserver.mcp.client.Adapter.create(endpoint, ...
+    client = prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, ...
         protocol=opts.protocol, timeout=opts.timeout, ...
         retry=opts.retry, delay=opts.delay);
     client.connect(require="Resource", timeout=opts.timeout, ...

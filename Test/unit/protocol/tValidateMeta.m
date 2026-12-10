@@ -10,8 +10,8 @@ classdef tValidateMeta < matlab.unittest.TestCase
 
     methods (TestMethodSetup)
         function loadConstants(test)
-            test.C = prodserver.mcp.protocol.v20260728.Constants;
-            test.MetaField = prodserver.mcp.MCPConstants.MetaField;
+            test.C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
+            test.MetaField = prodserver.mcp.internal.r1_7_1.MCPConstants.MetaField;
         end
     end
 

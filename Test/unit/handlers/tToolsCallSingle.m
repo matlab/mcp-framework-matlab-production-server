@@ -15,7 +15,7 @@ classdef tToolsCallSingle < prodserver.mcp.test.base.MCPHandlerBase
             test.fcnNames = "toySingleHalf";
             test.toolNames = test.fcnNames;
             defineTools(test,test.fcnNames,test.toolNames, ...
-                encoding=prodserver.mcp.WireEncoding.Invertible);
+                encoding=prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible);
         end
     end
 
@@ -43,12 +43,12 @@ classdef tToolsCallSingle < prodserver.mcp.test.base.MCPHandlerBase
 
         function singlesEndToEnd(test)
             % A wrapped single array in; singles out, tagged single.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             args = struct('x', 3, 'xs', struct('type', "single", ...
                 'size', [1 2], 'data', [5 7]));
             req = test.request;
             req.Headers = [req.Headers; {MCPConstants.ContentType, ...
-                char(prodserver.mcp.internal.Constants.MIMETypeJSON)}];
+                char(prodserver.mcp.internal.r1_7_1.internal.Constants.MIMETypeJSON)}];
             body = jsonencode(struct('jsonrpc', "2.0", 'id', 1, ...
                 'method', "tools/call", 'params', struct( ...
                 'name', "toySingleHalf", 'arguments', args)));

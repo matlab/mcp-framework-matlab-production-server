@@ -7,7 +7,7 @@ function data = exportVariable(uri, value, config)
 % Copyright 2022-2026 The MathWorks, Inc.
 
     import prodserver.mcp.internal.hasField
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
     import prodserver.mcp.io.parseURI
 
     if isstruct(uri)
@@ -57,7 +57,7 @@ function data = exportVariable(uri, value, config)
             end
             % Convert File URI path to file system path, which only File
             % scheme can be reasonably expected to know how to do.
-            pth = prodserver.mcp.io.uri.File.FileURI2Path(u);
+            pth = prodserver.mcp.internal.r1_7_1.io.uri.File.FileURI2Path(u);
             switch config.via
                 case "save"
                     if hasField(config,"variable")

@@ -13,7 +13,7 @@ function response = prepareResponse(code, msg, opts)
     end
 
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     % All non-body text of any kind returned in this structure MUST be
     % char, not string. Header names and values, the HTTP message,
@@ -39,7 +39,7 @@ function response = prepareResponse(code, msg, opts)
 
     if ~isempty(opts.sid)
         response.Headers = [ response.Headers; ...
-            {prodserver.mcp.protocol.v20250618.Constants.SessionId, char(opts.sid)} ];
+            {prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.SessionId, char(opts.sid)} ];
     end
 
     response = prodserver.mcp.internal.encodeBody(response);

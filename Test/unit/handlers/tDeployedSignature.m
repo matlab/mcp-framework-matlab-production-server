@@ -24,7 +24,7 @@ classdef tDeployedSignature < prodserver.mcp.test.base.MCPHandlerBase
                 {@() toyZeroInputs()});
             definition = prodserver.mcp.internal.defineForMCP(test.Tool, ...
                 test.Tool, definition=num2cell(observed), ...
-                encoding=prodserver.mcp.WireEncoding.JSON);
+                encoding=prodserver.mcp.internal.r1_7_1.WireEncoding.JSON);
             defineTools(test, test.Tool, test.Tool, definition=definition);
             test.addTeardown(@() ...
                 prodserver.mcp.handler.toolServices(action="clear"));
@@ -34,7 +34,7 @@ classdef tDeployedSignature < prodserver.mcp.test.base.MCPHandlerBase
     methods (Test)
 
         function zeroInputToolSucceeds(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
 
             % Precondition: the signature really is the deployed shape.

@@ -30,16 +30,16 @@ function response = sendRequest(request,uri,opts)
         opts.label string = ""
         opts.timeout double {mustBePositive} = 60
         opts.retry double {mustBePositive} = ...
-            prodserver.mcp.internal.Constants.ArchiveRetry
+            prodserver.mcp.internal.r1_7_1.internal.Constants.ArchiveRetry
         opts.delay double {mustBePositive} = ...
-            prodserver.mcp.internal.Constants.ArchiveDelay
+            prodserver.mcp.internal.r1_7_1.internal.Constants.ArchiveDelay
         opts.repeatable (1,1) logical = false
         % Resends after no answer, for a repeatable request. One covers a
         % worker loading an archive after a restart: two timeouts in all.
         opts.resend double {mustBeNonnegative, mustBeInteger} = 1
     end
 
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
 
     tries = 0;
     unanswered = 0;
@@ -181,12 +181,12 @@ function hint = archiveHint(uri)
     try
         found = webread(server + "/api/discovery", weboptions( ...
             ContentType="text", ...
-            Timeout=prodserver.mcp.internal.Constants.DiscoveryTimeout));
+            Timeout=prodserver.mcp.internal.r1_7_1.internal.Constants.DiscoveryTimeout));
         listed = jsondecode(found).archives;
     catch
         return
     end
-    names = archiveNames(listed);
+    names = unique(string([prodserver.mcp.internal.discoveryArchives(listed).name]), "stable");
     if any(names == archive)
         hint = sprintf(" The server lists an archive named '%s', so " + ...
             "it is probably still starting.", archive);
@@ -202,27 +202,6 @@ function hint = archiveHint(uri)
         hint = sprintf(" The server has %s: %s.", kind, ...
             strjoin("'" + near + "'", ", "));
     end
-end
-
-function names = archiveNames(listed)
-% The names the archives were deployed under. Each is a field of LISTED,
-% but jsondecode renames one that isn't a MATLAB identifier. Its UUID
-% begins with the name it was built under, which is the deployed name
-% unless the archive file was renamed: so the UUID's name is used only to
-% undo jsondecode's renaming, when it renames to exactly this field.
-    names = string(fieldnames(listed))';
-    for k = 1:numel(names)
-        entry = listed.(names(k));
-        if isstruct(entry) && isfield(entry, "archiveUuid")
-            built = regexprep(string(entry.archiveUuid), ...
-                "_[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$", "");
-            if built ~= names(k) && ...
-                    matlab.lang.makeValidName(built) == names(k)
-                names(k) = built;
-            end
-        end
-    end
-    names = unique(names, "stable");
 end
 
 function near = nearNames(name, names)

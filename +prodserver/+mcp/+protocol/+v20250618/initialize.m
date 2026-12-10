@@ -19,8 +19,8 @@ function [result, httpCode, httpMsg, msgHeaders] = initialize(jrpc, serverName)
         serverName string = ""
     end
 
-    import prodserver.mcp.MCPConstants
-    import prodserver.mcp.protocol.v20250618.Constants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
 
     [result, httpCode, httpMsg, msgHeaders, r] = ...
         prodserver.mcp.handler.internal.initResult(jrpc);

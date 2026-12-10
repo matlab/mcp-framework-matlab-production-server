@@ -7,8 +7,8 @@ function [version, capabilities, clientInfo] = validateMeta(jrpc)
 % Copyright 2026 The MathWorks, Inc.
 
     import prodserver.mcp.internal.hasField
-    C = prodserver.mcp.protocol.v20260728.Constants;
-    MetaField = prodserver.mcp.MCPConstants.MetaField;
+    C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
+    MetaField = prodserver.mcp.internal.r1_7_1.MCPConstants.MetaField;
 
     if ~hasField(jrpc, "params." + MetaField)
         % Names the revision, not a category. This message goes out on the

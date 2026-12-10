@@ -4,7 +4,7 @@ classdef tRestoreJSONFieldsV20260728 < matlab.unittest.TestCase
 % Copyright 2026 The MathWorks, Inc.
 
     properties (Constant, Access = private)
-        C = prodserver.mcp.protocol.v20260728.Constants
+        C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants
     end
 
     methods (Test)

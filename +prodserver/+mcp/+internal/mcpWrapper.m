@@ -19,13 +19,13 @@ function [code,indirect] = mcpWrapper(fcn,tool,opts)
         % Names of variables with explicit importers. 
         opts.import string = string.empty
         % Maximum size of literal variable.
-        opts.maxLiteralSize = prodserver.mcp.MCPConstants.MaxLiteralSize
+        opts.maxLiteralSize = prodserver.mcp.internal.r1_7_1.MCPConstants.MaxLiteralSize
         % Map of MATLAB type names to JSON type names
         opts.typemap struct = [];
-        opts.encoding (1,1) prodserver.mcp.WireEncoding = "JSON"
+        opts.encoding (1,1) prodserver.mcp.internal.r1_7_1.WireEncoding = "JSON"
     end
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     import prodserver.mcp.internal.hasField
     import prodserver.mcp.internal.parameterDescription
     
@@ -47,7 +47,7 @@ function [code,indirect] = mcpWrapper(fcn,tool,opts)
     % the schema for each parameter, which we use to determine if the
     % parameter is call-by-value or call-by-reference.
     td = prodserver.mcp.internal.mcpDefinition(tool,fcn,...
-        typemap=opts.typemap,stage=prodserver.mcp.BuildStage.Wrapper,...
+        typemap=opts.typemap,stage=prodserver.mcp.internal.r1_7_1.BuildStage.Wrapper,...
         encoding=opts.encoding);
 
     % Determine which inputs and outputs are to be passed as literals. We
@@ -252,7 +252,7 @@ function [code,indirect] = mcpWrapper(fcn,tool,opts)
     if ~isempty(externOut) || ~isempty(externIn)
         % Ugly but unique
         mVar = "v" + replace(matlab.lang.internal.uuid,"-","_");
-        code = code + indent + mVar + " = prodserver.mcp.io.MarshallURI();" + ...
+        code = code + indent + mVar + " = prodserver.mcp.internal.r1_7_1.io.MarshallURI();" + ...
             newline;
     end
 
@@ -423,8 +423,8 @@ end
 function txt = assembleExternalizedDescription(orig, param,io,ioMsg,encoding)
 % Create a description for the externalized parameter named in param.
 
-    import prodserver.mcp.MCPConstants
-    if encoding == prodserver.mcp.WireEncoding.Invertible
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
+    if encoding == prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible
         refLoc = sprintf(MCPConstants.ReferenceSchemaLocationFormat,io,param);
         if startsWith(io,"input")
             prefix = MCPConstants.ReferenceSchemaInputPrefix;
@@ -453,10 +453,10 @@ function [indirect,tool] = externalizeParameters(tool,origIn,externIn,...
 % Extract schema using original name, store using externalized name. If
 % there are no externalized variables, indirect will be empty and tool will
 % be unchanged.
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     function d = externalizeDescription(d)
-        import prodserver.mcp.internal.Constants
+        import prodserver.mcp.internal.r1_7_1.internal.Constants
         % Remove the schema line, since it applies only to the data AT the
         % external location, not the URL itself (which is a string).
         schema = startsWith(d,Constants.Schema);
@@ -600,8 +600,8 @@ function [isLiteral, names] = findLiterals(parameters,schema,maxLiteralSize)
 % Return parameter names and scalar classification.
 
     import prodserver.mcp.internal.hasField
-    import prodserver.mcp.MCPConstants
-    import prodserver.mcp.jsonrpc.SchemaCallBy
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.jsonrpc.SchemaCallBy
 
     names = arrayfun(@(id)string(id.Name),[parameters.Identifier]);
     isLiteral = false(size(parameters));
@@ -693,7 +693,7 @@ end
 
 function d = stripEncodingMsg(d)
 %stripEncodingMsg Remove wire-encoding instruction lines from a description.
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     wasScalar = isscalar(d) && contains(d, newline);
     if wasScalar
         lines = splitlines(d);

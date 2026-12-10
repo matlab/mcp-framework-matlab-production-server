@@ -11,10 +11,10 @@ function [properties,required,kind,order,group,validation,default,types] = ...
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     import prodserver.mcp.internal.hasField
-    import prodserver.mcp.internal.ParameterKind
-    import prodserver.mcp.internal.SchemaOrigin
+    import prodserver.mcp.internal.r1_7_1.internal.ParameterKind
+    import prodserver.mcp.internal.r1_7_1.internal.SchemaOrigin
 
     if nargin < 5 || isempty(typemap)
         typemap = struct();
@@ -103,8 +103,8 @@ function [properties,required,kind,order,group,validation,default,types] = ...
         end
         % A char row vector is one string, as on the example path.
         text = prodserver.mcp.jsonrpc.isCharText(string(t), sz);
-        if prodserver.mcp.jsonrpc.WireSupport.of(t, typemap) ~= ...
-                prodserver.mcp.jsonrpc.WireSupport.JSON
+        if prodserver.mcp.internal.r1_7_1.jsonrpc.WireSupport.of(t, typemap) ~= ...
+                prodserver.mcp.internal.r1_7_1.jsonrpc.WireSupport.JSON
             wireClass = string(t);
             d = prodserver.mcp.jsonrpc.classSchema(names{i}, wireClass, ...
                 encoding, typemap=typemap, size=sz);
@@ -210,7 +210,7 @@ function requireSingleType(d, name, encoding)
     else
         found = "has none";
     end
-    if encoding ~= prodserver.mcp.WireEncoding.Invertible
+    if encoding ~= prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible
         return
     end
     error("prodserver:mcp:InvalidParameterSchema", ...

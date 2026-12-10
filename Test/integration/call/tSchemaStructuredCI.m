@@ -38,8 +38,8 @@ classdef tSchemaStructuredCI < prodserver.mcp.test.base.MCPCaller
             [eZ, eMag, ePhase] = schemaComplexNoBlock(realPart, imagPart);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 tf = prodserver.mcp.exist(endpoint, fcn, "Tool", ...
                     delay=10, retry=5, protocol=p);
@@ -75,8 +75,8 @@ classdef tSchemaStructuredCI < prodserver.mcp.test.base.MCPCaller
             [eDt, eDow, eSerial] = schemaDatetimeNoBlock(year, month, day);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 tf = prodserver.mcp.exist(endpoint, fcn, "Tool", ...
                     delay=10, retry=5, protocol=p);
@@ -112,8 +112,8 @@ classdef tSchemaStructuredCI < prodserver.mcp.test.base.MCPCaller
             expected = schemaWireTimes(d1, dn, d3);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 tf = prodserver.mcp.exist(endpoint, fcn, "Tool", ...
                     delay=10, retry=5, protocol=p);
@@ -142,8 +142,8 @@ classdef tSchemaStructuredCI < prodserver.mcp.test.base.MCPCaller
             [eDur, eTotalSec] = schemaDurationNoBlock(h, m, s);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 tf = prodserver.mcp.exist(endpoint, fcn, "Tool", ...
                     delay=10, retry=5, protocol=p);
@@ -175,8 +175,8 @@ classdef tSchemaStructuredCI < prodserver.mcp.test.base.MCPCaller
             [eT, eNrows] = schemaTableNoBlock(names, ages, city);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 tf = prodserver.mcp.exist(endpoint, fcn, "Tool", ...
                     delay=10, retry=5, protocol=p);
@@ -209,8 +209,8 @@ classdef tSchemaStructuredCI < prodserver.mcp.test.base.MCPCaller
                 values, startHour, intervalMin);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 tf = prodserver.mcp.exist(endpoint, fcn, "Tool", ...
                     delay=10, retry=5, protocol=p);

@@ -37,7 +37,7 @@ classdef tResource < matlab.unittest.TestCase
 
     methods 
         function validateWireEncoding(test, resource)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             test.verifyTrue(isfield(resource,"uri"),"uri missing");
             test.verifyTrue(isfield(resource,"contents"),"contents missing");
@@ -63,8 +63,8 @@ classdef tResource < matlab.unittest.TestCase
 
         function defaultResource(test)
             import matlab.unittest.fixtures.PathFixture
-            import prodserver.mcp.MCPConstants
-            import prodserver.mcp.internal.Constants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.internal.Constants
 
             rtt = test.applyFixture(prodserver.mcp.test.mixin.RequireToyTools());
             test.toolFolder = rtt.toolFolder;
@@ -97,8 +97,8 @@ classdef tResource < matlab.unittest.TestCase
 
         function clientResource(test)
             import matlab.unittest.fixtures.PathFixture
-            import prodserver.mcp.MCPConstants
-            import prodserver.mcp.internal.Constants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.internal.Constants
 
             rtt = test.applyFixture(prodserver.mcp.test.mixin.RequireToyTools());
             test.toolFolder = rtt.toolFolder;
@@ -153,7 +153,7 @@ classdef tResource < matlab.unittest.TestCase
         % definition file.
 
             import matlab.unittest.fixtures.PathFixture
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             rtt = test.applyFixture(prodserver.mcp.test.mixin.RequireToyTools());
             test.toolFolder = rtt.toolFolder;
@@ -226,7 +226,7 @@ classdef tResource < matlab.unittest.TestCase
             % An Invertible tool's server has the wire-encoding rules at
             % their URI, so a resource of yours can't have it too. A JSON
             % tool's server doesn't, so it can.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             r = struct('uri', MCPConstants.WireEncodingResourceURI, ...
                 'contents', "mine");
             test.applyFixture(prodserver.mcp.test.mixin.RequireToyTools());
@@ -239,8 +239,8 @@ classdef tResource < matlab.unittest.TestCase
         end
 
         function binaryFunctionAndEmptyMIMEType(test)
-            import prodserver.mcp.MCPConstants
-            import prodserver.mcp.internal.Constants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.internal.Constants
 
             rtt = test.applyFixture(prodserver.mcp.test.mixin.RequireToyTools());
             test.applyFixture(matlab.unittest.fixtures.PathFixture(rtt.toolFolder));
@@ -281,7 +281,7 @@ classdef tResource < matlab.unittest.TestCase
             % application/octet-stream, and are read as a blob. Without a
             % mimeType, resources/read raised.
             import matlab.unittest.fixtures.PathFixture
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             rtt = test.applyFixture(prodserver.mcp.test.mixin.RequireToyTools());
             test.applyFixture(PathFixture(rtt.toolFolder));

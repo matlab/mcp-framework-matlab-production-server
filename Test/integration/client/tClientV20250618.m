@@ -12,7 +12,7 @@ classdef tClientV20250618 < MockCaller
             config = fullfile(fileparts(mfilename("fullpath")), ...
                 "tClientV20250618.yaml");
             test.Endpoint = test.startMcpServer(config);
-            prodserver.mcp.client.Adapter.create(action="clearAll");
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(action="clearAll");
         end
     end
 
@@ -75,7 +75,7 @@ classdef tClientV20250618 < MockCaller
         end
 
         function tAutoDetectFallsBackToV20250618(test)
-            client = prodserver.mcp.client.Adapter.create( ...
+            client = prodserver.mcp.internal.r1_7_1.client.Adapter.create( ...
                 test.Endpoint, protocol="discover");
             test.verifyEqual(client.Version, "2025-06-18");
         end

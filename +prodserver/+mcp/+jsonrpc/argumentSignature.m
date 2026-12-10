@@ -39,7 +39,7 @@ function [size,type,fcn,default] = argumentInfo(info)
 % <validation> is delimited by { }.
 % <default> begins with =.
 
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
 
     % When erasing parts of the string, use the patterns instead of the
     % literal text in order to anchor the erasure to the beginning of the

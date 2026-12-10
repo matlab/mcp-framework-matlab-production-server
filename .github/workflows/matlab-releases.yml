@@ -1,0 +1,234 @@
+name: Cross-Release on MATLAB Releases
+# The release gate (implementation plan, slice 7 and MV-34, in
+# MCPInternal/multi-version): the framework as it will ship, on every
+# shipped MATLAB release it supports, each installed by setup-matlab. The
+# sandbox's MATLAB, which ci.yml uses, follows the next release (27.2,
+# labelled R2027b Prerelease, since 2026-11-19), and a release branched but
+# not shipped can't be installed (MV-32), so neither is here.
+#
+# Every release runs the worker tests: the build alone in a shared worker
+# on the renamed copy (the self pair, the negative control and S4c), and
+# the worker guard (S5 and S4b) on the source tree. They depend on how MCOS
+# shares classes in a worker, which may change in any release. The support
+# floor and the newest release (matrix.full) also run the unit tests, the
+# build and client integration tests and the archive file check on the
+# renamed copy: code that needs something newer than the floor fails on
+# the floor, and a MATLAB change fails on the newest, so the releases
+# between them would repeat those results (MV-41). The newest release also
+# runs the one smoke pair, with the last plain-named release. The support
+# floor also runs the end-to-end and example tests, which pull requests run
+# on the sandbox's MATLAB only (MV-39). Pairs
+# with other earlier releases aren't run: the manifest test, the archive
+# check and C6 catch a class that kept its plain name, and renamed names
+# can't clash with any earlier release (MV-34).
+#
+# R2025b needs main's fixes for its extractArchive and description
+# differences (PR #171), merged here on 2026-11-24. The smoke pair moved to
+# 1.7.0 when it was tagged (2026-11-25).
+#
+# There's no QE deployment helper in such an install, so CrossReleaseServer
+# starts MPS with its own scripts (mps-new, mps-start), found through
+# MW_MCP_MPS_ROOT.
+#
+# The gate runs on every push to main, and by hand. No paths filter, not
+# even ci.yml's for issue templates: release.sh releases only a commit the
+# gate passed on (checkGate), so a commit with no run, such as one that
+# changes only the docs or the release notes, couldn't be released.
+# Before the merge into main (PR #167), the trigger also took pushes to
+# feature/multi-version that changed what the gate tests (release 1.7.1
+# review, V-39).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  cross-release:
+    name: Cross-Release, ${{ matrix.release }}
+    if: github.server_url != 'https://github.com'
+    runs-on: [self-hosted, hasSFSAccess, glnxa64]
+    timeout-minutes: 180
+    strategy:
+      # Each release's result stands alone: one failing doesn't cancel the
+      # others.
+      fail-fast: false
+      matrix:
+        # Every shipped release from the support floor (MinimumMatlabRelease
+        # in package-toolbox.yml) to the newest. Add a release when it ships,
+        # and move the smoke pair and full to it; remove one when the floor
+        # passes it, and move the floor's full and e2e to the new floor.
+        release: [R2025b, R2026a, R2026b]
+        include:
+          - release: R2026b
+            full: true
+            smoke: true
+          # The end-to-end suites and the examples run on the support floor
+          # only: the newest gets them on every pull request, through the
+          # sandbox. Move this with the floor.
+          - release: R2025b
+            full: true
+            e2e: true
+    env:
+      # A setup-matlab install has no license. The sandbox's license file
+      # (uncounted, any host) covers MATLAB, the compilers, Signal
+      # Processing Toolbox and MPS, for these releases too.
+      MLM_LICENSE_FILE: /mathworks/devel/bat/Bps/perfect/matlab/licenses/license.dat
+      MW_MCP_MPS_LICENSE: /mathworks/devel/bat/Bps/perfect/matlab/licenses/license.dat
+      # Logs and crash dumps from a worker that exited, uploaded with the results.
+      MW_MCP_XV_EVIDENCE: ${{ github.workspace }}/test-results/xv-evidence
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+      - name: Set up MATLAB and MATLAB Production Server
+        id: setup
+        # The enterprise's copy of matlab-actions/setup-matlab, which the
+        # Actions policy doesn't allow. It has no v3 tag.
+        uses: mw-actions/matlab-actions-setup-matlab@v3.1
+        with:
+          release: ${{ matrix.release }}
+          products: MATLAB_Compiler MATLAB_Compiler_SDK MATLAB_Production_Server Signal_Processing_Toolbox
+      - name: Find the MPS scripts and choose a port
+        run: |
+          root="${{ steps.setup.outputs.matlabroot }}"
+          echo "MATLAB root: $root"
+          script=$(find "$root" "$(dirname "$root")" -maxdepth 4 -type f -name mps-new 2>/dev/null | head -1)
+          if [ -z "$script" ]; then
+            echo "::error::No mps-new under $root or beside it."
+            ls -la "$root" "$(dirname "$root")"
+            exit 1
+          fi
+          echo "mps-new: $script"
+          ls -la "$(dirname "$script")"
+          echo "MW_MCP_MPS_ROOT=$(dirname "$(dirname "$script")")" >> "$GITHUB_ENV"
+          # Not the default 9960, which another job on this runner may hold.
+          echo "MW_MCP_XV_PORT=$((20000 + RANDOM % 20000))" >> "$GITHUB_ENV"
+          echo "STAGING=$RUNNER_TEMP/release-staging" >> "$GITHUB_ENV"
+          rm -rf "$RUNNER_TEMP/release-staging"
+      - name: Write the renamed copy
+        uses: mw-actions/matlab-actions-run-command@v3
+        with:
+          command: addpath('.github/workflows/scripts'); writeRenamedCopy(getenv('STAGING'))
+
+      # The later steps also run when an earlier one failed: each says
+      # something different. MW_MCP_EXPECT_RENAMED makes a test that would
+      # skip on a plain-named copy fail instead, so it's set on the renamed
+      # copy's steps only.
+      - name: Unit tests on the renamed copy
+        # The floor and the newest release only (matrix.full).
+        if: ${{ matrix.full }}
+        uses: mw-actions/matlab-actions-run-command@v3
+        env:
+          MW_MCP_EXPECT_RENAMED: 1
+        with:
+          command: >-
+            cd(getenv('STAGING')); addpath(pwd); addpath('.github/workflows/scripts');
+            runTests('unit', fullfile(getenv('GITHUB_WORKSPACE'), 'test-results', 'unit-${{ matrix.release }}.xml'))
+      - name: Build and client integration tests on the renamed copy
+        # Pull requests run these on the sandbox's MATLAB only, the next
+        # release. Here they run on the floor and the newest release
+        # (matrix.full), so a framework change that needs something newer
+        # than the support floor (a function, an argument, a behavior)
+        # fails before it ships (MV-34, MV-41). The client tests' mock
+        # servers use the runner's python3, as in ci.yml.
+        if: ${{ !cancelled() && matrix.full }}
+        uses: mw-actions/matlab-actions-run-command@v3
+        env:
+          MW_MCP_EXPECT_RENAMED: 1
+        with:
+          command: >-
+            cd(getenv('STAGING')); addpath(pwd); addpath('.github/workflows/scripts');
+            runTests('integration', fullfile(getenv('GITHUB_WORKSPACE'), 'test-results', 'build-client-${{ matrix.release }}.xml'), ["build", "client"])
+      - name: Archive file check on the renamed copy
+        # The primeSequence, cleanSignal and plotTrajectories archives hold no
+        # plain-named class of the manifest and no other release's, and
+        # build's copy of plotTrajectories' hand-written wrapper names none
+        # (tArchiveClasses).
+        # The floor and the newest release only (matrix.full).
+        if: ${{ !cancelled() && matrix.full }}
+        uses: mw-actions/matlab-actions-run-command@v3
+        env:
+          MW_MCP_EXPECT_RENAMED: 1
+        with:
+          command: >-
+            cd(getenv('STAGING')); addpath(pwd); addpath('.github/workflows/scripts');
+            runTests('integration', fullfile(getenv('GITHUB_WORKSPACE'), 'test-results', 'archives-${{ matrix.release }}.xml'), ["package"])
+      - name: Renamed self pair, negative control and S4c
+        if: ${{ !cancelled() }}
+        uses: mw-actions/matlab-actions-run-command@v3
+        env:
+          MW_MCP_EXPECT_RENAMED: 1
+          MW_MCP_XV_RELEASES: none
+        with:
+          command: >-
+            cd(getenv('STAGING')); addpath(pwd); addpath('.github/workflows/scripts');
+            runTests('integration', fullfile(getenv('GITHUB_WORKSPACE'), 'test-results', 'cross-release-${{ matrix.release }}.xml'), ["multiversion"])
+      - name: Smoke pair, the renamed copy with 1.7.0
+        # The newest release only. 1.7.0 is the last plain-named release:
+        # from 1.7.1 on, releases ship renamed.
+        if: ${{ !cancelled() && matrix.smoke }}
+        uses: mw-actions/matlab-actions-run-command@v3
+        env:
+          MW_MCP_EXPECT_RENAMED: 1
+          MW_MCP_XV_RELEASES: v1.7.0
+          # The copy has no .git: read the release tags from the checkout.
+          MW_MCP_XV_GIT: ${{ github.workspace }}
+          # No MW_MCP_XV_KNOWN_DEFECT: 1.7.0 calls meta.package, so its pair
+          # passing in both load orders shows this release has the fix for
+          # the alias defect (g4517826, MV-16).
+          #
+          # 1.7.0 must fail after S4's redeploys, as a release that saves
+          # enumerations does (MV-24; see tCrossRelease). If it works, the
+          # test fails, saying MATLAB may have fixed it: then remove this.
+          MW_MCP_XV_KNOWN_CRASH: MV-24
+        with:
+          command: >-
+            cd(getenv('STAGING')); addpath(pwd); addpath('.github/workflows/scripts');
+            runEarlierPair(fullfile(getenv('GITHUB_WORKSPACE'), 'test-results', 'smoke-pair-${{ matrix.release }}.xml'), 'The renamed pair with 1.7.0 failed (problems listed above): a renaming gap, or a new problem.')
+      - name: End-to-end tests on the renamed copy (call and foundation)
+        # The support floor only (matrix.e2e). Deploys and calls real tools
+        # on this release's MPS, as ci.yml's End-to-End Tests do on the
+        # sandbox's. startMPS starts MPS with its own scripts here, where
+        # there's no deployment test helper (ScriptsMPS).
+        if: ${{ !cancelled() && matrix.e2e }}
+        uses: mw-actions/matlab-actions-run-command@v3
+        env:
+          MW_MCP_EXPECT_RENAMED: 1
+        with:
+          command: >-
+            cd(getenv('STAGING')); addpath(pwd); addpath('.github/workflows/scripts');
+            [c1, c2, mps] = startMPS();
+            runTests('integration', fullfile(getenv('GITHUB_WORKSPACE'), 'test-results', 'e2e-${{ matrix.release }}.xml'), ["call", "foundation"], mps)
+      - name: Example tests on the renamed copy
+        # The support floor only: the shipped examples, built, deployed and
+        # called as the docs walk through them. The tests take about 7
+        # minutes in ci.yml (2026-12-02), so 30 is ample here; the limit
+        # fails a hang, such as an example's call that never returns,
+        # without holding the job to its 180.
+        if: ${{ !cancelled() && matrix.e2e }}
+        timeout-minutes: 30
+        uses: mw-actions/matlab-actions-run-command@v3
+        env:
+          MW_MCP_EXPECT_RENAMED: 1
+        with:
+          command: >-
+            cd(getenv('STAGING')); addpath(pwd); addpath('.github/workflows/scripts');
+            [c1, c2, mps] = startMPS();
+            runTests('examples', fullfile(getenv('GITHUB_WORKSPACE'), 'test-results', 'examples-${{ matrix.release }}.xml'), [], mps)
+      - name: Source tree, the worker guard (S5 and S4b)
+        if: ${{ !cancelled() }}
+        uses: mw-actions/matlab-actions-run-command@v3
+        env:
+          # S5 and S4b use only this tree's development builds.
+          MW_MCP_XV_RELEASES: none
+        with:
+          command: >-
+            addpath(pwd); addpath('.github/workflows/scripts');
+            runGuardScenarios('test-results/guard-${{ matrix.release }}.xml')
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: cross-release-${{ matrix.release }}-results
+          path: test-results/

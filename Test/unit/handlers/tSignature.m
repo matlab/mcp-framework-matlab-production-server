@@ -4,8 +4,8 @@ classdef tSignature < prodserver.mcp.test.base.MCPHandlerBase
 % Copyright 2025-2026 The MathWorks, Inc.
 
     properties (ClassSetupParameter)
-        encoding = { prodserver.mcp.WireEncoding.JSON, ...
-            prodserver.mcp.WireEncoding.Invertible };
+        encoding = { prodserver.mcp.internal.r1_7_1.WireEncoding.JSON, ...
+            prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible };
     end
 
     methods (TestClassSetup)
@@ -29,7 +29,7 @@ classdef tSignature < prodserver.mcp.test.base.MCPHandlerBase
     methods (Test)
 
         function options(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Get base request structure
             req = test.request;
@@ -48,8 +48,8 @@ classdef tSignature < prodserver.mcp.test.base.MCPHandlerBase
         function echoesOnlyIssuedSessions(test)
         % A session ID this server issued is echoed back; any other isn't,
         % so a client can't make the response headers arbitrarily long.
-            import prodserver.mcp.MCPConstants
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
             token = prodserver.mcp.test.sessionToken();
             b64 = @(s) char(prodserver.mcp.internal.base64encode( ...
                 unicode2native(s, "UTF-8"), URLSafe=true));
@@ -80,7 +80,7 @@ classdef tSignature < prodserver.mcp.test.base.MCPHandlerBase
 
         function cathode(test)
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
         
             % Get base request structure
             req = test.request;
@@ -134,7 +134,7 @@ classdef tSignature < prodserver.mcp.test.base.MCPHandlerBase
         end
 
         function anode(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             req = test.request;
             req.Headers = [req.Headers; {MCPConstants.ContentType, 'application/json'};

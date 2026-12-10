@@ -1,13 +1,17 @@
-function filePath = discoverySignatures(folder, archive)
+function filePath = discoverySignatures(folder, archive, build)
 %discoverySignatures Generate function signatures JSON for MPS /api/discovery.
 %
 %   Uses compiler.internal.ui.generateFunctionSignaturesTemplate to produce
 %   the base JSON, then injects "purpose" fields for the function, its
-%   inputs, and its outputs.
+%   inputs, and its outputs. The function's purpose, which discovery shows
+%   as its help, names the archive's framework identity BUILD
+%   (frameworkIdentityHelp), so that deploy can read every archive's build
+%   from one discovery request, without running any of them, and the MCP
+%   revisions it serves, last.
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     fcnFile = which("prodserver.mcp.internal.mcpHandler");
     raw = compiler.internal.ui.generateFunctionSignaturesTemplate(fcnFile);
@@ -28,8 +32,9 @@ function filePath = discoverySignatures(folder, archive)
     entry = jsondecode(extractBetweenBraces(json, objStart));
 
     % Set the function-level purpose.
-    versions = prodserver.mcp.protocol.ProtocolRegistry.instance().supportedVersions();
+    versions = prodserver.mcp.internal.r1_7_1.protocol.ProtocolRegistry.instance().supportedVersions();
     entry.purpose = "Model Context Protocol entry point enabling AI agents to invoke MCP tools. " + ...
+        prodserver.mcp.internal.frameworkIdentityHelp(build) + " " + ...
         "MCP-Versions: " + strjoin(sort(versions), ", ");
 
     % Set per-parameter purpose and type.

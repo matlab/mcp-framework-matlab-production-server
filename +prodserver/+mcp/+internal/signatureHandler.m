@@ -3,9 +3,15 @@ function response = signatureHandler(request)
 
 % Copyright 2025-2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
-    import prodserver.mcp.protocol.v20250618.Constants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
     import prodserver.mcp.internal.getHeaderValue
+
+    % First: another framework identity's classes may be loaded (see mcpHandler).
+    response = prodserver.mcp.internal.frameworkGuard(request);
+    if ~isempty(response)
+        return
+    end
 
     % Get session, if available, to echo it back. Only one this server
     % issued: echoed, a client-supplied value of any length goes into the
@@ -25,7 +31,7 @@ function response = signatureHandler(request)
         body = struct('error', 'Only GET and POST methods are supported.');
         % RFC 9110 §15.5.6: a 405 MUST say what is allowed (G11).
         response = prodserver.mcp.internal.prepareResponse(code, msg, ...
-            body=body, sid=session, ct=prodserver.mcp.internal.Constants.MIMETypeJSON, ...
+            body=body, sid=session, ct=prodserver.mcp.internal.r1_7_1.internal.Constants.MIMETypeJSON, ...
             headers={'Allow', char(strjoin(mth, ', '))});
         return;
     end
@@ -34,7 +40,7 @@ function response = signatureHandler(request)
         allowedMethods = strjoin(mth, ', ');
         [code, msg] = prodserver.mcp.handler.internal.httpStatus(200);
         response = prodserver.mcp.internal.prepareResponse(code, msg, ...
-            body=struct(), sid=session, ct=prodserver.mcp.internal.Constants.MIMETypeJSON, ...
+            body=struct(), sid=session, ct=prodserver.mcp.internal.r1_7_1.internal.Constants.MIMETypeJSON, ...
             headers={'Allow', char(allowedMethods)});
         return;
     end
@@ -95,6 +101,6 @@ function response = signatureHandler(request)
     end 
 
     response = prodserver.mcp.internal.prepareResponse(code,msg, ...
-        body=body,sid=session,ct=prodserver.mcp.internal.Constants.MIMETypeJSON);
+        body=body,sid=session,ct=prodserver.mcp.internal.r1_7_1.internal.Constants.MIMETypeJSON);
 
 end

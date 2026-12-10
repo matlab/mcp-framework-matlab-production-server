@@ -41,7 +41,7 @@ function [varargout] = call(endpoint, tool, varargin)
         varargout = doCall(endpoint, tool, nargout, varargin{:});
     catch me
         if prodserver.mcp.protocol.isProtocolError(me)
-            prodserver.mcp.client.Adapter.create(endpoint, action="clear");
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
             varargout = doCall(endpoint, tool, nargout, varargin{:});
         else
             rethrow(me);
@@ -52,9 +52,9 @@ end
 function outputs = doCall(endpoint, tool, nout, varargin)
 
     import prodserver.mcp.internal.hasField
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
-    client = prodserver.mcp.client.Adapter.create(endpoint, ...
+    client = prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, ...
         protocol="discover");
     client.connect(require="Tool");
     cleanup = onCleanup(@()client.disconnect()); %#ok<NASGU>

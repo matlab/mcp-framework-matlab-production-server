@@ -80,8 +80,8 @@ classdef (Abstract) tMethodConformance < prodserver.mcp.test.base.MCPCaller
         % Reset any cached adapter and connect a client for this protocol.
         % create(protocol=...) does not connect, so establish the session
         % explicitly (a no-op for the 2026-07-28 protocol).
-            prodserver.mcp.client.Adapter.create(test.Endpoint, action="clear");
-            test.Client = prodserver.mcp.client.Adapter.create( ...
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(test.Endpoint, action="clear");
+            test.Client = prodserver.mcp.internal.r1_7_1.client.Adapter.create( ...
                 test.Endpoint, protocol=test.Protocol);
             % require="Tool" establishes the 2025-06-18 session and matches
             % the archive's advertised primitive; the default require="None"
@@ -187,7 +187,7 @@ classdef (Abstract) tMethodConformance < prodserver.mcp.test.base.MCPCaller
 
             client = test.Client;
 
-            data.jsonrpc = prodserver.mcp.MCPConstants.jrpcVersion;
+            data.jsonrpc = prodserver.mcp.internal.r1_7_1.MCPConstants.jrpcVersion;
             data.method = method;
             data.id = client.nextId();
             if ~isempty(params)
@@ -232,7 +232,7 @@ classdef (Abstract) tMethodConformance < prodserver.mcp.test.base.MCPCaller
         % verifyMethodNotFound Assert the spec response for an unsupported
         %   method: a JSON-RPC error with code -32601 delivered over HTTP
         %   200 (a JSON-RPC error is not an HTTP transport error).
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
 
             ctx = " [" + test.describe(resp) + "]";

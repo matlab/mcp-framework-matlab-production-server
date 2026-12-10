@@ -88,6 +88,37 @@ classdef tSchemaDescriptions < matlab.unittest.TestCase
                 "prodserver:mcp:ArgumentDescriptionMissing");
         end
 
+        function schemaPragmaIsNoDescription(test)
+            % A comment of only a %#schema line publishes no description,
+            % so the strict declared path refuses it, under each encoding,
+            % and says why the comment it has doesn't count.
+            for enc = ["JSON", "Invertible"]
+                test.verifyError(@() prodserver.mcp.internal.mcpDefinition( ...
+                    "schemaOnlyPragma", "schemaOnlyPragma", encoding=enc), ...
+                    "prodserver:mcp:ArgumentDescriptionMissing", enc);
+            end
+            try
+                prodserver.mcp.internal.mcpDefinition("schemaOnlyPragma", ...
+                    "schemaOnlyPragma", encoding="JSON");
+            catch me
+                test.verifySubstring(me.message, "A %#schema line is not a description.");
+            end
+        end
+
+        function blankCommentLinesAreNoDescription(test)
+            % Two blank comment lines join to whitespace, which is no
+            % description either; nor does the refusal mention %#schema.
+            try
+                prodserver.mcp.internal.mcpDefinition("schemaBlankComments", ...
+                    "schemaBlankComments", encoding="JSON");
+                test.verifyFail("schemaBlankComments should not define");
+            catch me
+                test.verifyEqual(string(me.identifier), ...
+                    "prodserver:mcp:ArgumentDescriptionMissing");
+                test.verifyFalse(contains(me.message, "%#schema"), me.message);
+            end
+        end
+
         function generatedDescriptions(test)
             defs = prodserver.mcp.schema("schemaNoComments", ...
                 @() schemaNoComments(3, 1, 2, "u", 4, [1 2]), ...

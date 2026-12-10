@@ -27,7 +27,7 @@ classdef tArchiveCachePerformance < matlab.perftest.TestCase
             import prodserver.mcp.handler.archiveCache
             archiveCache(test.Name, action="set", value=struct("tools", {repmat({struct("name", "x")}, 1, 20)}));
             archiveCache(test.Name);
-            prodserver.mcp.logging.Log.instance();
+            prodserver.mcp.internal.r1_7_1.logging.Log.instance();
             test.addTeardown(@() archiveCache(test.Name, action="clear"));
         end
     end
@@ -64,7 +64,7 @@ classdef tArchiveCachePerformance < matlab.perftest.TestCase
             % path calls it on every request.
             test.startMeasuring();
             for k = 1:test.N
-                prodserver.mcp.logging.Log.instance();
+                prodserver.mcp.internal.r1_7_1.logging.Log.instance();
             end
             test.stopMeasuring();
         end
@@ -83,7 +83,7 @@ classdef tArchiveCachePerformance < matlab.perftest.TestCase
         end
 
         function beginRequestAndSetContextAreFast(test)
-            log = prodserver.mcp.logging.Log(instanceRoot="", archive="a_1");
+            log = prodserver.mcp.internal.r1_7_1.logging.Log(instanceRoot="", archive="a_1");
             jrpc = struct("jsonrpc", "2.0", "id", 7, "method", "tools/call");
             handle = @() [];
             test.startMeasuring();
@@ -97,7 +97,7 @@ classdef tArchiveCachePerformance < matlab.perftest.TestCase
 
     methods (Access = private)
         function timeStartLogContext(test, request, jrpc)
-            log = prodserver.mcp.logging.Log(instanceRoot="", archive="a_1");
+            log = prodserver.mcp.internal.r1_7_1.logging.Log(instanceRoot="", archive="a_1");
             test.startMeasuring();
             for k = 1:test.N
                 prodserver.mcp.internal.startLogContext(log, request, jrpc);

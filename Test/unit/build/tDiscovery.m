@@ -22,11 +22,11 @@ classdef tDiscovery < matlab.unittest.TestCase
         function generatesJSON(test)
         % discoverySignatures creates a valid JSON file.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             archive = "testArchive";
             filePath = prodserver.mcp.internal.discoverySignatures( ...
-                test.tempFolder, archive);
+                test.tempFolder, archive, "dev-0123456789abcdef");
 
             test.verifyEqual(exist(filePath,"file"), 2, ...
                 "Discovery signatures file not created");
@@ -53,7 +53,7 @@ classdef tDiscovery < matlab.unittest.TestCase
 
             archive = "sigTest";
             filePath = prodserver.mcp.internal.discoverySignatures( ...
-                test.tempFolder, archive);
+                test.tempFolder, archive, "dev-0123456789abcdef");
 
             raw = string(fileread(filePath));
 
@@ -95,6 +95,20 @@ classdef tDiscovery < matlab.unittest.TestCase
                 archive + "_functionSignatures.json");
             test.verifyEqual(exist(sigFile,"file"), 0, ...
                 "Signatures file should not exist when discovery=false");
+        end
+
+        function theHelpNamesTheFrameworkIdentity(test)
+        % deploy reads the build from discovery (frameworkIdentityHelp), and
+        % the MCP revisions still end the text, as discovery.md says.
+            filePath = prodserver.mcp.internal.discoverySignatures( ...
+                test.tempFolder, "buildTest", "dev-0123456789abcdef");
+            raw = string(fileread(filePath));
+            purpose = regexp(raw, """purpose"":\s*""([^""]*MCP-Versions[^""]*)""", "tokens", "once");
+            test.assertNotEmpty(purpose, raw);
+            test.verifyEqual(prodserver.mcp.internal.frameworkIdentityHelp(Help=purpose(1)), ...
+                "dev-0123456789abcdef");
+            test.verifyFalse(contains(extractAfter(purpose(1), "MCP-Versions: "), ...
+                "Framework-Identity"), "The revisions come last");
         end
 
     end

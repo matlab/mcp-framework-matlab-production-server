@@ -8,9 +8,9 @@ function desc = encodingDescription(desc, encoding)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
-    if encoding == prodserver.mcp.WireEncoding.Invertible
+    if encoding == prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible
         if ~contains(desc, MCPConstants.WireEncodingResourceURI)
             desc = desc + " " + MCPConstants.WireEncodingRequiredMsg;
         end

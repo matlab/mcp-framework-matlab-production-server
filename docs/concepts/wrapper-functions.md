@@ -112,6 +112,20 @@ ctf = prodserver.mcp.build("plotTrajectories", ...
 
 The framework uses your wrapper as the tool entry point and generates the tool description from its argument blocks and comments.
 
+### Framework Class Names in Your Wrapper
+
+From release 1.7.1, the framework's classes carry the release in their names, so that archives built with different releases can share a server's workers. `prodserver.mcp.io.uri.File`, for example, is a class in a namespace that names the release. Write the names this page shows. `build` copies your wrapper into its output folder, and in the copy it rewrites each framework class name to the name it has in your release. It prints each change, and it never changes your own file.
+
+`build` warns about a name it can't rewrite:
+
+- `prodserver:mcp:UnknownFrameworkName`: a name under `prodserver.mcp` that isn't a class, function or namespace in your release. A wrapper that runs that line fails.
+- `prodserver:mcp:FrameworkNameNotRewritten`: a class name split across lines with `...`, or built from pieces of text. Write the name whole.
+
+Two limits follow from rewriting only `build`'s copy:
+
+- **Calling the wrapper in MATLAB.** On your desktop, your file still has the plain names, which don't exist in a release that renames its classes. Test the tool through the deployed archive (`prodserver.mcp.call`), not by calling the wrapper.
+- **Functions your wrapper calls.** `build` rewrites only the files it copies: the wrapper, or the tool function when that's its own entry point. A helper function that names a framework class itself isn't rewritten, and fails in the archive. Use the framework's classes in the wrapper, and pass the helper the values.
+
 ## Marshaling Utilities
 
 The `prodserver.mcp.io` namespace provides utilities for reading and writing data at URLs.

@@ -52,7 +52,7 @@ classdef tToolsCallErrors < prodserver.mcp.test.base.MCPHandlerBase
             test.toolNames = test.fcnNames;
 
             defineTools(test,test.fcnNames,test.toolNames, ...
-                encoding=prodserver.mcp.WireEncoding.JSON);
+                encoding=prodserver.mcp.internal.r1_7_1.WireEncoding.JSON);
         end
     end
 
@@ -62,7 +62,7 @@ classdef tToolsCallErrors < prodserver.mcp.test.base.MCPHandlerBase
         % POST a tools/call whose params are given as a MATLAB struct, so a
         % test can omit 'name' or 'arguments' entirely -- which createRequest
         % cannot express.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             req = test.request;
             req.Headers = [req.Headers; {MCPConstants.ContentType, ...
@@ -136,7 +136,7 @@ classdef tToolsCallErrors < prodserver.mcp.test.base.MCPHandlerBase
         % verifyProtocolError, and deliberately not a relaxation of it --
         % the status and the code both differ, so a single assertion that
         % accepted either would stop testing the thing these tests are for.
-            C = prodserver.mcp.protocol.v20260728.Constants;
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
             [response, decoded] = test.post(params);
             test.verifyEqual(response.HttpCode, 400, ...
                 context + ": a missing required header is a 400");
@@ -454,7 +454,7 @@ classdef tToolsCallErrors < prodserver.mcp.test.base.MCPHandlerBase
             for k = 1:size(cases,1)
                 jrpc.params.arguments = cases{k,1};
                 result = prodserver.mcp.handler.tools.call(jrpc, ...
-                    prodserver.mcp.protocol.RequestContext(test.protocol));
+                    prodserver.mcp.internal.r1_7_1.protocol.RequestContext(test.protocol));
                 test.assertTrue(isfield(result.result,'isError') && ...
                     logical(result.result.isError), cases{k,3});
                 msg = string(result.result.content{1}.text);

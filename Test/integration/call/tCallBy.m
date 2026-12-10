@@ -19,7 +19,7 @@ classdef tCallBy < prodserver.mcp.test.base.MCPCaller & ...
 
         function byValue(test)
         % Test x-call-by: value
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
 
             % Requires parameter-focused test tools
@@ -42,8 +42,8 @@ classdef tCallBy < prodserver.mcp.test.base.MCPCaller & ...
             endpoint = prodserver.mcp.deploy(ctf,test.host,test.port);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 % Call it.
                 actual = prodserver.mcp.call(endpoint,fcn,data.circlesA,...
@@ -55,7 +55,7 @@ classdef tCallBy < prodserver.mcp.test.base.MCPCaller & ...
 
         function byReference(test)
             % Test x-call-by: value
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
 
             % Requires parameter-focused test tools
@@ -78,8 +78,8 @@ classdef tCallBy < prodserver.mcp.test.base.MCPCaller & ...
             endpoint = prodserver.mcp.deploy(ctf,test.host,test.port);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 % Externalized data for the first argument.
                 urlFolder = string(test.tempFolder);

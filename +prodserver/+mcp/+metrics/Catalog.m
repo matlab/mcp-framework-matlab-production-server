@@ -352,7 +352,7 @@ classdef Catalog < matlab.mixin.CustomDisplay
             mcp = scope(mc, prodserver.mcp.metrics.Scope.MCP);
             counts = sprintf("    %d instance (matlabprodserver_*)    " + ...
                 "%d MCP framework (%s*)", numel(instance), numel(mcp), ...
-                prodserver.mcp.MCPConstants.MCPMetricPrefix);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.MCPMetricPrefix);
             txt = "  " + className + " of " + n + " metrics from " + from + ...
                 ":" + newline + newline + counts + newline + ...
                 "    " + toolSummary(mc) + newline + newline + hint;
@@ -361,7 +361,7 @@ classdef Catalog < matlab.mixin.CustomDisplay
         function txt = toolSummary(mc)
         %toolSummary The tools called, with how often: MCP_<tool>_Call
         %   summed over the archives that report it. The first few, by name.
-            C = prodserver.mcp.MCPConstants;
+            C = prodserver.mcp.internal.r1_7_1.MCPConstants;
             calls = scope(mc, prodserver.mcp.metrics.Scope.Tool);
             % Only the calls: not the rejections, refusals or per-revision
             % counts, which the Tool kind includes too.
@@ -391,7 +391,7 @@ function tf = isKind(metrics, s)
 %isKind True for each of METRICS that is of kind S, read from its name.
 %   Server needs the archive too: MCP_foo_bar_Request is foo_bar's, not
 %   foo's, whatever a name pattern would say.
-    C = prodserver.mcp.MCPConstants;
+    C = prodserver.mcp.internal.r1_7_1.MCPConstants;
     names = [metrics.name];
     instance = startsWith(names, "matlabprodserver_");
     framework = names == C.MCPRequestMetric;

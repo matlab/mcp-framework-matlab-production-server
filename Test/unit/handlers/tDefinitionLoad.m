@@ -19,7 +19,7 @@ classdef tDefinitionLoad < prodserver.mcp.test.base.MCPHandlerBase
         function prepareTools(test)
             test.applyFixture(prodserver.mcp.test.mixin.RequireToyTools());
             defineTools(test, test.Tool, test.Tool, ...
-                encoding=prodserver.mcp.WireEncoding.JSON);
+                encoding=prodserver.mcp.internal.r1_7_1.WireEncoding.JSON);
             test.goodBytes = readBytes(test.definitionFile);
         end
     end
@@ -57,7 +57,7 @@ classdef tDefinitionLoad < prodserver.mcp.test.base.MCPHandlerBase
             test.verifyEqual(string(err.identifier), ...
                 "prodserver:mcp:NeedMultiMCOSMode");
             test.verifyTrue(contains(err.message, ...
-                prodserver.mcp.internal.Constants.MultiMCOSEnvVar), err.message);
+                prodserver.mcp.internal.r1_7_1.internal.Constants.MultiMCOSEnvVar), err.message);
             test.assertNotEmpty(err.cause);
             test.verifyEqual(string(err.cause{1}.identifier), ...
                 "MATLAB:class:InvalidEnum");
@@ -72,7 +72,7 @@ classdef tDefinitionLoad < prodserver.mcp.test.base.MCPHandlerBase
             writeBytes(test.definitionFile, test.goodBytes);
             svc = prodserver.mcp.handler.toolServices;
             test.verifyTrue(isfield(svc, ...
-                prodserver.mcp.MCPConstants.DefinitionVariable));
+                prodserver.mcp.internal.r1_7_1.MCPConstants.DefinitionVariable));
         end
 
         function loadFailureIs500(test)
@@ -112,7 +112,7 @@ classdef tDefinitionLoad < prodserver.mcp.test.base.MCPHandlerBase
             src = [
                 "function varargout = load(varargin)"
                 "    if nargin > 0 && endsWith(string(varargin{1}), """ + ...
-                    prodserver.mcp.MCPConstants.DefinitionFile + """)"
+                    prodserver.mcp.internal.r1_7_1.MCPConstants.DefinitionFile + """)"
                 "        error(""" + identifier + """, ""synthetic class clash"");"
                 "    end"
                 "    [varargout{1:nargout}] = builtin(""load"", varargin{:});"

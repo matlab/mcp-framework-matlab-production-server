@@ -5,7 +5,7 @@ classdef tRenameTool < prodserver.mcp.test.base.MCPHandlerBase
 % Copyright 2026 The MathWorks, Inc.
 
     properties (ClassSetupParameter)
-        encoding = { prodserver.mcp.WireEncoding.JSON };
+        encoding = { prodserver.mcp.internal.r1_7_1.WireEncoding.JSON };
     end
 
     methods (TestClassSetup)
@@ -31,7 +31,7 @@ classdef tRenameTool < prodserver.mcp.test.base.MCPHandlerBase
                 test.toolNames, test.fcnNames, ...
                 definition=definition, encoding=encoding);
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             test.definitionFile = fullfile(test.tempFolder, ...
                 MCPConstants.DefinitionFile);
             d.(MCPConstants.DefinitionVariable) = def;
@@ -47,7 +47,7 @@ classdef tRenameTool < prodserver.mcp.test.base.MCPHandlerBase
     methods (Test)
 
         function tToolListShowsCustomName(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             req = test.request;
             req.Headers = [req.Headers; {MCPConstants.ContentType, ...
@@ -77,7 +77,7 @@ classdef tRenameTool < prodserver.mcp.test.base.MCPHandlerBase
         end
 
         function tToolCallByCustomName(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             reqT = test.createRequest("myCustomTool", test.server, ...
                 "n", 3, "type", "Eisenstein");
@@ -91,7 +91,7 @@ classdef tRenameTool < prodserver.mcp.test.base.MCPHandlerBase
         end
 
         function tSignatureKeyMatchesCustomName(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             def = load(test.definitionFile);
             def = def.(MCPConstants.DefinitionVariable);

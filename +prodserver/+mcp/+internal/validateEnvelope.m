@@ -20,10 +20,10 @@ function validateEnvelope(jrpc)
             "Request is missing the required 'jsonrpc' member.");
     end
     if ~(ischar(jrpc.jsonrpc) || isstring(jrpc.jsonrpc)) || ...
-            ~strcmp(string(jrpc.jsonrpc), prodserver.mcp.MCPConstants.jrpcVersion)
+            ~strcmp(string(jrpc.jsonrpc), prodserver.mcp.internal.r1_7_1.MCPConstants.jrpcVersion)
         error("prodserver:mcp:InvalidRequest", ...
             "Unsupported JSON-RPC version; 'jsonrpc' must be the string ""%s"".", ...
-            prodserver.mcp.MCPConstants.jrpcVersion);
+            prodserver.mcp.internal.r1_7_1.MCPConstants.jrpcVersion);
     end
 
     if ~isfield(jrpc, "method") || isempty(jrpc.method)

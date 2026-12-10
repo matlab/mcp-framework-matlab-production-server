@@ -11,7 +11,7 @@ classdef ExternalData < handle
 
     methods
         function edm = ExternalData
-            edm.marshaller = prodserver.mcp.io.MarshallURI();
+            edm.marshaller = prodserver.mcp.internal.r1_7_1.io.MarshallURI();
         end
 
         function [url,pth] = source(mix,name,prefix,opts)

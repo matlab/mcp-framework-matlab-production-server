@@ -1,0 +1,26 @@
+# A mock MATLAB Production Server for tDeployGuard with discovery turned
+# off: /api/discovery isn't served, so deploy can't read the other
+# archives' framework identities, warns that it skipped its check, and deploys.
+routes:
+  - path: /api/health
+    methods:
+      - GET
+    request:
+      - body: ""
+        response:
+          status: 200
+          body: {"status": "ok"}
+  - path: /api/archives
+    methods:
+      - GET
+      - POST
+      - PUT
+    request:
+      - body: ""
+        response:
+          status: 200
+          body: {"action": "list", "result": false, "archive": "none"}
+      - anybody: true
+        response:
+          status: 200
+          body: {"action": "upload", "result": true}

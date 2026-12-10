@@ -22,8 +22,8 @@ classdef tValidateHeaders < matlab.unittest.TestCase
 
     methods (TestMethodSetup)
         function loadConstants(test)
-            test.C = prodserver.mcp.protocol.v20260728.Constants;
-            test.MetaField = prodserver.mcp.MCPConstants.MetaField;
+            test.C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
+            test.MetaField = prodserver.mcp.internal.r1_7_1.MCPConstants.MetaField;
             test.version = test.C.Version;
         end
     end
@@ -33,7 +33,7 @@ classdef tValidateHeaders < matlab.unittest.TestCase
         function request = fullSet(test, method, name)
         % Every header this revision requires, correct for METHOD.
             rows = {
-                prodserver.mcp.MCPConstants.ProtocolVersion, char(test.version)
+                prodserver.mcp.internal.r1_7_1.MCPConstants.ProtocolVersion, char(test.version)
                 test.C.McpMethod, char(method)
                 };
             if nargin >= 3
@@ -134,7 +134,7 @@ classdef tValidateHeaders < matlab.unittest.TestCase
         function tMissingMcpMethodThrows(test)
             jrpc = struct('method', 'tools/list', 'params', struct());
             request = struct('Headers', ...
-                {{prodserver.mcp.MCPConstants.ProtocolVersion, ...
+                {{prodserver.mcp.internal.r1_7_1.MCPConstants.ProtocolVersion, ...
                   char(test.version)}});
             test.verifyMismatch(request, jrpc, ...
                 "Mcp-Method absent, every other header correct");
@@ -156,7 +156,7 @@ classdef tValidateHeaders < matlab.unittest.TestCase
         % version entirely.
             jrpc = struct('method', 'tools/list', 'params', struct());
             request = struct('Headers', ...
-                {{prodserver.mcp.MCPConstants.ProtocolVersion, '9999-01-01'; ...
+                {{prodserver.mcp.internal.r1_7_1.MCPConstants.ProtocolVersion, '9999-01-01'; ...
                   test.C.McpMethod, 'tools/list'}});
             test.verifyMismatch(request, jrpc, ...
                 "version header contradicts _meta");
@@ -167,7 +167,7 @@ classdef tValidateHeaders < matlab.unittest.TestCase
         % only the method disagreement can be what rejects this.
             jrpc = struct('method', 'tools/list', 'params', struct());
             request = struct('Headers', ...
-                {{prodserver.mcp.MCPConstants.ProtocolVersion, ...
+                {{prodserver.mcp.internal.r1_7_1.MCPConstants.ProtocolVersion, ...
                   char(test.version); ...
                   test.C.McpMethod, 'resources/list'}});
             test.verifyMismatch(request, jrpc, ...

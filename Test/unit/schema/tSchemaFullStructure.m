@@ -80,7 +80,7 @@ classdef tSchemaFullStructure < matlab.unittest.TestCase
     methods(Access = private)
 
         function verifyFull(test, name, exercise, encoding)
-            enc = prodserver.mcp.WireEncoding(encoding);
+            enc = prodserver.mcp.internal.r1_7_1.WireEncoding(encoding);
             observed = prodserver.mcp.schema(name, exercise, encoding=enc);
             expected = prodserver.mcp.internal.mcpDefinition(name, name, ...
                 encoding=enc);

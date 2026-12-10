@@ -7,14 +7,14 @@ classdef tSessionToken < matlab.unittest.TestCase
     properties (Constant)
         UI = "io.modelcontextprotocol/ui"
         AppMime = "text/html;profile=mcp-app"
-        MaxLength = prodserver.mcp.protocol.v20250618.Constants.SessionTokenMaxLength
+        MaxLength = prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.SessionTokenMaxLength
     end
 
     methods (Test)
 
         function tRoundTrip(test)
         % A client's full declaration survives the round trip.
-            import prodserver.mcp.protocol.v20250618.*
+            import prodserver.mcp.protocol.v20250618.* prodserver.mcp.internal.r1_7_1.protocol.v20250618.*
             declared = jsondecode(['{"roots":{"listChanged":true},' ...
                 '"extensions":{"io.modelcontextprotocol/ui":' ...
                 '{"mimeTypes":["text/html;profile=mcp-app"]}}}']);
@@ -28,7 +28,7 @@ classdef tSessionToken < matlab.unittest.TestCase
         end
 
         function tEmptyDeclaration(test)
-            import prodserver.mcp.protocol.v20250618.*
+            import prodserver.mcp.protocol.v20250618.* prodserver.mcp.internal.r1_7_1.protocol.v20250618.*
             [~, caps, ok] = decodeSession(encodeSession(struct()));
             test.verifyTrue(ok);
             test.verifyFalse(supports(caps, test.UI));
@@ -38,7 +38,7 @@ classdef tSessionToken < matlab.unittest.TestCase
 
         function tFormat(test)
         % v1., then only URL-safe Base64: visible ASCII, safe in a header.
-            import prodserver.mcp.protocol.v20250618.*
+            import prodserver.mcp.protocol.v20250618.* prodserver.mcp.internal.r1_7_1.protocol.v20250618.*
             token = encodeSession(jsondecode( ...
                 '{"extensions":{"io.modelcontextprotocol/ui":{}}}'));
             test.verifyTrue(startsWith(token, "v1."));
@@ -48,7 +48,7 @@ classdef tSessionToken < matlab.unittest.TestCase
 
         function tUniqueSessions(test)
         % The same declaration gives different sessions.
-            import prodserver.mcp.protocol.v20250618.*
+            import prodserver.mcp.protocol.v20250618.* prodserver.mcp.internal.r1_7_1.protocol.v20250618.*
             [sid1, ~, ~] = decodeSession(encodeSession(struct()));
             [sid2, ~, ~] = decodeSession(encodeSession(struct()));
             test.verifyNotEqual(sid1, sid2);
@@ -57,7 +57,7 @@ classdef tSessionToken < matlab.unittest.TestCase
         function tReducedToNames(test)
         % A declaration too big for the budget keeps the names of what was
         % declared, without the settings.
-            import prodserver.mcp.protocol.v20250618.*
+            import prodserver.mcp.protocol.v20250618.* prodserver.mcp.internal.r1_7_1.protocol.v20250618.*
             declared = jsondecode(['{"experimental":{"big":"' ...
                 repmat('x', 1, 2000) '"},' ...
                 '"extensions":{"io.modelcontextprotocol/ui":' ...
@@ -75,7 +75,7 @@ classdef tSessionToken < matlab.unittest.TestCase
         function tReducedToFrameworkExtensions(test)
         % If even the names don't fit, only the extensions the framework
         % uses are kept.
-            import prodserver.mcp.protocol.v20250618.*
+            import prodserver.mcp.protocol.v20250618.* prodserver.mcp.internal.r1_7_1.protocol.v20250618.*
             ext.(matlab.lang.makeValidName(test.UI)) = struct();
             for n = 1:60
                 ext.("org_example_vendor_extension_number_" + n) = struct();
@@ -91,7 +91,7 @@ classdef tSessionToken < matlab.unittest.TestCase
         function tUnreadable(test)
         % Anything encodeSession didn't issue is unreadable, and never an
         % error.
-            import prodserver.mcp.protocol.v20250618.*
+            import prodserver.mcp.protocol.v20250618.* prodserver.mcp.internal.r1_7_1.protocol.v20250618.*
             b64 = @(s) string(prodserver.mcp.internal.base64encode( ...
                 unicode2native(s, "UTF-8"), URLSafe=true));
             cases = { ...
@@ -122,7 +122,7 @@ classdef tSessionToken < matlab.unittest.TestCase
         function tTooLongThoughReadable(test)
         % A well-formed token longer than the limit is unreadable: the
         % length alone refuses it. The same payload, shorter, is read.
-            import prodserver.mcp.protocol.v20250618.*
+            import prodserver.mcp.protocol.v20250618.* prodserver.mcp.internal.r1_7_1.protocol.v20250618.*
             b64 = @(s) string(prodserver.mcp.internal.base64encode( ...
                 unicode2native(s, "UTF-8"), URLSafe=true));
             token = @(pad) "v1." + b64(['{"sid":"a","caps":{"experimental":' ...
@@ -140,7 +140,7 @@ classdef tSessionToken < matlab.unittest.TestCase
         function tMalformedDeclaration(test)
         % A declaration that isn't an object is encoded as declaring
         % nothing.
-            import prodserver.mcp.protocol.v20250618.*
+            import prodserver.mcp.protocol.v20250618.* prodserver.mcp.internal.r1_7_1.protocol.v20250618.*
             [~, caps, ok] = decodeSession(encodeSession("not a struct"));
             test.verifyTrue(ok);
             test.verifyFalse(supports(caps, test.UI));

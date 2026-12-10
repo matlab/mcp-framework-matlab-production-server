@@ -23,11 +23,11 @@ function schema = wrapInvertible(schema, tag)
             fileparts(mfilename("fullpath")), "wireEncodingArgTemplate.json")));
         % The constant is the one annotation; the file's copy only holds
         % its place.
-        template.annotation = prodserver.mcp.MCPConstants.InvertibleAnnotation;
+        template.annotation = prodserver.mcp.internal.r1_7_1.MCPConstants.InvertibleAnnotation;
     end
 
     wrapper = template;
-    for f = ["schema", "description", prodserver.mcp.jsonrpc.SchemaCallBy.fieldName]
+    for f = ["schema", "description", prodserver.mcp.internal.r1_7_1.jsonrpc.SchemaCallBy.fieldName]
         if isfield(schema, f)
             wrapper.(f) = schema.(f);
             schema = rmfield(schema, f);

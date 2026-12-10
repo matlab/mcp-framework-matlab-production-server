@@ -9,5 +9,5 @@ function tf = isDateTimeSchema(schema)
 % Copyright 2026 The MathWorks, Inc.
 
     tf = isstruct(schema) && isscalar(schema) && isfield(schema, 'format') && ...
-        isequal(string(schema.format), prodserver.mcp.MCPConstants.DateTimeFormat);
+        isequal(string(schema.format), prodserver.mcp.internal.r1_7_1.MCPConstants.DateTimeFormat);
 end

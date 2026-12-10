@@ -8,7 +8,7 @@ function pv = headerVersion(request)
 
     pv = "";
     value = prodserver.mcp.internal.requestHeader(request, ...
-        prodserver.mcp.MCPConstants.ProtocolVersion);
+        prodserver.mcp.internal.r1_7_1.MCPConstants.ProtocolVersion);
     if ~isempty(value)
         pv = strtrim(string(value));
     end

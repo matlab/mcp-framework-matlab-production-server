@@ -6,7 +6,7 @@ function json = restoreJSONFields(json)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    C = prodserver.mcp.protocol.v20260728.Constants;
+    C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
     pairs = {
         C.MetaProtocolVersion_Field, C.MetaProtocolVersion_JSON
         C.MetaCapabilities_Field,    C.MetaCapabilities_JSON

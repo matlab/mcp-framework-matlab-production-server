@@ -11,7 +11,7 @@ function terminate(endpoint, session, opts)
         opts.timeout double { mustBePositive } = 10
     end
 
-    import prodserver.mcp.protocol.v20250618.Constants
+    import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
 
     headers = [
         matlab.net.http.HeaderField(Constants.SessionId, char(session))

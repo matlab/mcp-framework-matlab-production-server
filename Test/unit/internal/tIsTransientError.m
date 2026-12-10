@@ -51,7 +51,7 @@ classdef tIsTransientError < matlab.unittest.TestCase
                 test.verifyFalse(isTransientError(test.http(code)), ...
                     string(code));
             end
-            for code = prodserver.mcp.internal.Constants.RetryableStatus
+            for code = prodserver.mcp.internal.r1_7_1.internal.Constants.RetryableStatus
                 test.verifyTrue(isTransientError(test.http(code)), ...
                     string(code));
             end

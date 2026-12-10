@@ -37,7 +37,7 @@ function s = withoutSpecialFloats(s)
     alts = prodserver.mcp.jsonrpc.schemaAlternatives(s);
     if numel(alts) == 2 && isfield(alts{2}, 'enum') && ...
             ~isempty(alts{2}.enum) && all(ismember(string(alts{2}.enum(:)), ...
-            prodserver.mcp.MCPConstants.SpecialFloatText))
+            prodserver.mcp.internal.r1_7_1.MCPConstants.SpecialFloatText))
         s = alts{1};
     end
 end

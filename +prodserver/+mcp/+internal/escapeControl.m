@@ -10,7 +10,7 @@ function t = escapeControl(t)
 %   bidirectional controls, U+202A to U+202E and U+2066 to U+2069, as
 %   \uXXXX. echo and the logger share it. T is a string scalar.
 %
-%   See also prodserver.mcp.protocol.echo, prodserver.mcp.logging.Log
+%   See also prodserver.mcp.protocol.echo, prodserver.mcp.internal.r1_7_1.logging.Log
 
 % Copyright 2026 The MathWorks, Inc.
 

@@ -28,7 +28,7 @@ Pass optional arguments with *argument=value* syntax following required inputs. 
 | archive | string | Base name of deployable archive. Only letters (A-Z, a-z), digits and `_`, and not `Framework`, which the framework's own request metric uses (`MCP_Framework_Request`): anything else is an `InvalidArchiveName` error. | Base name of the first `fcn`. | "primeMCP" |
 | definition | string or struct | Complete and correct MCP tool definition: the path to a JSON file, or a structure with both `tools` and `signatures` fields. JSON text is not accepted. | `string.empty` (generate one) | "primeMCP.json" |
 | discovery | logical | Include discovery metadata in the archive for the MPS [/api/discovery](https://www.mathworks.com/help/mps/restfuljson/restful-api-for-discovery-and-diagnostics.html) endpoint: help and types for the MCP entry point, with the MCP revisions the server speaks. From R2027a, MPS lists every archive in discovery, and `false` leaves out only this metadata. See [Discovery](../concepts/discovery.md). | true | false |
-| encoding | WireEncoding | [Wire encoding](../concepts/wire-encoding.md) of tool arguments and results: `"JSON"` or `"Invertible"`. A scalar applies to every tool; a vector gives one encoding per function in `fcn`, or `build` raises `prodserver:mcp:SizeMismatch`. | "JSON" | "Invertible" |
+| encoding | string | [Wire encoding](../concepts/wire-encoding.md) of tool arguments and results: `"JSON"` or `"Invertible"`. A scalar applies to every tool; a vector gives one encoding per function in `fcn`, or `build` raises `prodserver:mcp:SizeMismatch`. | "JSON" | "Invertible" |
 | example | function_handle, string, or cell | Exercise functions for schema generation. Calls [`schema()`](./schema.md) internally to generate definitions. Incompatible with `definition`. | [] | @() myFunc(1,"test") |
 | files | string vector | Full path(s) to one or more files to add to the deployable archive. Every tool in the archive can read them. | `string.empty` | "/sandbox/data/weather/anomaly.mat" |
 | folder | string | Full or relative path to folder in which to write the deployable archive. Created if it doesn't exist. | "./deploy" | "/sandbox/work/mcp/archives" |
@@ -36,15 +36,25 @@ Pass optional arguments with *argument=value* syntax following required inputs. 
 | maxLiteralSize | double | Largest number of elements an argument can have and still be passed by value. A generated wrapper passes larger arguments by reference, through file URLs. Applies to the sizes declared in argument blocks. | 64 | 1000 |
 | resource | struct | [MCP Resources](../guides/resources.md) to include on the server. Structure(s) with at least `uri` and `contents` fields. | [] | See [Resources](../guides/resources.md) |
 | retry | integer | Not used. The upload uses the defaults of [`deploy`](./deploy.md). | 2 | 0 |
-| routes | enumeration | Where the routes file goes: embedded in the archive (`"Archive"`), as instance-global routes (`"Instance"`), or for a MATLAB-hosted test server (`"DevAndTest"`). | "Archive" | "Instance" |
+| routes | string | Where the routes file goes: embedded in the archive (`"Archive"`), as instance-global routes (`"Instance"`), or for a MATLAB-hosted test server (`"DevAndTest"`). | "Archive" | "Instance" |
 | server | string | Network address of active MATLAB Production Server. If given, `build` uploads the archive with [`deploy`](./deploy.md). | `string.empty` (don't upload) | "http<!-- -->://localhost:9910" |
-| stop | BuildStage | Last build stage to run: `"Wrapper"`, `"Definition"`, `"Routes"`, `"Archive"` or `"Deploy"`. Outputs of later stages are `""`. Useful for inspecting generated wrappers and definitions without compiling. | "Deploy" | "Definition" |
+| stop | string | Last build stage to run: `"Wrapper"`, `"Definition"`, `"Routes"`, `"Archive"` or `"Deploy"`. Outputs of later stages are `""`. Useful for inspecting generated wrappers and definitions without compiling. | "Deploy" | "Definition" |
 | timeout | integer | Not used. The upload uses the defaults of [`deploy`](./deploy.md). | 30 | 17 |
 | tool | string | Name by which the tool is known on the server. One per function in `fcn`. `uri2json` and `read_mcp_resource` are the framework's own tools: either name, for a tool or for a function in `fcn`, is a `ReservedToolName` error. Rename a function with one of these names: `tool` can't rename it, because `build` would find the framework's function in its place. | Base name of `fcn`. | "primeMCP" |
 | typemap | struct | MATLAB type names (field names) mapped to JSON type names (values), applied to every generated description. Has no effect on a supplied `definition`. | [] | struct('uint64','integer') |
 | wrapper | string | [Data marshaling wrapper](../concepts/wrapper-functions.md) for each function in `fcn`: the path to a wrapper file, `"Auto"` to generate one only when needed, `"None"` to skip, or `""` to always generate one. Give one entry per function, or one keyword for all of them. With `example`, only `"Auto"` or `"None"` is allowed, and no wrapper is built. | "Auto" | "primeMCP.m" |
 
 `example` and `definition` are mutually exclusive. If `example` is provided, `build()` generates definitions by observing function calls via [`prodserver.mcp.schema`](./schema.md). See [Schemas](../concepts/schemas.md) for background on schema generation approaches.
+
+Give `encoding`, `routes` and `stop` as text. Their enumeration classes' names include the release from 1.7.1 on, so code that names a member, such as `prodserver.mcp.WireEncoding.Invertible`, fails.
+
+### One Copy of the Framework
+
+`build` packages the framework's classes from the MATLAB path into the archive. If MATLAB can see two copies of them, an archive could mix the two, and fail in ways that depend on which class came from which copy. So `build` stops first, with `prodserver:mcp:MixedFrameworkCopies`, naming each copy and its folder. That happens with:
+- two releases from 1.7.1 on, such as two installed toolboxes;
+- a release from 1.7.1 on and a copy whose classes have their plain names, such as a clone of an earlier release.
+
+Remove all but one of them from the MATLAB path, and build again. To see what's on the path, run `which -all prodserver.mcp.build`.
 
 # Examples
 

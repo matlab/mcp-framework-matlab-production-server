@@ -25,7 +25,7 @@ classdef tLogWiring < prodserver.mcp.test.base.MCPHandlerBase
             test.fcnNames = "toyLogProbe";
             test.toolNames = test.fcnNames;
             defineTools(test, test.fcnNames, test.toolNames, ...
-                encoding=prodserver.mcp.WireEncoding.Invertible);
+                encoding=prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible);
         end
     end
 
@@ -82,7 +82,7 @@ classdef tLogWiring < prodserver.mcp.test.base.MCPHandlerBase
         end
 
         function aDeleteWithATraceLeavesNoContextBehind(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             req = test.request;
             req.Method = "DELETE";
             req.Path = "/toyLogProbe/mcp";
@@ -138,7 +138,7 @@ classdef tLogWiring < prodserver.mcp.test.base.MCPHandlerBase
             message = struct("jsonrpc", "2.0", "id", id, "method", "tools/call", ...
                 "params", struct("name", "toyLogProbe", "arguments", struct("x", 1)));
             if ~ismissing(opts.meta)
-                message.params.(prodserver.mcp.MCPConstants.MetaField) = ...
+                message.params.(prodserver.mcp.internal.r1_7_1.MCPConstants.MetaField) = ...
                     struct("traceparent", opts.meta);
             end
             headers = cell(0, 2);
@@ -161,10 +161,10 @@ classdef tLogWiring < prodserver.mcp.test.base.MCPHandlerBase
                 message
                 extraHeaders cell = cell(0, 2)
             end
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             req = test.request;
             req.Headers = [req.Headers; {MCPConstants.ContentType, ...
-                char(prodserver.mcp.internal.Constants.MIMETypeJSON)}; extraHeaders];
+                char(prodserver.mcp.internal.r1_7_1.internal.Constants.MIMETypeJSON)}; extraHeaders];
             body = message;
             if ~ischar(body) && ~isstring(body)
                 body = jsonencode(message);
@@ -179,7 +179,7 @@ classdef tLogWiring < prodserver.mcp.test.base.MCPHandlerBase
 
         function lineAfter(~)
             % A line written now carries whatever context the last request left.
-            prodserver.mcp.logging.Log.instance().log("Information", ...
+            prodserver.mcp.internal.r1_7_1.logging.Log.instance().log("Information", ...
                 "prodserver:mcp:TracingEnabled", "after");
         end
     end

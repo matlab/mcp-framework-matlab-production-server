@@ -11,9 +11,9 @@ function caps = capabilities()
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
-    caps = prodserver.mcp.handler.ProtocolDispatcher.instance().capabilities();
+    caps = prodserver.mcp.internal.r1_7_1.handler.ProtocolDispatcher.instance().capabilities();
     fn = fieldnames(caps);
     for i = 1:numel(fn)
         caps.(fn{i}).listChanged = false;

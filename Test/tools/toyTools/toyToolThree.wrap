@@ -54,7 +54,7 @@ function [two] = toyToolThreeMCP(threeURL,twoURL,oneURL,out)
         % You must decode data as described by this MCP resource: mcp://protocol/tools/wire-format/parameters/encoding_rules
         two (1,1) struct
     end
-    !marshalVar = prodserver.mcp.io.MarshallURI();
+    !marshalVar = prodserver.mcp.internal.r1_7_1.io.MarshallURI();
     % deserialize always returns a cell array.
     three = deserialize(!marshalVar,threeURL);
     three = three{1};

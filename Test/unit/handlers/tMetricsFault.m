@@ -27,7 +27,7 @@ classdef tMetricsFault < prodserver.mcp.test.base.MCPHandlerBase
             test.fcnNames = "toyScalarTwo";
             test.toolNames = test.fcnNames;
             defineTools(test, test.fcnNames, test.toolNames, ...
-                encoding=prodserver.mcp.WireEncoding.JSON);
+                encoding=prodserver.mcp.internal.r1_7_1.WireEncoding.JSON);
         end
 
         function writeFailingStandIn(test)
@@ -51,8 +51,8 @@ classdef tMetricsFault < prodserver.mcp.test.base.MCPHandlerBase
             test.applyFixture(PathFixture(test.FaultFolder));
             % A fresh Log for each test: the warnings are throttled per
             % metric, and the throttle lives in the Log.
-            prodserver.mcp.logging.Log.instance(action="clear");
-            test.addTeardown(@() prodserver.mcp.logging.Log.instance(action="clear"));
+            prodserver.mcp.internal.r1_7_1.logging.Log.instance(action="clear");
+            test.addTeardown(@() prodserver.mcp.internal.r1_7_1.logging.Log.instance(action="clear"));
             test.Captured = test.applyFixture(prodserver.mcp.test.mixin.LogCapture());
         end
     end
@@ -60,7 +60,7 @@ classdef tMetricsFault < prodserver.mcp.test.base.MCPHandlerBase
     methods
 
         function decoded = post(test, method, params)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             req = test.request;
             req.Headers = [req.Headers; {MCPConstants.ContentType, ...
                 'application/json'}];

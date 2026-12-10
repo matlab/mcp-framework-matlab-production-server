@@ -54,8 +54,8 @@ classdef tAdditionalFilesCI < prodserver.mcp.test.base.MCPCaller & ...
             endpoint = prodserver.mcp.deploy(ctf,test.server);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 for k=1:numel(fcn)
                     tf = prodserver.mcp.exist(endpoint,fcn(k),"Tool", ...

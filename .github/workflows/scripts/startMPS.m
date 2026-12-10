@@ -16,8 +16,6 @@ function [cleanupMPS, cleanupDir, mps] = startMPS(options)
     end
 
     toolsDir = fullfile(matlabroot, "test", "tools", "deployment");
-    addpath(toolsDir);
-    addpath(fullfile(toolsDir, "mps"));
 
     workDir = tempname;
     mkdir(workDir);
@@ -29,14 +27,25 @@ function [cleanupMPS, cleanupDir, mps] = startMPS(options)
     setenv("MW_MULTIMCOS_MODE", "1");
 
     fprintf("Starting MPS instance in %s\n", workDir);
-    mps = qeDeployMADSWebServer(workDir);
-    mps.protocol = 'http';
-    mps.mcrRoot = {matlabroot};
-    mps.start();
-    mps.updateConfigFile(mps.configFile,'enable-archive-management',true);
-	mps.updateConfigFile(mps.configFile,'enable-metrics',true);
-	mps.updateConfigFile(mps.configFile,'enable-discovery',true);
-    mps.restart();
+    if isfolder(fullfile(toolsDir, "mps"))
+        % The sandbox's MATLAB: its internal deployment test helper.
+        addpath(toolsDir);
+        addpath(fullfile(toolsDir, "mps"));
+        mps = qeDeployMADSWebServer(workDir);
+        mps.protocol = 'http';
+        mps.mcrRoot = {matlabroot};
+        mps.start();
+        mps.updateConfigFile(mps.configFile,'enable-archive-management',true);
+        mps.updateConfigFile(mps.configFile,'enable-metrics',true);
+        mps.updateConfigFile(mps.configFile,'enable-discovery',true);
+        mps.restart();
+    else
+        % A setup-matlab install (the release gate) has no helper: MPS's
+        % own scripts, with the same options.
+        fprintf("No deployment test helper: using MPS's scripts (ScriptsMPS)\n");
+        mps = ScriptsMPS(fullfile(workDir, "mps"));
+        mps.start();
+    end
 
     serverUrl = regexprep(mps.getBrowserUrl(), '/$', '');
     fprintf("MPS started at %s\n", serverUrl);

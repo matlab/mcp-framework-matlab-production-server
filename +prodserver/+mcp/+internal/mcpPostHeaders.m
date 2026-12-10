@@ -13,8 +13,8 @@ function headers = mcpPostHeaders()
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
 
     headers = [
         matlab.net.http.HeaderField(MCPConstants.ContentType, ...

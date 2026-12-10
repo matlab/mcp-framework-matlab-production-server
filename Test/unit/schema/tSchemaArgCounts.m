@@ -71,7 +71,7 @@ classdef tSchemaArgCounts < matlab.unittest.TestCase
             defs = prodserver.mcp.schema("schemaFlexNoBlock", ...
                 {@() schemaFlexNoBlock(1,2), ...
                  @() schemaFlexNoBlock(1,2,3,4,5)}, encoding="JSON");
-            import prodserver.mcp.internal.ParameterKind
+            import prodserver.mcp.internal.r1_7_1.internal.ParameterKind
             sig = defs.signatures.schemaFlexNoBlock.input;
             kinds = ParameterKind(sig.kind);
             test.verifyEqual(kinds(1), ParameterKind.Required);

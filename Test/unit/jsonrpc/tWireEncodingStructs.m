@@ -4,8 +4,8 @@ classdef tWireEncodingStructs < prodserver.mcp.test.base.MCPHandlerBase
 % Copyright 2026 The MathWorks, Inc.
 
     properties (ClassSetupParameter)
-        encoding = { prodserver.mcp.WireEncoding.JSON, ...
-            prodserver.mcp.WireEncoding.Invertible };
+        encoding = { prodserver.mcp.internal.r1_7_1.WireEncoding.JSON, ...
+            prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible };
     end
 
     methods (TestClassSetup)
@@ -37,7 +37,7 @@ classdef tWireEncodingStructs < prodserver.mcp.test.base.MCPHandlerBase
     methods (Access = private)
 
         function reqT = buildToolCallRequest(test, toolName, arguments)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             req = test.request;
             req.Headers = [req.Headers; ...
@@ -146,7 +146,7 @@ classdef tWireEncodingStructs < prodserver.mcp.test.base.MCPHandlerBase
         end
 
         function beamSchemaInToolDefinition(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.hasField
 
             req = test.request;

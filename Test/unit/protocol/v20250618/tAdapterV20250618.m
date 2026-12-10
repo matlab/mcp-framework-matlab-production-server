@@ -1,5 +1,5 @@
 classdef tAdapterV20250618 < matlab.unittest.TestCase
-% Test prodserver.mcp.protocol.v20250618.Adapter.
+% Test prodserver.mcp.internal.r1_7_1.protocol.v20250618.Adapter.
 
 % Copyright 2026 The MathWorks, Inc.
 
@@ -9,7 +9,7 @@ classdef tAdapterV20250618 < matlab.unittest.TestCase
 
     methods (TestMethodSetup)
         function createAdapter(test)
-            test.adapter = prodserver.mcp.protocol.v20250618.Adapter();
+            test.adapter = prodserver.mcp.internal.r1_7_1.protocol.v20250618.Adapter();
         end
     end
 
@@ -22,7 +22,7 @@ classdef tAdapterV20250618 < matlab.unittest.TestCase
         end
 
         function tMatchesSessionHeader(test)
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
             request = struct('Headers', {{Constants.SessionId, 'abc-123'}});
             jrpc = struct('method', 'tools/call');
             test.verifyTrue(test.adapter.matches(request, jrpc));
@@ -35,7 +35,7 @@ classdef tAdapterV20250618 < matlab.unittest.TestCase
         end
 
         function tHandlePostInitialize(test)
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
             request = struct('Headers', {{}});
             jrpc = struct('jsonrpc', '2.0', 'id', 1, ...
                 'method', 'initialize', ...
@@ -69,7 +69,7 @@ classdef tAdapterV20250618 < matlab.unittest.TestCase
         function tContextFromSessionToken(test)
         % The client's capabilities come back from the session ID that
         % initialize issued. This revision carries no client info per request.
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
             token = prodserver.mcp.test.sessionToken(jsondecode( ...
                 '{"extensions":{"io.modelcontextprotocol/ui":{}}}'));
             request = struct('Headers', {{Constants.SessionId, token}});
@@ -81,7 +81,7 @@ classdef tAdapterV20250618 < matlab.unittest.TestCase
         end
 
         function tContextWithoutExtension(test)
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
             request = struct('Headers', ...
                 {{Constants.SessionId, prodserver.mcp.test.sessionToken()}});
             jrpc = struct('jsonrpc', '2.0', 'id', 1, 'method', 'tools/list');
@@ -92,7 +92,7 @@ classdef tAdapterV20250618 < matlab.unittest.TestCase
         function tUnknownSessionRefused(test)
         % A session ID this server didn't issue is refused before anything
         % runs, for every request but initialize, and for DELETE.
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
             unknown = {'abc-123', char(matlab.lang.internal.uuid), ...
                 ['v1.' repmat('A', 1, 2000)]};
             for n = 1:numel(unknown)
@@ -106,7 +106,7 @@ classdef tAdapterV20250618 < matlab.unittest.TestCase
         end
 
         function tHandleDeleteReturns204(test)
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
             request = struct('Headers', ...
                 {{Constants.SessionId, prodserver.mcp.test.sessionToken()}});
             [result, httpCode, httpMsg, msgHeaders] = ...
@@ -135,7 +135,7 @@ classdef tAdapterV20250618 < matlab.unittest.TestCase
             % MethodNotFound's 200 is its mandated status against that
             % revision's 404. SessionNotFound is this revision's alone: only
             % it has sessions, and its 404 tells the client to start a new one.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % {identifier, expected code, expected status}
             rows = {
@@ -172,7 +172,7 @@ classdef tAdapterV20250618 < matlab.unittest.TestCase
         % point.
 
         function tResponseHeadersPropagatesSession(test)
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
             token = prodserver.mcp.test.sessionToken();
             request = struct('Headers', {{Constants.SessionId, token}});
             jrpc = struct();
@@ -185,7 +185,7 @@ classdef tAdapterV20250618 < matlab.unittest.TestCase
         % A session ID this server didn't issue isn't echoed, including on
         % the 404 that refuses it: an echoed client value could make the
         % response headers arbitrarily long.
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
             for unknown = {'sess-xyz', ['v1.' repmat('A', 1, 5000)]}
                 request = struct('Headers', {{Constants.SessionId, unknown{1}}});
                 % No version header either, so nothing at all to send.
@@ -207,7 +207,7 @@ classdef tAdapterV20250618 < matlab.unittest.TestCase
             % padding the client sent does not come back: routing saw
             % "2025-06-18", and that is the version the response states.
             request = struct('Headers', {{ ...
-                prodserver.mcp.MCPConstants.ProtocolVersion, ' 2025-06-18 '}});
+                prodserver.mcp.internal.r1_7_1.MCPConstants.ProtocolVersion, ' 2025-06-18 '}});
             headers = test.adapter.responseHeaders(request, struct());
             test.verifyEqual(headers, {'MCP-Protocol-Version', '2025-06-18'});
         end

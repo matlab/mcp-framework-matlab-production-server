@@ -14,8 +14,8 @@ classdef tMetrics < prodserver.mcp.test.base.MCPHandlerBase
 % Copyright 2026 The MathWorks, Inc.
 
     properties (ClassSetupParameter)
-        encoding = { prodserver.mcp.WireEncoding.JSON, ...
-            prodserver.mcp.WireEncoding.Invertible };
+        encoding = { prodserver.mcp.internal.r1_7_1.WireEncoding.JSON, ...
+            prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible };
     end
 
     methods (TestClassSetup)
@@ -60,7 +60,7 @@ classdef tMetrics < prodserver.mcp.test.base.MCPHandlerBase
 
         function reqT = buildJsonRpcRequest(test, method, params)
         % Build an MCP JSON-RPC request struct for the given method.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             req = test.request;
             req.Headers = [req.Headers; ...
@@ -88,7 +88,7 @@ classdef tMetrics < prodserver.mcp.test.base.MCPHandlerBase
         function toolsListEmitsThreeMetrics(test)
         % tools/list should emit exactly three counters: the framework
         % request metric, the server request metric and the elapsed time.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             reqT = buildJsonRpcRequest(test, "tools/list", ...
                 struct('cursor', ""));
@@ -112,7 +112,7 @@ classdef tMetrics < prodserver.mcp.test.base.MCPHandlerBase
         function toolsCallEmitsFiveMetrics(test)
         % tools/call should emit three counters: framework request,
         % server request, per-tool call metric and the elapsed time.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             reqT = buildJsonRpcRequest(test, "tools/call", ...
                 struct('name', "primeSequence", ...
@@ -156,7 +156,7 @@ classdef tMetrics < prodserver.mcp.test.base.MCPHandlerBase
         % A call the server refuses before invoking the tool -- a missing,
         % unknown or invalid argument -- is counted in MCP_<tool>_Rejected,
         % not MCP_<tool>_Call, under either revision's way of reporting it.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             stem = MCPConstants.MCPMetricPrefix + "primeSequence";
             rev = "_" + replace(test.protocol, "-", "_");
@@ -198,11 +198,11 @@ classdef tMetrics < prodserver.mcp.test.base.MCPHandlerBase
         % This case cannot be reached through applyProtocol, which always
         % declares one of the registered versions, so the request is built
         % here by hand.
-            import prodserver.mcp.MCPConstants
-            C = prodserver.mcp.protocol.v20260728.Constants;
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
 
             alias = "2024-11-05";
-            registry = prodserver.mcp.protocol.ProtocolRegistry.instance();
+            registry = prodserver.mcp.internal.r1_7_1.protocol.ProtocolRegistry.instance();
             serving = registry.lookup(alias).Version;
             test.assumeNotEqual(serving, alias, ...
                 "This test needs an alias, i.e. a routable version that is " + ...
@@ -241,7 +241,7 @@ classdef tMetrics < prodserver.mcp.test.base.MCPHandlerBase
         function serverMetricMatchesPathSegment(test)
         % The server metric name is derived from the first path segment
         % of the request URL.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             req = test.request;
             req.Headers = [req.Headers; ...
@@ -270,7 +270,7 @@ classdef tMetrics < prodserver.mcp.test.base.MCPHandlerBase
         function toolCallMetricMatchesToolName(test)
         % The tool-call metric should use the tool's name, not the
         % function name or archive name.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             reqT = buildJsonRpcRequest(test, "tools/call", ...
                 struct('name', "primeSequence", ...
@@ -291,7 +291,7 @@ classdef tMetrics < prodserver.mcp.test.base.MCPHandlerBase
         % The framework always passes 1 to incrementCounter. Verify
         % that every emitted counter in a single request has value 1.
         % Except for elapsed time, which will never be exactly one second.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             reqT = buildJsonRpcRequest(test, "tools/call", ...
                 struct('name', "primeSequence", ...

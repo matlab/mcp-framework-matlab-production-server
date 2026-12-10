@@ -58,7 +58,7 @@ classdef tDefinition < matlab.unittest.TestCase
         % Wrapper function that uses indirect (by-reference) inputs and
         % outputs.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Put the toy tools on the path
             import matlab.unittest.fixtures.PathFixture

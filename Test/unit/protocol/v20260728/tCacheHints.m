@@ -24,7 +24,7 @@ classdef tCacheHints < matlab.unittest.TestCase
 
         function seedAppFlag(test)
         % Make this an app server: a definition file with the app flag.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import matlab.unittest.fixtures.PathFixture
             import matlab.unittest.fixtures.TemporaryFolderFixture
             tFolder = test.applyFixture(TemporaryFolderFixture);
@@ -41,7 +41,7 @@ classdef tCacheHints < matlab.unittest.TestCase
     methods (Test)
 
         function definitionResultsArePublic(test, definitionMethod)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             r = test.hinted(definitionMethod);
             test.verifyEqual(r.ttlMs, MCPConstants.DefinitionCacheTtlMs);
             test.verifyEqual(r.cacheScope, MCPConstants.DefinitionCacheScope);
@@ -51,7 +51,7 @@ classdef tCacheHints < matlab.unittest.TestCase
             % An app server lists uri2json only to clients that support MCP
             % Apps, so its tools/list must not be shared between clients: a
             % public one could reach another client through a shared gateway.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             test.seedAppFlag();
             r = test.hinted("tools/list");
             test.verifyEqual(r.ttlMs, 0);
@@ -60,7 +60,7 @@ classdef tCacheHints < matlab.unittest.TestCase
 
         function appServerOtherListsArePublic(test)
             % Only tools/list depends on the client.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             test.seedAppFlag();
             for m = ["server/discover", "resources/list", "resources/templates/list"]
                 r = test.hinted(m);
@@ -73,7 +73,7 @@ classdef tCacheHints < matlab.unittest.TestCase
             % "private" is what the spec suggests for a resource that may
             % depend on the authenticated user. A wrongly public one could
             % be served across authorization contexts.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             r = test.hinted("resources/read");
             test.verifyEqual(r.ttlMs, MCPConstants.ResourceCacheTtlMs);
             test.verifyEqual(r.cacheScope, MCPConstants.ResourceCacheScope);
@@ -107,7 +107,7 @@ classdef tCacheHints < matlab.unittest.TestCase
 
         function constantsAreSchemaValid(test)
             % ttlMs has @minimum 0; cacheScope is "public" | "private".
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             for t = [MCPConstants.DefinitionCacheTtlMs, ...
                     MCPConstants.ResourceCacheTtlMs, ...
                     MCPConstants.ClientDependentCacheTtlMs]
@@ -121,7 +121,7 @@ classdef tCacheHints < matlab.unittest.TestCase
 
         function hintsSurviveEncoding(test)
             % The field names need no translation on the way to JSON.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             r = test.hinted("tools/list");
             json = string(jsonencode(r));
             test.verifyTrue(contains(json, sprintf('"ttlMs":%d', ...

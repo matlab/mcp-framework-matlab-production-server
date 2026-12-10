@@ -140,8 +140,8 @@ classdef tWrapper < matlab.unittest.TestCase & ...
             % feval can find the wrapper.
             import matlab.unittest.fixtures.TemporaryFolderFixture
             import matlab.unittest.fixtures.PathFixture
-            import prodserver.mcp.internal.Constants
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.internal.Constants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             tFolder = TemporaryFolderFixture;
             test.applyFixture(tFolder);
@@ -193,7 +193,7 @@ classdef tWrapper < matlab.unittest.TestCase & ...
             % feval can find the wrapper.
             import matlab.unittest.fixtures.TemporaryFolderFixture
             import matlab.unittest.fixtures.PathFixture
-            import prodserver.mcp.internal.Constants
+            import prodserver.mcp.internal.r1_7_1.internal.Constants
 
             tFolder = TemporaryFolderFixture;
             test.applyFixture(tFolder);
@@ -242,7 +242,7 @@ classdef tWrapper < matlab.unittest.TestCase & ...
         function wrapOne(test, encoding)
         % Golden file-type test. Inherently fragile, but easy to write.
 
-            import prodserver.mcp.internal.Constants
+            import prodserver.mcp.internal.r1_7_1.internal.Constants
 
             % Generate a wrapper for toyToolOne
             tool = "toyToolOne";
@@ -295,7 +295,7 @@ classdef tWrapper < matlab.unittest.TestCase & ...
         % be sure parameter name does not affect argument's location in
         % argument list.
 
-            import prodserver.mcp.internal.Constants
+            import prodserver.mcp.internal.r1_7_1.internal.Constants
 
             % Generate a wrapper for toyToolTwo
             tool = "toyToolTwo";

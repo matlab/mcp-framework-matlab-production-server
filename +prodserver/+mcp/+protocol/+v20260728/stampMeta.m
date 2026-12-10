@@ -8,11 +8,11 @@ function body = stampMeta(body, version)
 
     arguments
         body struct
-        version (1,1) string = prodserver.mcp.protocol.v20260728.Constants.Version
+        version (1,1) string = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants.Version
     end
 
-    import prodserver.mcp.MCPConstants
-    C = prodserver.mcp.protocol.v20260728.Constants;
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
+    C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
     if ~isfield(body, 'params')
         body.params = struct();
     end

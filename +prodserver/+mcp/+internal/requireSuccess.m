@@ -12,8 +12,8 @@ function requireSuccess(response,uri,opts)
     end
 
     import prodserver.mcp.internal.hasField
-    import prodserver.mcp.MCPConstants
-    C = prodserver.mcp.protocol.v20260728.Constants;
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
+    C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
 
     % As the messages show it: without user information or query, which
     % may hold a password or a token.

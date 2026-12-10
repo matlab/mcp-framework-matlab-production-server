@@ -20,11 +20,11 @@ function schema = classSchema(name, matlabClass, encoding, opts)
     arguments
         name (1,1) string
         matlabClass (1,1) string
-        encoding (1,1) prodserver.mcp.WireEncoding
+        encoding (1,1) prodserver.mcp.internal.r1_7_1.WireEncoding
         opts.typemap struct = struct()
         opts.size = []
-        opts.shape (1,1) prodserver.mcp.jsonrpc.WireShape = ...
-            prodserver.mcp.jsonrpc.WireShape.Either
+        opts.shape (1,1) prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape = ...
+            prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape.Either
     end
 
     prodserver.mcp.validation.mustBeWireType(name, matlabClass, ...
@@ -34,11 +34,11 @@ function schema = classSchema(name, matlabClass, encoding, opts)
         shape = opts.shape;
         count = [];
     else
-        shape = prodserver.mcp.jsonrpc.WireShape.fromSize(opts.size);
+        shape = prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape.fromSize(opts.size);
         count = prodserver.mcp.jsonrpc.sizeFromValidation(opts.size);
     end
 
-    if encoding == prodserver.mcp.WireEncoding.Invertible
+    if encoding == prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible
         schema = prodserver.mcp.jsonrpc.wireTypeSchema(matlabClass, shape);
     else
         schema = prodserver.mcp.jsonrpc.jsonTimeSchema(matlabClass, shape, count);

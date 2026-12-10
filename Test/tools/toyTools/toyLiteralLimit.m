@@ -9,7 +9,7 @@ function z = toyLiteralLimit(str,suffix)
     end
     arguments(Output)
         %#schema { "maxItems": 17 }
-        z string
+        z string    % The string with each suffix appended.
     end
 
     z = arrayfun(@(n)str + string(n), suffix);

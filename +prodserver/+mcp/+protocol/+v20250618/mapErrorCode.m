@@ -17,7 +17,7 @@ function [code, httpCode, httpMsg, data] = mapErrorCode(me, ~)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     data = [];
     id = string(me.identifier);
@@ -25,7 +25,7 @@ function [code, httpCode, httpMsg, data] = mapErrorCode(me, ~)
     if startsWith(id, "prodserver:mcp:SessionNotFound")
         % The session doesn't exist, as far as this server can tell. 404 is
         % the status that tells a 2025-06-18 client to start a new session.
-        code = prodserver.mcp.protocol.v20250618.Constants.ErrorSessionNotFound;
+        code = prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.ErrorSessionNotFound;
         [httpCode, httpMsg] = prodserver.mcp.handler.internal.httpStatus(404);
     elseif startsWith(id, "prodserver:mcp:MethodNotFound")
         % 2025-06-18 carries method-not-found in the body over HTTP 200.
@@ -35,7 +35,7 @@ function [code, httpCode, httpMsg, data] = mapErrorCode(me, ~)
     elseif startsWith(id, "prodserver:mcp:ResourceNotFound")
         % 2025-06-18 reports a missing resource with the dedicated
         % resource-not-found code. (2026-07-28 MUST NOT emit -32002.)
-        code = prodserver.mcp.protocol.v20250618.Constants.ErrorResourceNotFound;
+        code = prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.ErrorResourceNotFound;
         [httpCode, httpMsg] = ok();
 
     elseif prodserver.mcp.protocol.isClientMistake(me)

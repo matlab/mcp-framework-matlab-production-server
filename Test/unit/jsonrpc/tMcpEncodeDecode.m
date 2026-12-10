@@ -7,7 +7,7 @@ classdef tMcpEncodeDecode < matlab.unittest.TestCase
 
         function tEncodeInvertibleProducesWrapper(test)
             import prodserver.mcp.jsonrpc.mcpEncode
-            import prodserver.mcp.WireEncoding
+            import prodserver.mcp.internal.r1_7_1.WireEncoding
 
             encoded = mcpEncode(WireEncoding.Invertible, [1 2 3]);
             w = encoded{1};
@@ -18,7 +18,7 @@ classdef tMcpEncodeDecode < matlab.unittest.TestCase
 
         function tEncodeJSONPassthrough(test)
             import prodserver.mcp.jsonrpc.mcpEncode
-            import prodserver.mcp.WireEncoding
+            import prodserver.mcp.internal.r1_7_1.WireEncoding
 
             encoded = mcpEncode(WireEncoding.JSON, 42);
             test.verifyEqual(encoded{1}, 42);
@@ -26,7 +26,7 @@ classdef tMcpEncodeDecode < matlab.unittest.TestCase
 
         function tDecodeInvertibleUnwraps(test)
             import prodserver.mcp.jsonrpc.mcpDecode
-            import prodserver.mcp.WireEncoding
+            import prodserver.mcp.internal.r1_7_1.WireEncoding
 
             wrapper = struct("type", "double", "size", [1 1], "data", 7);
             decoded = mcpDecode(WireEncoding.Invertible, wrapper);
@@ -35,7 +35,7 @@ classdef tMcpEncodeDecode < matlab.unittest.TestCase
 
         function tDecodeJSONPassthrough(test)
             import prodserver.mcp.jsonrpc.mcpDecode
-            import prodserver.mcp.WireEncoding
+            import prodserver.mcp.internal.r1_7_1.WireEncoding
 
             decoded = mcpDecode(WireEncoding.JSON, 99);
             test.verifyEqual(decoded{1}, 99);
@@ -44,12 +44,12 @@ classdef tMcpEncodeDecode < matlab.unittest.TestCase
         function tOnlyJSONAndInvertible(test)
             % Hybrid was never more than Invertible under another name.
             test.verifyEqual(sort(string(enumeration( ...
-                "prodserver.mcp.WireEncoding"))), ["Invertible"; "JSON"]);
+                "prodserver.mcp.internal.r1_7_1.WireEncoding"))), ["Invertible"; "JSON"]);
         end
 
         function tMultipleValuesEncode(test)
             import prodserver.mcp.jsonrpc.mcpEncode
-            import prodserver.mcp.WireEncoding
+            import prodserver.mcp.internal.r1_7_1.WireEncoding
 
             encoded = mcpEncode(WireEncoding.JSON, 1, "hello", true);
             test.verifyLength(encoded, 3);
@@ -60,7 +60,7 @@ classdef tMcpEncodeDecode < matlab.unittest.TestCase
 
         function tMultipleValuesDecode(test)
             import prodserver.mcp.jsonrpc.mcpDecode
-            import prodserver.mcp.WireEncoding
+            import prodserver.mcp.internal.r1_7_1.WireEncoding
 
             w1 = struct("type", "double", "size", [1 1], "data", 3);
             w2 = struct("type", "double", "size", [1 1], "data", 5);
@@ -73,7 +73,7 @@ classdef tMcpEncodeDecode < matlab.unittest.TestCase
         function tRoundTripInvertible(test)
             import prodserver.mcp.jsonrpc.mcpEncode
             import prodserver.mcp.jsonrpc.mcpDecode
-            import prodserver.mcp.WireEncoding
+            import prodserver.mcp.internal.r1_7_1.WireEncoding
 
             original = uint16([10 20 30]);
             encoded = mcpEncode(WireEncoding.Invertible, original);

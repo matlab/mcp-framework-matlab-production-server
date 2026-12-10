@@ -1,5 +1,5 @@
 classdef tProtocolDispatcher < matlab.unittest.TestCase
-% Test prodserver.mcp.handler.ProtocolDispatcher routing and metadata.
+% Test prodserver.mcp.internal.r1_7_1.handler.ProtocolDispatcher routing and metadata.
 %
 % The dispatcher is the revision-independent half of request handling: the
 % same method table serves every protocol revision, and the serving revision
@@ -11,7 +11,7 @@ classdef tProtocolDispatcher < matlab.unittest.TestCase
 % Copyright 2026 The MathWorks, Inc.
 
     properties (Constant, Access = private)
-        Dispatcher = prodserver.mcp.handler.ProtocolDispatcher.instance()
+        Dispatcher = prodserver.mcp.internal.r1_7_1.handler.ProtocolDispatcher.instance()
     end
 
     properties (TestParameter)
@@ -23,7 +23,7 @@ classdef tProtocolDispatcher < matlab.unittest.TestCase
 
     methods (Static, TestParameterDefinition)
         function version = registeredVersions()
-            vs = prodserver.mcp.protocol.ProtocolRegistry.instance( ...
+            vs = prodserver.mcp.internal.r1_7_1.protocol.ProtocolRegistry.instance( ...
                 ).supportedVersions();
             version = struct();
             for v = reshape(vs, 1, [])
@@ -52,8 +52,8 @@ classdef tProtocolDispatcher < matlab.unittest.TestCase
         end
 
         function tSingletonReturnsSameInstance(test)
-            d1 = prodserver.mcp.handler.ProtocolDispatcher.instance();
-            d2 = prodserver.mcp.handler.ProtocolDispatcher.instance();
+            d1 = prodserver.mcp.internal.r1_7_1.handler.ProtocolDispatcher.instance();
+            d2 = prodserver.mcp.internal.r1_7_1.handler.ProtocolDispatcher.instance();
             test.verifyTrue(d1 == d2);
         end
 
@@ -64,14 +64,14 @@ classdef tProtocolDispatcher < matlab.unittest.TestCase
             % answer is the same for every revision.
             jrpc = struct('jsonrpc', '2.0', 'id', 1, ...
                 'method', 'resources/templates/list');
-            [result, httpCode, ~, ~] = test.Dispatcher.dispatch(jrpc, prodserver.mcp.protocol.RequestContext(version));
+            [result, httpCode, ~, ~] = test.Dispatcher.dispatch(jrpc, prodserver.mcp.internal.r1_7_1.protocol.RequestContext(version));
             test.verifyEqual(httpCode, 200);
             test.verifyTrue(isfield(result.result, 'resourceTemplates'));
         end
 
         function tUnknownMethodThrowsError(test, version)
             jrpc = struct('jsonrpc', '2.0', 'id', 1, 'method', 'bogus');
-            test.verifyError(@() test.Dispatcher.dispatch(jrpc, prodserver.mcp.protocol.RequestContext(version)), ...
+            test.verifyError(@() test.Dispatcher.dispatch(jrpc, prodserver.mcp.internal.r1_7_1.protocol.RequestContext(version)), ...
                 'prodserver:mcp:MethodNotFound');
         end
 
@@ -79,10 +79,10 @@ classdef tProtocolDispatcher < matlab.unittest.TestCase
             % An unsupported */list (prompts/list, or an unknown variant) is
             % no longer answered with a blanket 204; it is Method not found.
             jrpc = struct('jsonrpc', '2.0', 'id', 1, 'method', 'prompts/list');
-            test.verifyError(@() test.Dispatcher.dispatch(jrpc, prodserver.mcp.protocol.RequestContext(version)), ...
+            test.verifyError(@() test.Dispatcher.dispatch(jrpc, prodserver.mcp.internal.r1_7_1.protocol.RequestContext(version)), ...
                 'prodserver:mcp:MethodNotFound');
             jrpc.method = 'widgets/list';
-            test.verifyError(@() test.Dispatcher.dispatch(jrpc, prodserver.mcp.protocol.RequestContext(version)), ...
+            test.verifyError(@() test.Dispatcher.dispatch(jrpc, prodserver.mcp.internal.r1_7_1.protocol.RequestContext(version)), ...
                 'prodserver:mcp:MethodNotFound');
         end
 
@@ -91,7 +91,7 @@ classdef tProtocolDispatcher < matlab.unittest.TestCase
             % regardless of case.
             jrpc = struct('jsonrpc', '2.0', 'id', 1, ...
                 'method', 'RESOURCES/TEMPLATES/LIST');
-            [~, httpCode, ~, ~] = test.Dispatcher.dispatch(jrpc, prodserver.mcp.protocol.RequestContext(version));
+            [~, httpCode, ~, ~] = test.Dispatcher.dispatch(jrpc, prodserver.mcp.internal.r1_7_1.protocol.RequestContext(version));
             test.verifyEqual(httpCode, 200);
         end
 

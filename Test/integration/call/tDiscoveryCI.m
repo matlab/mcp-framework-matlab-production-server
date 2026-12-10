@@ -38,7 +38,7 @@ classdef tDiscoveryCI < prodserver.mcp.test.base.MCPCaller
         function deployedArchiveDiscoverable(test)
         % A deployed archive built with discovery=true appears in /api/discovery.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             fcn = "toyToolOne";
             archive = "discoveryIT";
@@ -76,6 +76,13 @@ classdef tDiscoveryCI < prodserver.mcp.test.base.MCPCaller
             test.verifyTrue(any(contains(help, "MCP-Versions:")), ...
                 "mcpHandler's discovery help should name the MCP " + ...
                 "revisions. Help found: " + strjoin(help, " | "));
+            % And the framework identity, which deploy reads from discovery
+            % (frameworkIdentityHelp): MPS must pass the text through whole.
+            [~, variable] = prodserver.mcp.internal.deployedFrameworkIdentity();
+            built = load(fullfile(test.tempFolder, prodserver.mcp.internal.r1_7_1.MCPConstants.DefinitionFile), variable);
+            test.verifyEqual(prodserver.mcp.internal.frameworkIdentityHelp(Help=help), ...
+                built.(variable), "mcpHandler's discovery help should name the " + ...
+                "framework identity. Help found: " + strjoin(help, " | "));
         end
 
         function discoveryDisabledArchiveHasNoFrameworkMetadata(test)

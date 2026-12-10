@@ -5,7 +5,7 @@ function x = loadJSON(file, opts)
 
     arguments(Input)
         file string
-        opts.format prodserver.mcp.WireEncoding = "Invertible"
+        opts.format prodserver.mcp.internal.r1_7_1.WireEncoding = "Invertible"
     end
 
     % JSON is UTF-8 (RFC 8259), and saveJSON writes UTF-8. readUTF8 also

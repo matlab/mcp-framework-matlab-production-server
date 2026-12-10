@@ -26,7 +26,7 @@ function data = decodeBody(msg, opts)
     end
 
     import prodserver.mcp.internal.hasField
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     if hasField(msg,"Body.Payload") && ~isempty(msg.Body.Payload)
         data = msg.Body.Payload;
@@ -74,7 +74,7 @@ function data = decodeBody(msg, opts)
         % well-formed requests from conformant clients.
         bodyCT = prodserver.mcp.internal.mediaType(bodyCT);
 
-        if bodyCT == prodserver.mcp.internal.Constants.MIMETypeJSON
+        if bodyCT == prodserver.mcp.internal.r1_7_1.internal.Constants.MIMETypeJSON
             if mps
                 data = native2unicode(data,"UTF-8");
             end
@@ -126,11 +126,11 @@ function data = decodeBody(msg, opts)
             if isempty(bodyCT)
                 error("prodserver:mcp:UnsupportedMediaType", ...
                     "Request has a body but no Content-Type header; " + ...
-                    "expected '%s'.", prodserver.mcp.internal.Constants.MIMETypeJSON);
+                    "expected '%s'.", prodserver.mcp.internal.r1_7_1.internal.Constants.MIMETypeJSON);
             else
                 error("prodserver:mcp:UnsupportedMediaType", ...
                     "Unsupported Content-Type '%s'; expected '%s'.", ...
-                    bodyCT, prodserver.mcp.internal.Constants.MIMETypeJSON);
+                    bodyCT, prodserver.mcp.internal.r1_7_1.internal.Constants.MIMETypeJSON);
             end
         elseif bodyCT == "application/octet-stream"
             data = getArrayFromByteStream(data);

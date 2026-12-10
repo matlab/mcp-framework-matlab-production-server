@@ -43,8 +43,8 @@ classdef tSchemaDeployCI < prodserver.mcp.test.base.MCPCaller
             [eTotal, eProduct, eReport] = schemaComputeNoBlock(x, y, z);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 % Verify tool exists
                 tf = prodserver.mcp.exist(endpoint, fcn, "Tool", ...
@@ -88,8 +88,8 @@ classdef tSchemaDeployCI < prodserver.mcp.test.base.MCPCaller
             [eMag, eNorm, eCount] = schemaVectorNoBlock(values, scale);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 % Verify both tools exist
                 for n = 1:numel(fcns)
@@ -138,8 +138,8 @@ classdef tSchemaDeployCI < prodserver.mcp.test.base.MCPCaller
             endpoint = prodserver.mcp.deploy(ctf, test.server);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 % Wait for tools to be available
                 for n = 1:numel(fcns)

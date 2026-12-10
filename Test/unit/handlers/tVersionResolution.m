@@ -41,7 +41,7 @@ classdef tVersionResolution < matlab.unittest.TestCase
                 body
                 headers = cell(0,2)
             end
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             req = test.baseRequest;
             req.Headers = [req.Headers; ...
@@ -95,7 +95,7 @@ classdef tVersionResolution < matlab.unittest.TestCase
         % UnsupportedProtocolVersionError declares `supported` and
         % `requested` without `?` in schema.ts, so neither is optional. A
         % client that guessed wrong cannot recover without them.
-            C = prodserver.mcp.protocol.v20260728.Constants;
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
 
             body = test.metaBody(3, "tools/list", "1999-01-01");
             decoded = test.verifyRejected(test.post(body), 400, ...
@@ -116,7 +116,7 @@ classdef tVersionResolution < matlab.unittest.TestCase
         % implement those revisions and must not claim it does (D48).
             body = test.metaBody(4, "tools/list", "1999-01-01");
             decoded = test.verifyRejected(test.post(body), 400, ...
-                prodserver.mcp.protocol.v20260728.Constants.ErrorUnsupportedVersion);
+                prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants.ErrorUnsupportedVersion);
 
             supported = string(decoded.error.data.supported);
             test.verifyFalse(ismember("2024-11-05", supported));
@@ -128,8 +128,8 @@ classdef tVersionResolution < matlab.unittest.TestCase
         % Attributing the request from MCP-Protocol-Version would route it
         % to the 2025-06-18 adapter, which makes no header/_meta comparison
         % anywhere, and this mandatory -32020 would be served as a 200.
-            import prodserver.mcp.MCPConstants
-            C = prodserver.mcp.protocol.v20260728.Constants;
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
 
             body = test.metaBody(5, "tools/list", "2026-07-28");
             headers = {MCPConstants.ProtocolVersion, '2025-06-18'};
@@ -142,8 +142,8 @@ classdef tVersionResolution < matlab.unittest.TestCase
         % Both are 400, so the status cannot tell these apart; the code can,
         % and -32020 is the specific diagnosis the spec mandates for this
         % comparison. An unknown version in _meta must not mask it.
-            import prodserver.mcp.MCPConstants
-            C = prodserver.mcp.protocol.v20260728.Constants;
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
 
             body = test.metaBody(6, "tools/list", "2027-01-01");
             headers = {MCPConstants.ProtocolVersion, '2026-07-28'};
@@ -160,16 +160,16 @@ classdef tVersionResolution < matlab.unittest.TestCase
                 '"params": {} }'];
 
             test.verifyRejected(test.post(body), 400, ...
-                prodserver.mcp.MCPConstants.ErrorInvalidParams);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.ErrorInvalidParams);
         end
 
         function unknownHeaderVersionOnV20250618RequestIs400(test)
         % 2025-06-18 makes an unsupported MCP-Protocol-Version a hard 400.
         % Before this phase the header was never examined on this path and
         % the request was served as though it had said nothing.
-            import prodserver.mcp.MCPConstants
-            import prodserver.mcp.protocol.v20250618.Constants
-            C = prodserver.mcp.protocol.v20260728.Constants;
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
 
             body = '{ "jsonrpc": "2.0", "id": 8, "method": "ping", "params": {} }';
             headers = {Constants.SessionId, prodserver.mcp.test.sessionToken(); ...
@@ -186,7 +186,7 @@ classdef tVersionResolution < matlab.unittest.TestCase
         % MCP-Protocol-Version at all, and the spec says to assume
         % 2025-03-26. The check above must fire on present-and-unknown only
         % -- were it to fire on absence, every 2025-06-18 request would 400.
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
 
             body = '{ "jsonrpc": "2.0", "id": 9, "method": "ping", "params": {} }';
             headers = {Constants.SessionId, prodserver.mcp.test.sessionToken()};
@@ -199,8 +199,8 @@ classdef tVersionResolution < matlab.unittest.TestCase
         % and it has to work when the client states the version explicitly
         % too -- otherwise a client doing exactly what the spec permits gets
         % the hard 400 meant for unsupported versions.
-            import prodserver.mcp.MCPConstants
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
 
             body = '{ "jsonrpc": "2.0", "id": 10, "method": "ping", "params": {} }';
             headers = {Constants.SessionId, prodserver.mcp.test.sessionToken(); ...
@@ -215,9 +215,9 @@ classdef tVersionResolution < matlab.unittest.TestCase
         % present there is nothing for the header to contradict, so the
         % header is advisory. The giveaway that the 2025-06-18 adapter served
         % it is the minted session id.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import prodserver.mcp.internal.getHeaderValue
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
 
             body = ['{ "jsonrpc": "2.0", "id": 11, "method": "initialize",' ...
                 '"params": { "protocolVersion": "2025-06-18",' ...
@@ -255,8 +255,8 @@ classdef tVersionResolution < matlab.unittest.TestCase
         % the routing just as well -- that code belongs to this revision
         % alone -- but says nothing about how method-not-found is mapped,
         % and the mapping is half of what this test is for.
-            import prodserver.mcp.MCPConstants
-            C = prodserver.mcp.protocol.v20260728.Constants;
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
 
             body = test.metaBody(12, "initialize", "2026-07-28");
             headers = {MCPConstants.ProtocolVersion, char(C.Version); ...
@@ -270,8 +270,8 @@ classdef tVersionResolution < matlab.unittest.TestCase
         % The 2026-07-28 revision removed ping. A ping carrying _meta must
         % be method-not-found (404), not answered. Liveness checks under
         % this revision use GET /<archive>/ping or server/discover.
-            import prodserver.mcp.MCPConstants
-            C = prodserver.mcp.protocol.v20260728.Constants;
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
 
             body = test.metaBody(13, "ping", "2026-07-28");
             headers = {MCPConstants.ProtocolVersion, char(C.Version); ...
@@ -287,7 +287,7 @@ classdef tVersionResolution < matlab.unittest.TestCase
         % step this DELETE stops being a 405 and becomes a 400 error
         % response, silently -- which is why the rename and the catch had to
         % land together.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             req = test.baseRequest;
             req.Method = "DELETE";
@@ -308,8 +308,8 @@ classdef tVersionResolution < matlab.unittest.TestCase
         % must route to the session-based adapter and be acknowledged, so the
         % 405 above is specifically about being unattributable rather than
         % about DELETE being unsupported.
-            import prodserver.mcp.MCPConstants
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
 
             session = prodserver.mcp.test.sessionToken();
             req = test.baseRequest;
@@ -343,8 +343,8 @@ classdef tVersionResolution < matlab.unittest.TestCase
         % XD1 residue: a DELETE body, when there is one, is decoded
         % strictly. The permissive decode let malformed JSON escape as a
         % raw MATLAB:json error, and so as -32603/500.
-            import prodserver.mcp.MCPConstants
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
 
             body = '{ "jsonrpc": "2.0", ';
             req = test.baseRequest;
@@ -365,7 +365,7 @@ classdef tVersionResolution < matlab.unittest.TestCase
         function pathNamingNoServerIs404(test)
         % XD1 residue: InvalidServerURL had no pre-detection mapping, so it
         % was reported as an internal error.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             body = '{ "jsonrpc": "2.0", "id": 1, "method": "ping" }';
             req = test.baseRequest;
@@ -385,7 +385,7 @@ classdef tVersionResolution < matlab.unittest.TestCase
         function blankSessionIdIsNoSession(test)
         % XD5: a whitespace-only Mcp-Session-Id names no session. It must
         % not attribute the request to 2025-06-18, and must not be echoed.
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
 
             body = ['{ "jsonrpc": "2.0", "id": 7, "method": "tools/list",' ...
                 '"params": {} }'];
@@ -394,7 +394,7 @@ classdef tVersionResolution < matlab.unittest.TestCase
             % Nothing else says what the request speaks, so it is the
             % unattributable 400 of requestNamingNoProtocolIs400.
             test.verifyRejected(response, 400, ...
-                prodserver.mcp.MCPConstants.ErrorInvalidParams);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.ErrorInvalidParams);
             names = lower(string(response.Headers(:,1)));
             test.verifyFalse(any(names == lower(Constants.SessionId)), ...
                 "A blank session id must not be echoed");
@@ -403,8 +403,8 @@ classdef tVersionResolution < matlab.unittest.TestCase
         function blankSessionDeleteIs405(test)
         % XD5, DELETE: a blank session id is the bare DELETE, not a
         % session termination.
-            import prodserver.mcp.MCPConstants
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
 
             req = test.baseRequest;
             req.Method = "DELETE";

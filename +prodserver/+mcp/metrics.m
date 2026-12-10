@@ -14,14 +14,14 @@ function catalog = metrics(uri,opts)
         % How many times to resend the archive check after Production
         % Server's 404, as list, call, read and exist do.
         opts.retry double {mustBePositive} = ...
-            prodserver.mcp.internal.Constants.ArchiveRetry
+            prodserver.mcp.internal.r1_7_1.internal.Constants.ArchiveRetry
         % How long to wait between retries
         opts.delay double {mustBePositive} = ...
-            prodserver.mcp.internal.Constants.ArchiveDelay
+            prodserver.mcp.internal.r1_7_1.internal.Constants.ArchiveDelay
     end
 
-    import prodserver.mcp.internal.Constants
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     metricsAPI = "/api/metrics";
 

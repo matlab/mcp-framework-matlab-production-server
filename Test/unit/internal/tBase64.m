@@ -77,7 +77,7 @@ classdef tBase64 < matlab.unittest.TestCase
                     offenders(end+1) = string(path); %#ok<AGROW>
                 end
             end
-            test.verifyEmpty(offenders, "Call prodserver.mcp.internal." + ...
+            test.verifyEmpty(offenders, "Call prodserver.mcp.internal." + ... renameClasses:ok
                 "base64encode/base64decode instead of matlab.net: " + ...
                 strjoin(offenders, ", "));
         end

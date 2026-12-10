@@ -75,8 +75,8 @@ classdef tSignatureApp < matlab.unittest.TestCase
     methods (Access = private)
 
         function req = request(~, token)
-            import prodserver.mcp.MCPConstants
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
             req = struct('ApiVersion', [1 0 0], 'Method', 'GET', ...
                 'Headers', {{'Server', 'MATLAB Production Server'; ...
                     MCPConstants.ContentType, 'text/plain'}});
@@ -87,7 +87,7 @@ classdef tSignatureApp < matlab.unittest.TestCase
 
         function response = named(test, name, token)
         % POST /signature asking for the signature of NAME.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             req = test.request(token);
             req.Method = 'POST';
             req.Body.Data = name;
@@ -96,7 +96,7 @@ classdef tSignatureApp < matlab.unittest.TestCase
         end
 
         function names = signatureNames(test, token)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             req = test.request(token);
             req.Headers = [req.Headers; {MCPConstants.ContentLength, 0}];
             response = prodserver.mcp.internal.signatureHandler(req);
@@ -106,7 +106,7 @@ classdef tSignatureApp < matlab.unittest.TestCase
 
         function declared = appCapabilities(~)
             declared = jsondecode(['{"extensions":{"' ...
-                char(prodserver.mcp.MCPConstants.UIExtension_JSON) '":{}}}']);
+                char(prodserver.mcp.internal.r1_7_1.MCPConstants.UIExtension_JSON) '":{}}}']);
         end
 
     end

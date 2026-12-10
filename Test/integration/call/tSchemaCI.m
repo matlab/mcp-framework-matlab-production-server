@@ -36,8 +36,8 @@ classdef tSchemaCI < prodserver.mcp.test.base.MCPCaller & ...
             % Use the built-in resource-reading tool to read the resource.
             % (Ensures the tool was packaged with the vanilla server.)
             encoding_rules_resource = prodserver.mcp.call(endpoint,...
-                prodserver.mcp.MCPConstants.ReadResourceTool, ...
-                prodserver.mcp.MCPConstants.WireEncodingResourceURI);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.ReadResourceTool, ...
+                prodserver.mcp.internal.r1_7_1.MCPConstants.WireEncodingResourceURI);
 
             test.verifyTrue(prodserver.mcp.internal.hasField(...
                 encoding_rules_resource,"mimeType"));
@@ -51,7 +51,7 @@ classdef tSchemaCI < prodserver.mcp.test.base.MCPCaller & ...
 
             % Verify resource existence lookup by URI
             tf = prodserver.mcp.exist(endpoint, ...
-                prodserver.mcp.MCPConstants.WireEncodingResourceURI, "Resource");
+                prodserver.mcp.internal.r1_7_1.MCPConstants.WireEncodingResourceURI, "Resource");
             test.verifyTrue(tf, "Wire-encoding resource should exist");
 
             tf = prodserver.mcp.exist(endpoint, ...
@@ -100,8 +100,8 @@ classdef tSchemaCI < prodserver.mcp.test.base.MCPCaller & ...
                 circle, square);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 % Get the description from the server and ensure the schemas
                 % match.
@@ -175,7 +175,7 @@ classdef tSchemaCI < prodserver.mcp.test.base.MCPCaller & ...
 
 
         function wrappedFileSchema(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Many optional arguments
             fcn = "toyFileSchema";
@@ -196,8 +196,8 @@ classdef tSchemaCI < prodserver.mcp.test.base.MCPCaller & ...
             [eZ,eQ] = feval(fcn,m,r);
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 % Allocate space for the input and output
                 aZURI = sink(test,"Z",test.tempFolder);
@@ -213,7 +213,7 @@ classdef tSchemaCI < prodserver.mcp.test.base.MCPCaller & ...
         end
 
         function noWrapperUserSchema(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Requires parameter-focused test tools
             rtt = test.applyFixture(prodserver.mcp.test.mixin.RequireParamTools());
@@ -258,8 +258,8 @@ classdef tSchemaCI < prodserver.mcp.test.base.MCPCaller & ...
             eList = [num2cell(eC), num2cell(eS)];
 
             for p = test.Protocols
-                prodserver.mcp.client.Adapter.create(endpoint, action="clear");
-                prodserver.mcp.client.Adapter.create(endpoint, protocol=p);
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, action="clear");
+                prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol=p);
 
                 % Make sure the wire-encoding resource is present, as
                 % Invertible requires it.

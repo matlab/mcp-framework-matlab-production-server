@@ -4,7 +4,7 @@ function [result, httpCode, httpMsg, msgHeaders] = discover(jrpc)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    registry = prodserver.mcp.protocol.ProtocolRegistry.instance();
+    registry = prodserver.mcp.internal.r1_7_1.protocol.ProtocolRegistry.instance();
 
     [result, httpCode, httpMsg, msgHeaders] = ...
         prodserver.mcp.handler.internal.initResult(jrpc);

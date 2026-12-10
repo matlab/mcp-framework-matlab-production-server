@@ -1,6 +1,6 @@
 classdef tPostEncodeSharedFields < matlab.unittest.TestCase
 % Test the field-name restoration that every protocol revision shares,
-% through prodserver.mcp.protocol.Adapter.postEncode.
+% through prodserver.mcp.internal.r1_7_1.protocol.Adapter.postEncode.
 %
 % This replaces tRestoreJSONFieldsV20250618, which tested a one-row table in
 % +v20250618. That row was the UI extension, which is not versioned with the
@@ -26,13 +26,13 @@ classdef tPostEncodeSharedFields < matlab.unittest.TestCase
     end
 
     properties (Constant, Access = private)
-        SC = prodserver.mcp.MCPConstants
+        SC = prodserver.mcp.internal.r1_7_1.MCPConstants
     end
 
     methods (Static, TestParameterDefinition)
 
         function version = registeredVersions()
-            vs = prodserver.mcp.protocol.ProtocolRegistry.instance( ...
+            vs = prodserver.mcp.internal.r1_7_1.protocol.ProtocolRegistry.instance( ...
                 ).supportedVersions();
             version = struct();
             for v = reshape(vs, 1, [])
@@ -45,7 +45,7 @@ classdef tPostEncodeSharedFields < matlab.unittest.TestCase
     methods (Access = private)
 
         function json = encode(test, version, json)
-            adapter = prodserver.mcp.protocol.ProtocolRegistry.instance( ...
+            adapter = prodserver.mcp.internal.r1_7_1.protocol.ProtocolRegistry.instance( ...
                 ).lookup(version);
             json = adapter.postEncode(json);
         end

@@ -40,7 +40,7 @@ classdef tAutoWrapper < matlab.unittest.TestCase
 
         function autoSkipsWrapperForScalarTool(test)
             % toyScalarOne has all (1,1) parameters — Auto should skip.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             [wrappers,indirect] = prodserver.mcp.internal.wrapForMCP(...
                 "toyScalarOne", MCPConstants.AutoWrapper, test.tempFolder);
 
@@ -53,7 +53,7 @@ classdef tAutoWrapper < matlab.unittest.TestCase
 
         function autoGeneratesWrapperForLargeTool(test)
             % toyToolOne has unbounded b (uint64 no size) — needs wrapper.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             [wrappers,indirect] = prodserver.mcp.internal.wrapForMCP(...
                 "toyToolOne", MCPConstants.AutoWrapper, test.tempFolder);
 
@@ -67,7 +67,7 @@ classdef tAutoWrapper < matlab.unittest.TestCase
             % The default wrapper in build.m is "Auto". Verify that
             % wrapForMCP produces the same result for "Auto" and the
             % default.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             [w1,~] = prodserver.mcp.internal.wrapForMCP(...
                 "toyScalarOne", MCPConstants.AutoWrapper, test.tempFolder);
             [~,f1] = fileparts(w1);
@@ -76,7 +76,7 @@ classdef tAutoWrapper < matlab.unittest.TestCase
 
         function noneAlwaysSkipsWrapper(test)
             % wrapper="None" always copies the original, even for large.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             [wrappers,~] = prodserver.mcp.internal.wrapForMCP(...
                 "toyToolOne", MCPConstants.NoWrapper, test.tempFolder);
 
@@ -86,7 +86,7 @@ classdef tAutoWrapper < matlab.unittest.TestCase
 
         function autoCaseInsensitive(test)
             % "auto", "AUTO", "Auto" should all work.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             [w1,~] = prodserver.mcp.internal.wrapForMCP(...
                 "toyScalarOne", "auto", test.tempFolder);
             [~,f1] = fileparts(w1);
@@ -100,7 +100,7 @@ classdef tAutoWrapper < matlab.unittest.TestCase
 
         function autoSkipsForNoArgBlock(test)
             % Functions without argument blocks: Auto skips wrapper.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             test.applyFixture(...
                 prodserver.mcp.test.mixin.RequireSchemaTools());
 
@@ -113,7 +113,7 @@ classdef tAutoWrapper < matlab.unittest.TestCase
 
         function autoRethrowsNonArgBlockErrors(test)
             % Errors other than missing arg blocks propagate.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             test.verifyError(...
                 @() prodserver.mcp.internal.wrapForMCP(...
                     "nonExistentFunction_xyz999", ...

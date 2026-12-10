@@ -24,7 +24,9 @@ jobs:
     if: >-
       github.server_url != 'https://github.com' &&
       ((github.ref == 'refs/heads/main' && github.event_name == 'push') || github.event_name == 'workflow_dispatch')
-    timeout-minutes: 45
+    # Unit, integration, call and example tests, with coverage, then the HTML
+    # report's upload: past 45 minutes since the 1.7.1 merge (2026-12-04).
+    timeout-minutes: 120
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
@@ -48,7 +50,9 @@ jobs:
   publish:
     name: Publish Coverage
     needs: combined-coverage
-    if: always() && needs.combined-coverage.result != 'skipped'
+    # Only a run that wrote its report: a cancelled one uploads no artifact.
+    # Failing tests still publish (the test step's continue-on-error).
+    if: needs.combined-coverage.result == 'success'
     runs-on: [self-hosted, hasSFSAccess, glnxa64]
     timeout-minutes: 10
 

@@ -43,7 +43,7 @@ function [two] = toyToolThreeMCP(threeURL,twoURL,oneURL,out)
         % Clone, doppelganger, twin
         two (1,1) struct
     end
-    !marshalVar = prodserver.mcp.io.MarshallURI();
+    !marshalVar = prodserver.mcp.internal.r1_7_1.io.MarshallURI();
     % deserialize always returns a cell array.
     three = deserialize(!marshalVar,threeURL);
     three = three{1};

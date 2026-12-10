@@ -3,8 +3,8 @@ function body = toolsCall(tool,id,def,sig,varargin)
 
 % Copyright 2025-2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
-    import prodserver.mcp.internal.ParameterKind
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.internal.ParameterKind
     import prodserver.mcp.internal.hasField
 
     body.id = id;

@@ -16,5 +16,5 @@ function tf = isNonFiniteNumberSchema(schema)
     types = string(schema.type);
     tf = all(ismember(["number" "null" "string"], types)) && ...
         ~any(types == "array") && ...
-        isequal(string(schema.pattern), prodserver.mcp.MCPConstants.InfTextPattern);
+        isequal(string(schema.pattern), prodserver.mcp.internal.r1_7_1.MCPConstants.InfTextPattern);
 end

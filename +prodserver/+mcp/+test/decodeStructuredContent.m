@@ -3,7 +3,7 @@ function response = decodeStructuredContent(request, response)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     import prodserver.mcp.internal.hasField
     import prodserver.mcp.jsonrpc.mcpDecode
 
@@ -11,7 +11,7 @@ function response = decodeStructuredContent(request, response)
         return
     end
 
-    toolEncoding = prodserver.mcp.WireEncoding.Invertible;
+    toolEncoding = prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible;
     body = prodserver.mcp.internal.decodeBody(request);
     if isstruct(body) && hasField(body, 'params.name')
         try

@@ -30,8 +30,8 @@ classdef tReadResourceTool < prodserver.mcp.test.base.MCPHandlerBase
     properties (ClassSetupParameter)
         % The resource read path is wire-encoded, and Invertible returns string
         % where JSON returns char, so run both arms.
-        encoding = { prodserver.mcp.WireEncoding.JSON, ...
-            prodserver.mcp.WireEncoding.Invertible };
+        encoding = { prodserver.mcp.internal.r1_7_1.WireEncoding.JSON, ...
+            prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible };
     end
 
     properties (Constant)
@@ -58,7 +58,7 @@ classdef tReadResourceTool < prodserver.mcp.test.base.MCPHandlerBase
 
         function [response, reqT] = post(test, body)
         %post Send a JSON-RPC BODY under the current protocol revision.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             req = test.request;
             req.Headers = [req.Headers; {MCPConstants.ContentType, ...
@@ -103,7 +103,7 @@ classdef tReadResourceTool < prodserver.mcp.test.base.MCPHandlerBase
         %   2025-06-18 has a dedicated code; 2026-07-28 treats a URI that
         %   names nothing as an invalid parameter. Literals, not the
         %   constants, so the test does not agree with a wrong constant.
-            if test.protocol == prodserver.mcp.protocol.v20250618.Constants.Version
+            if test.protocol == prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants.Version
                 code = -32002;
             else
                 code = -32602;
@@ -118,7 +118,7 @@ classdef tReadResourceTool < prodserver.mcp.test.base.MCPHandlerBase
         % listings report uri, and MCP names the field uri throughout; a tool
         % input called url asked a model to track two names for one concept.
             svc = prodserver.mcp.handler.toolServices;
-            d = svc.(prodserver.mcp.MCPConstants.DefinitionVariable);
+            d = svc.(prodserver.mcp.internal.r1_7_1.MCPConstants.DefinitionVariable);
             t = d.tools{1};
             test.assertEqual(string(t.name),"read_mcp_resource");
 
@@ -136,21 +136,21 @@ classdef tReadResourceTool < prodserver.mcp.test.base.MCPHandlerBase
         % The hit path, called directly. The field name is the assertion: it is
         % what the miss path used to disagree with.
             c = read_mcp_resource( ...
-                prodserver.mcp.MCPConstants.WireEncodingResourceURI);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.WireEncodingResourceURI);
 
             test.verifyTrue(isfield(c,"uri"), ...
                 "MCP ResourceContents requires a uri field");
             test.verifyFalse(isfield(c,"url"), ...
                 "A resource read must not report url");
             test.verifyEqual(string(c.uri), ...
-                prodserver.mcp.MCPConstants.WireEncodingResourceURI);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.WireEncodingResourceURI);
             test.verifyNotEmpty(c.text, ...
                 "The built-in wire-encoding resource is not empty");
         end
 
         function tKnownUriReadsThroughToolsCall(test)
             [response, reqT] = test.callTool( ...
-                prodserver.mcp.MCPConstants.WireEncodingResourceURI);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.WireEncodingResourceURI);
 
             test.verifyEqual(response.HttpCode, 200);
             jrpc = prodserver.mcp.internal.decodeBody(response);
@@ -233,7 +233,7 @@ classdef tReadResourceTool < prodserver.mcp.test.base.MCPHandlerBase
         end
 
         function tBothReadPathsAgreeOnPresence(test)
-            uri = prodserver.mcp.MCPConstants.WireEncodingResourceURI;
+            uri = prodserver.mcp.internal.r1_7_1.MCPConstants.WireEncodingResourceURI;
             m = prodserver.mcp.internal.decodeBody(test.readResource(uri));
             [viaTool, reqT] = test.callTool(uri);
             t = prodserver.mcp.internal.decodeBody(viaTool);

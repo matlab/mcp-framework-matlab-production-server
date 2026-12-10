@@ -3,7 +3,7 @@ function data = contents(url)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     
     % Reading a resource returns the contents. Use text for text
     % and blob for binary.

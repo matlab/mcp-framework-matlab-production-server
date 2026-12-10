@@ -35,10 +35,10 @@ classdef tTerminateFailed < MockCaller
             endpoint = startMcpServer(test,"tTerminateFailed.yaml");
 
             % Clear the protocol adapter cache
-            prodserver.mcp.client.Adapter.create(endpoint,action="clearAll");
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint,action="clearAll");
 
             % Set the adapter for the 2025-06-18 protocol
-            prodserver.mcp.client.Adapter.create(endpoint, protocol="2025-06-18");
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol="2025-06-18");
 
             % First call: terminate fails, so we expect both the prime
             % sequence AND the TerminateFailed warning.
@@ -74,8 +74,8 @@ classdef tTerminateFailed < MockCaller
             warnId = "prodserver:mcp:TerminateFailed";
 
             endpoint = startMcpServer(test,"tTerminateFailed.yaml");
-            prodserver.mcp.client.Adapter.create(endpoint,action="clearAll");
-            prodserver.mcp.client.Adapter.create(endpoint, protocol="2025-06-18");
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint,action="clearAll");
+            prodserver.mcp.internal.r1_7_1.client.Adapter.create(endpoint, protocol="2025-06-18");
 
             test.verifyWarning(@() test.verifyError( ...
                 @()prodserver.mcp.call(endpoint,"primeSequence",13,"Gaussian"), ...

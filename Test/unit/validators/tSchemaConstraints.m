@@ -517,6 +517,6 @@ end
 function f = argumentCheck(~, fcn, encoding)
 % toolArgumentError for FCN's tool, built under ENCODING.
     d = prodserver.mcp.internal.mcpDefinition(fcn, fcn, encoding=encoding);
-    enc = prodserver.mcp.WireEncoding(encoding);
+    enc = prodserver.mcp.internal.r1_7_1.WireEncoding(encoding);
     f = @(args) prodserver.mcp.validation.toolArgumentError(d.tools, args, enc);
 end

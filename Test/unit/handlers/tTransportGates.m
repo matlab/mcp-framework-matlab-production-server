@@ -26,7 +26,7 @@ classdef tTransportGates < matlab.unittest.TestCase
                 opts.body char = ''
                 opts.headers cell = cell(0,2)
             end
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             req = struct('ApiVersion', [1 0 0], 'Method', method, ...
                 'Path', opts.path);
@@ -87,7 +87,7 @@ classdef tTransportGates < matlab.unittest.TestCase
             % The adapter knows its revision has no sessions, so it can say
             % more than the endpoint-wide default.
             [~, code, ~, headers] = ...
-                prodserver.mcp.protocol.v20260728.Adapter().handleDelete([]);
+                prodserver.mcp.internal.r1_7_1.protocol.v20260728.Adapter().handleDelete([]);
             test.verifyEqual(code, 405);
             test.verifyEqual(prodserver.mcp.internal.getHeaderValue( ...
                 'Allow', headers), 'POST');
@@ -99,7 +99,7 @@ classdef tTransportGates < matlab.unittest.TestCase
             for r = {test.send("GET"), test.send("POST", body=test.Initialize)}
                 test.verifyEqual(prodserver.mcp.internal.getHeaderValue( ...
                     'Server', r{1}.Headers), ...
-                    prodserver.mcp.MCPConstants.ServerHeader);
+                    prodserver.mcp.internal.r1_7_1.MCPConstants.ServerHeader);
             end
         end
 

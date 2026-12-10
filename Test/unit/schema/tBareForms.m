@@ -69,7 +69,7 @@ classdef tBareForms < matlab.unittest.TestCase
             d = prodserver.mcp.internal.mcpDefinition("toySingleHalf", ...
                 "toySingleHalf", encoding="Invertible");
             f = @(v) prodserver.mcp.validation.toolArgumentError(d.tools, ...
-                struct('x', v), prodserver.mcp.WireEncoding.Invertible);
+                struct('x', v), prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible);
             test.verifyEqual(f(2), "");
             test.verifyEqual(f("NaN"), "");
             test.verifyEqual(f(struct('type', "single", 'size', [1 1], 'data', 2)), "");
@@ -118,7 +118,7 @@ classdef tBareForms < matlab.unittest.TestCase
             enc = prodserver.mcp.jsonrpc.mcpWireEncodeValue(value);
             args = jsondecode(jsonencode(struct('s', enc)));
             test.verifyEqual(prodserver.mcp.validation.toolArgumentError( ...
-                tools, args, prodserver.mcp.WireEncoding.Invertible), "");
+                tools, args, prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible), "");
             [~, bare] = prodserver.mcp.jsonrpc.bareOrWrapped( ...
                 d.tools.inputSchema.properties.s);
             isObject = cellfun(@(b) isfield(b, 'type') && ...
@@ -172,7 +172,7 @@ classdef tBareForms < matlab.unittest.TestCase
             d = prodserver.mcp.internal.mcpDefinition("schemaEnums", ...
                 "schemaEnums", encoding="Invertible");
             f = @(n, v) prodserver.mcp.validation.toolArgumentError(d.tools, ...
-                struct(n, v), prodserver.mcp.WireEncoding.Invertible);
+                struct(n, v), prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible);
             w = @(v) struct('type', "double", 'size', [1 1], 'data', v);
             test.verifyEqual(f("level", 2), "");
             test.verifyEqual(f("level", w(2)), "");
@@ -218,7 +218,7 @@ classdef tBareForms < matlab.unittest.TestCase
             test.verifyFalse(prodserver.mcp.jsonrpc.bareOrWrapped(many));
             test.verifyTrue(prodserver.mcp.jsonrpc.isGenericWrapper(many));
             f = @(v) prodserver.mcp.validation.toolArgumentError(d.tools, ...
-                struct('many', v), prodserver.mcp.WireEncoding.Invertible);
+                struct('many', v), prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible);
             test.verifyGreaterThan(strlength(f(5)), 0);
             test.verifyEqual(f(struct('type', "double", 'size', [1 3], ...
                 'data', [1; 2; 3])), "");

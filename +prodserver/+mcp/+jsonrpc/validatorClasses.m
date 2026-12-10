@@ -24,7 +24,7 @@ function classes = validatorClasses(validation)
         validation (1,1) string
     end
 
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
     numeric = Constants.NumericClasses;
     numericOrLogical = [numeric "logical"];
     text = ["char" "string" "cell"];

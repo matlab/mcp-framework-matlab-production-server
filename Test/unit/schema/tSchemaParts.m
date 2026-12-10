@@ -19,7 +19,7 @@ classdef tSchemaParts < matlab.unittest.TestCase
     methods (Test)
 
         function injectAddsOrReplaces(test)
-            import prodserver.mcp.internal.SchemaInjection
+            import prodserver.mcp.internal.r1_7_1.internal.SchemaInjection
             d = struct('type', "number", 'description', "x");
             user = struct('inject', SchemaInjection.Add, 'schema', ...
                 struct('minimum', 0));
@@ -35,7 +35,7 @@ classdef tSchemaParts < matlab.unittest.TestCase
         function outputNumbersMayBeNonFinite(test)
             f = @prodserver.mcp.jsonrpc.allowNonFiniteNumbers;
             types = {"number"; "null"; "string"};
-            pattern = prodserver.mcp.MCPConstants.InfTextPattern;
+            pattern = prodserver.mcp.internal.r1_7_1.MCPConstants.InfTextPattern;
             isNF = @prodserver.mcp.jsonrpc.isNonFiniteNumberSchema;
             s = f(struct('type', "number", 'minimum', 0));
             test.verifyEqual(s.type, types);
@@ -59,7 +59,7 @@ classdef tSchemaParts < matlab.unittest.TestCase
             test.verifyEqual(s.anyOf{2}.type, 'integer');
             % Already a list (a duration's), or a pattern of its own: unchanged.
             d = prodserver.mcp.jsonrpc.jsonTimeSchema("duration", ...
-                prodserver.mcp.jsonrpc.WireShape.Scalar);
+                prodserver.mcp.internal.r1_7_1.jsonrpc.WireShape.Scalar);
             test.verifyEqual(f(d), d);
             p = struct('type', "number", 'pattern', "x");
             test.verifyEqual(f(p), p);
@@ -92,7 +92,7 @@ classdef tSchemaParts < matlab.unittest.TestCase
         end
 
         function injectConflictsWithScalar(test)
-            import prodserver.mcp.internal.SchemaInjection
+            import prodserver.mcp.internal.r1_7_1.internal.SchemaInjection
             user = struct('inject', SchemaInjection.Add, 'schema', ...
                 struct('maxItems', 3));
             test.verifyError(@() prodserver.mcp.jsonrpc.injectSchema( ...
@@ -103,7 +103,7 @@ classdef tSchemaParts < matlab.unittest.TestCase
             % It said "argument block declares scalar" even when the
             % %#schema's type excluded arrays and the argument block allowed
             % one.
-            import prodserver.mcp.internal.SchemaInjection
+            import prodserver.mcp.internal.r1_7_1.internal.SchemaInjection
             add = @(s) struct('inject', SchemaInjection.Add, 'schema', s);
             generatedArray = struct('type', "array", 'items', struct('type', "number"));
             cases = {
@@ -134,30 +134,30 @@ classdef tSchemaParts < matlab.unittest.TestCase
             % jsondecode stacks alternatives with the same keywords into a
             % struct array, which nestedFieldValues walked into: "Too many
             % input arguments".
-            import prodserver.mcp.internal.SchemaInjection
+            import prodserver.mcp.internal.r1_7_1.internal.SchemaInjection
             user = struct('inject', SchemaInjection.Add, 'schema', ...
                 jsondecode('{"anyOf": [{"type": "number"}, {"type": "string"}]}'));
             d = struct('type', "array", 'items', struct('type', "number"));
             s = prodserver.mcp.jsonrpc.injectSchema(d, user, "x", ...
-                prodserver.mcp.WireEncoding.JSON);
+                prodserver.mcp.internal.r1_7_1.WireEncoding.JSON);
             test.verifyFalse(isfield(s, 'type'), "the union replaces the type");
             test.verifyEqual(s.items, d.items, "array keywords stay");
             test.verifyEqual(s.anyOf, user.schema.anyOf);
             s = prodserver.mcp.jsonrpc.injectSchema(d, user, "x", ...
-                prodserver.mcp.WireEncoding.Invertible);
+                prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible);
             test.verifyEqual(s.type, "array", "the wrapper's data is an array");
             s = prodserver.mcp.jsonrpc.injectSchema(d, user, "x");
             test.verifyEqual(s.type, "array", "with no encoding, as before");
             user.schema.type = "number";
             test.verifyError(@() prodserver.mcp.jsonrpc.injectSchema(d, user, "x", ...
-                prodserver.mcp.WireEncoding.JSON), "prodserver:mcp:SchemaConflict", ...
+                prodserver.mcp.internal.r1_7_1.WireEncoding.JSON), "prodserver:mcp:SchemaConflict", ...
                 "a union beside a type the pragma states is not replaced");
         end
 
         function injectTypeList(test)
             % A list of types is scalar only without "array". It used to
             % raise MATLAB:nonLogicalConditional.
-            import prodserver.mcp.internal.SchemaInjection
+            import prodserver.mcp.internal.r1_7_1.internal.SchemaInjection
             list = @(t) struct('inject', SchemaInjection.Add, 'schema', ...
                 struct('type', {t}, 'maxItems', 3));
             s = prodserver.mcp.jsonrpc.injectSchema(struct('type', "number"), ...
@@ -202,14 +202,14 @@ classdef tSchemaParts < matlab.unittest.TestCase
         function descriptionDropsPragmasAtDefinition(test)
             lines = ["First line"; "#schema {""minimum"":0}"; "Second"];
             f = @prodserver.mcp.internal.descriptionText;
-            test.verifyEqual(f(lines, prodserver.mcp.BuildStage.Definition), ...
+            test.verifyEqual(f(lines, prodserver.mcp.internal.r1_7_1.BuildStage.Definition), ...
                 "First line" + newline + "Second");
-            test.verifyEqual(f(lines, prodserver.mcp.BuildStage.Wrapper), ...
+            test.verifyEqual(f(lines, prodserver.mcp.internal.r1_7_1.BuildStage.Wrapper), ...
                 strjoin(lines, newline));
         end
 
         function wireMessageOnce(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             f = @prodserver.mcp.jsonrpc.withWireEncodingMsg;
             test.verifyEqual(f("A number", "input"), ...
                 ["A number"; MCPConstants.WireEncodingInputMsg]);
@@ -223,18 +223,18 @@ classdef tSchemaParts < matlab.unittest.TestCase
         end
 
         function toolDescriptionForEncoding(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             f = @prodserver.mcp.internal.encodingDescription;
-            inv = f("Adds.", prodserver.mcp.WireEncoding.Invertible);
+            inv = f("Adds.", prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible);
             test.verifyEqual(inv, "Adds. " + MCPConstants.WireEncodingRequiredMsg);
-            test.verifyEqual(f(inv, prodserver.mcp.WireEncoding.Invertible), inv, ...
+            test.verifyEqual(f(inv, prodserver.mcp.internal.r1_7_1.WireEncoding.Invertible), inv, ...
                 "Not twice");
-            test.verifyEqual(f(inv, prodserver.mcp.WireEncoding.JSON), "Adds.");
+            test.verifyEqual(f(inv, prodserver.mcp.internal.r1_7_1.WireEncoding.JSON), "Adds.");
         end
 
         function finishWrapsOrAnnotates(test)
-            import prodserver.mcp.MCPConstants
-            import prodserver.mcp.WireEncoding
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.WireEncoding
             f = @prodserver.mcp.jsonrpc.finishParameterSchema;
             d = struct('type', "number", 'description', "x");
             test.verifyEqual(f(d, WireEncoding.JSON, false), d);
@@ -254,7 +254,7 @@ classdef tSchemaParts < matlab.unittest.TestCase
         end
 
         function parameterObjectAndOrder(test)
-            import prodserver.mcp.internal.ParameterKind
+            import prodserver.mcp.internal.r1_7_1.internal.ParameterKind
             kind = [ParameterKind.Required ParameterKind.Optional ParameterKind.NameValue];
             props = struct('a', struct('type', "number"), 'b', struct(), 'c', struct());
             s = prodserver.mcp.internal.parameterObject(props, {'a'}, kind);
@@ -271,7 +271,7 @@ classdef tSchemaParts < matlab.unittest.TestCase
         function examplePathEncodingMessageOnce(test)
             % A description that already names the encoding resource isn't
             % given the message again, on either path.
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             defs = prodserver.mcp.schema("schemaWireTimes", ...
                 @() schemaWireTimes(datetime(2026,1,1), datetime(2026,1,1:2), ...
                 hours([1 2 3])), encoding="Invertible");

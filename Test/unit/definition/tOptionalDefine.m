@@ -71,7 +71,7 @@ classdef tOptionalDefine < matlab.unittest.TestCase & ...
         function wrapAndDefineOptionalURL(test)
         % Generate definition for tool with optional externalized inputs.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import matlab.unittest.fixtures.TemporaryFolderFixture
             import matlab.unittest.fixtures.PathFixture
 
@@ -177,7 +177,7 @@ classdef tOptionalDefine < matlab.unittest.TestCase & ...
 
         function wrapOptionalNVScalars(test)
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import matlab.unittest.fixtures.TemporaryFolderFixture
             import matlab.unittest.fixtures.PathFixture
 

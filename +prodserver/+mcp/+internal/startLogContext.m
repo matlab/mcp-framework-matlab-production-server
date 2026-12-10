@@ -13,20 +13,20 @@ function startLogContext(log, request, jrpc)
 %   headers, which hold credentials, nor _meta, whose size the client
 %   chooses: the logger keeps it until the request ends (FA-24).
 %
-%   See also prodserver.mcp.logging.Log, prodserver.mcp.internal.TraceContext
+%   See also prodserver.mcp.internal.r1_7_1.logging.Log, prodserver.mcp.internal.r1_7_1.internal.TraceContext
 
 % Copyright 2026 The MathWorks, Inc.
 
 % Contract:
 %   Kind:      command (the log's context only; no I/O)
-%   Requires:  log is a prodserver.mcp.logging.Log  (internal)
+%   Requires:  log is a prodserver.mcp.internal.r1_7_1.logging.Log  (internal)
 %   Ensures:   the log's id is JRPC's; its trace is a handle that holds four strings
 %   Raises:    none
 
     log.beginRequest(jrpc);
-    [metaParent, metaState] = prodserver.mcp.internal.TraceContext.metaFields(jrpc);
-    [headerParent, headerState] = prodserver.mcp.internal.TraceContext.headerFields(request);
-    log.setContext(trace=@() prodserver.mcp.internal.TraceContext.select( ...
-        prodserver.mcp.internal.TraceContext(metaParent, metaState), ...
-        prodserver.mcp.internal.TraceContext(headerParent, headerState)));
+    [metaParent, metaState] = prodserver.mcp.internal.r1_7_1.internal.TraceContext.metaFields(jrpc);
+    [headerParent, headerState] = prodserver.mcp.internal.r1_7_1.internal.TraceContext.headerFields(request);
+    log.setContext(trace=@() prodserver.mcp.internal.r1_7_1.internal.TraceContext.select( ...
+        prodserver.mcp.internal.r1_7_1.internal.TraceContext(metaParent, metaState), ...
+        prodserver.mcp.internal.r1_7_1.internal.TraceContext(headerParent, headerState)));
 end

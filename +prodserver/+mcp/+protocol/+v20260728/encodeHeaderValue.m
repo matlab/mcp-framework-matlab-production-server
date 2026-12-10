@@ -26,7 +26,7 @@ function encoded = encodeHeaderValue(value)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    C = prodserver.mcp.protocol.v20260728.Constants;
+    C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
 
     value = string(value);
     encoded = value;

@@ -52,7 +52,7 @@ classdef tToolsCall < matlab.unittest.TestCase
                 "A name-value argument");
             % Under Invertible, a complex value is wrapped.
             inv = jsondecode(['{"name":"t","description":"x ' ...
-                char(prodserver.mcp.MCPConstants.WireEncodingResourceURI) ...
+                char(prodserver.mcp.internal.r1_7_1.MCPConstants.WireEncodingResourceURI) ...
                 '","inputSchema":{"type":"object","required":["a"]}}']);
             body = prodserver.mcp.jsonrpc.toolsCall("t", 1, inv, struct(), [1+2i 3]);
             test.verifyTrue(isstruct(body.params.arguments.a));
@@ -92,11 +92,11 @@ classdef tToolsCall < matlab.unittest.TestCase
             % toolsCall encodes the inputs as prodserver.mcp.call decodes
             % the outputs: as the signature says, or, with no encoding in
             % it, as the description implies.
-            import prodserver.mcp.WireEncoding
+            import prodserver.mcp.internal.r1_7_1.WireEncoding
             f = @prodserver.mcp.jsonrpc.toolEncoding;
             sig.t.function = "t";
             def = struct('description', "Adds. " + ...
-                prodserver.mcp.MCPConstants.WireEncodingRequiredMsg);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.WireEncodingRequiredMsg);
             test.verifyEqual(f("t", sig=sig, def=def), WireEncoding.Invertible);
             test.verifyEqual(f("t", sig=sig, def=struct('description', "Adds.")), ...
                 WireEncoding.JSON);
@@ -105,7 +105,7 @@ classdef tToolsCall < matlab.unittest.TestCase
                 "The signature decides");
             % Encoded accordingly: a wrapper under Invertible.
             def = jsondecode(['{"name":"t","description":"x ' ...
-                char(prodserver.mcp.MCPConstants.WireEncodingResourceURI) ...
+                char(prodserver.mcp.internal.r1_7_1.MCPConstants.WireEncodingResourceURI) ...
                 '","inputSchema":{"type":"object","required":["a"]}}']);
             body = prodserver.mcp.jsonrpc.toolsCall("t", 1, def, struct(), [1 2]);
             test.verifyTrue(isstruct(body.params.arguments.a));

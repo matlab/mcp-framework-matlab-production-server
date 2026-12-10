@@ -67,7 +67,7 @@ function j = encodeValue(value)
     else
         error('prodserver:mcp:unsupportedType', ...
             "Cannot encode value of class '%s'. Supported classes are: %s.", ...
-            class(value), strjoin(prodserver.mcp.jsonrpc.WireSupport.classNames(), ", "));
+            class(value), strjoin(prodserver.mcp.internal.r1_7_1.jsonrpc.WireSupport.classNames(), ", "));
     end
 end
 
@@ -79,7 +79,7 @@ function j = encodeNumeric(value)
     cls = class(value);
 
     % Validate class is one of the supported numeric types.
-    if ~ismember(cls, prodserver.mcp.internal.Constants.NumericClasses)
+    if ~ismember(cls, prodserver.mcp.internal.r1_7_1.internal.Constants.NumericClasses)
         error('prodserver:mcp:unsupportedNumericType', ...
             'Numeric class "%s" is not supported by the MCP encoding.', cls);
     end
@@ -115,7 +115,7 @@ end
 % Encode one number: a bare value, a re/im field or an array element.
 % NaN and Inf have no JSON literal, so they are strings.
 function v = encodeNumber(x)
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     if isnan(x)
         v = MCPConstants.NaNText;
     elseif isinf(x) && x > 0
@@ -199,7 +199,7 @@ end
 function tf = readsAsOtherValue(text)
 % True if mcpWireDecodeValue would decode bare TEXT as something other than
 % text: a special float, NaT or an ISO 8601 date-time.
-    C = prodserver.mcp.MCPConstants;
+    C = prodserver.mcp.internal.r1_7_1.MCPConstants;
     tf = ismember(string(text), [C.SpecialFloatText, C.NaTText]);
     if ~tf
         [~, tf] = prodserver.mcp.jsonrpc.parseISODateTime(text);
@@ -312,7 +312,7 @@ function j = encodeDatetime(value)
     % A scalar is bare ISO text, unless its zone needs naming.
     if isscalar(value) && ~namedZone
         j = char(prodserver.mcp.jsonrpc.isoDateTimeText(value, ...
-            prodserver.mcp.MCPConstants.NaTText));
+            prodserver.mcp.internal.r1_7_1.MCPConstants.NaTText));
         return
     end
 
@@ -325,7 +325,7 @@ function j = encodeDatetime(value)
 
     idx = prodserver.mcp.jsonrpc.rowMajorOrder(size(value));
     text = prodserver.mcp.jsonrpc.isoDateTimeText(value(idx), ...
-        prodserver.mcp.MCPConstants.NaTText);
+        prodserver.mcp.internal.r1_7_1.MCPConstants.NaTText);
     j.data = cellstr(reshape(text, 1, []));
 end
 

@@ -4,7 +4,7 @@ function str = assembleURI(uri)
 
 % Copyright 2024-2026 The MathWorks, Inc.
 
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
 
     str = strings(1,numel(uri));
     for n = 1:numel(uri)

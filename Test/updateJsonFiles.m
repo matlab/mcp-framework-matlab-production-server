@@ -7,7 +7,7 @@ function updateToyJsonFiles(opts)
         opts.action (1,1) string = "preview"
     end
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     % Locate project folders relative to this function.
     testRoot = fileparts(mfilename("fullpath"));

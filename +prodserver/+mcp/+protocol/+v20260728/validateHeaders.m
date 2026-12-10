@@ -14,7 +14,7 @@ function validateHeaders(request, jrpc, metaVersion)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    C = prodserver.mcp.protocol.v20260728.Constants;
+    C = prodserver.mcp.internal.r1_7_1.protocol.v20260728.Constants;
     import prodserver.mcp.internal.getHeaderValue
 
     % One guard, at the top. Headers arrive as an Nx2 cell array and
@@ -42,7 +42,7 @@ function validateHeaders(request, jrpc, metaVersion)
     if strlength(pv) == 0
         error("prodserver:mcp:HeaderMismatch", ...
             "%s header is required by MCP %s and was not sent.", ...
-            prodserver.mcp.MCPConstants.ProtocolVersion, C.Version);
+            prodserver.mcp.internal.r1_7_1.MCPConstants.ProtocolVersion, C.Version);
     end
     prodserver.mcp.protocol.v20260728.checkVersionHeader(pv, metaVersion);
 

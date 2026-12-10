@@ -22,7 +22,7 @@ classdef tInitialize < matlab.unittest.TestCase
         end
 
         function verifyVersionHeader(test, msgHeaders, expected)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             rows = strcmpi(msgHeaders(:,1), MCPConstants.ProtocolVersion);
             test.assertEqual(nnz(rows), 1, ...
                 "Exactly one MCP-Protocol-Version header");
@@ -37,7 +37,7 @@ classdef tInitialize < matlab.unittest.TestCase
                 protocolVersion
                 headers = cell(0,2)
             end
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             jrpc = test.request(protocolVersion);
             jrpc.method = "initialize";
             body = jsonencode(jrpc);
@@ -66,7 +66,7 @@ classdef tInitialize < matlab.unittest.TestCase
     methods (Test)
 
         function tNegotiatesProtocolAndIdentity(test)
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             result = prodserver.mcp.protocol.v20250618.initialize(test.request("2025-06-18"));
             test.verifyEqual(result.id, 7);
             test.verifyEqual(result.jsonrpc, "2.0");
@@ -85,7 +85,7 @@ classdef tInitialize < matlab.unittest.TestCase
         end
 
         function tSessionIdHeader(test)
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
             [~, httpCode, httpMsg, msgHeaders] = ...
                 prodserver.mcp.protocol.v20250618.initialize(test.request("2025-06-18"));
             test.verifyEqual(httpCode, 200);
@@ -180,7 +180,7 @@ classdef tInitialize < matlab.unittest.TestCase
             % The unsupported version goes in the body only: in a header it
             % is refused with 400 at resolution, before initialize runs
             % (tVersionResolution).
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             cases = {"2025-06-18", {MCPConstants.ProtocolVersion, '2025-06-18'}
                      "2024-11-05", {MCPConstants.ProtocolVersion, '2024-11-05'}
                      "1999-01-01", cell(0,2)};
@@ -198,7 +198,7 @@ classdef tInitialize < matlab.unittest.TestCase
         function tEndToEndOneSessionId(test)
             % ND3: an initialize carrying a session id got two -- the echo
             % and the newly minted one. The minted one replaces the echo.
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
             stale = 'stale-session-id';
             response = test.post("2025-06-18", {Constants.SessionId, stale});
             test.verifyEqual(response.HttpCode, 200);
@@ -219,13 +219,13 @@ classdef tInitialize < matlab.unittest.TestCase
             % -32602 over 200, the 2025-06-18 mapping for InvalidParams --
             % not the -32603/500 string() used to raise. Nor does a failed
             % initialize hand out a session.
-            import prodserver.mcp.protocol.v20250618.Constants
+            import prodserver.mcp.internal.r1_7_1.protocol.v20250618.Constants
             response = test.post(7);
             test.verifyEqual(response.HttpCode, 200, ...
                 native2unicode(response.Body, "UTF-8"));
             decoded = prodserver.mcp.internal.decodeBody(response);
             test.verifyEqual(decoded.error.code, ...
-                prodserver.mcp.MCPConstants.ErrorInvalidParams);
+                prodserver.mcp.internal.r1_7_1.MCPConstants.ErrorInvalidParams);
             test.verifyEqual(decoded.id, 7);
             test.verifyFalse(any(strcmpi(response.Headers(:,1), ...
                 Constants.SessionId)));
@@ -234,7 +234,7 @@ classdef tInitialize < matlab.unittest.TestCase
         function tAdvertisesUIExtension(test)
         % With the app flag set, initialize advertises io.modelcontextprotocol/ui.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
 
             % Through mcpHandler: the protocol adapter renames the field to
             % its wire name only on the way out.
@@ -266,7 +266,7 @@ classdef tInitialize < matlab.unittest.TestCase
         function seedAppFlag(test)
         % Create a definition file with the app flag and make it loadable.
 
-            import prodserver.mcp.MCPConstants
+            import prodserver.mcp.internal.r1_7_1.MCPConstants
             import matlab.unittest.fixtures.PathFixture
             import matlab.unittest.fixtures.TemporaryFolderFixture
 

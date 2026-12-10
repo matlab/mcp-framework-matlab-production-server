@@ -16,7 +16,7 @@ function tf = acceptsJson(headers)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     tf = true;
     if ~iscell(headers) || isempty(headers) || size(headers,2) ~= 2 || ...
@@ -35,5 +35,5 @@ function tf = acceptsJson(headers)
 
     ranges = split(join(string(values), ","), ",");
     ranges = prodserver.mcp.internal.mediaType(ranges);
-    tf = any(ismember(ranges, [prodserver.mcp.internal.Constants.MIMETypeJSON, "application/*", "*/*"]));
+    tf = any(ismember(ranges, [prodserver.mcp.internal.r1_7_1.internal.Constants.MIMETypeJSON, "application/*", "*/*"]));
 end

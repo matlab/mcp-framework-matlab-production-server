@@ -13,7 +13,7 @@ function result = cacheHints(result, method)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
 
     if ~isfield(result, "resultType") || string(result.resultType) ~= "complete"
         return
@@ -48,5 +48,5 @@ function tf = serverHasApp()
     catch
         svc = [];
     end
-    tf = ~isempty(svc) && isfield(svc, prodserver.mcp.MCPConstants.AppResourceVariable);
+    tf = ~isempty(svc) && isfield(svc, prodserver.mcp.internal.r1_7_1.MCPConstants.AppResourceVariable);
 end

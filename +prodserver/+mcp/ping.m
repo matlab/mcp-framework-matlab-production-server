@@ -26,7 +26,7 @@ function tf = ping(endpoint,opts)
         opts.delay double {mustBePositive} = 2
     end
 
-    import prodserver.mcp.MCPConstants
+    import prodserver.mcp.internal.r1_7_1.MCPConstants
     try
         if endsWith(endpoint,MCPConstants.MCP)
             endpoint = replace(endpoint, ...

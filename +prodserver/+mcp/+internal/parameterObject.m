@@ -13,6 +13,6 @@ function schema = parameterObject(properties, required, kind)
         schema.properties = properties;
         schema.required = required;
         [schema.minProperties, schema.maxProperties] = ...
-            prodserver.mcp.internal.ParameterKind.NargRange(kind);
+            prodserver.mcp.internal.r1_7_1.internal.ParameterKind.NargRange(kind);
     end
 end

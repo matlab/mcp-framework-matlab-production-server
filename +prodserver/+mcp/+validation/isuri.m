@@ -9,7 +9,7 @@ function tf = isuri(x,opts)
         opts.pathSep string = "/";
     end
 
-    import prodserver.mcp.internal.Constants
+    import prodserver.mcp.internal.r1_7_1.internal.Constants
 
     % URI object is trivially a URI.
     if isa(x,"matlab.net.URI")

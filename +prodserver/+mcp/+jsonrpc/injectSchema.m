@@ -20,13 +20,13 @@ function [d, replaced] = injectSchema(d, userSchema, name, encoding)
 
 % Copyright 2026 The MathWorks, Inc.
 
-    replaced = userSchema.inject == prodserver.mcp.internal.SchemaInjection.Replace;
+    replaced = userSchema.inject == prodserver.mcp.internal.r1_7_1.internal.SchemaInjection.Replace;
     if replaced
         d = struct();
     end
 
     user = userSchema.schema;
-    if ~replaced && nargin > 3 && encoding == prodserver.mcp.WireEncoding.JSON && ...
+    if ~replaced && nargin > 3 && encoding == prodserver.mcp.internal.r1_7_1.WireEncoding.JSON && ...
             isstruct(user) && ~isfield(user, 'type') && ...
             (isfield(user, 'anyOf') || isfield(user, 'oneOf')) && isfield(d, 'type')
         d = rmfield(d, 'type');
